@@ -361,7 +361,7 @@ body.aog-play #padView{display:flex;flex-direction:column;position:fixed;inset:0
 /* ══ AOG-FINISH-PADS-V1 (Jimmy, 2026-10-09: "1, 3, 2, 4" — 2: each instrument its own finish). The pads as rubber: matte,
    a soft dish in the middle, a dark gap around each one as if set into the panel; a hit lights the pad from underneath in
    gold, only while your finger is on it. Nothing glows on its own. ══ */
-#pads .pad:not(.hit){background-color:#25282d;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='90'><filter id='r'><feTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0'/></filter><rect width='100%25' height='100%25' filter='url(%23r)'/></svg>"),
+#pads .pad:not(.hit):not(.down):not(.tube){background-color:#25282d;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='90'><filter id='r'><feTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0'/></filter><rect width='100%25' height='100%25' filter='url(%23r)'/></svg>"),
   radial-gradient(120% 120% at 50% 40%,#30343a 0%,#272a30 55%,#1d2024 100%)}
 #pads .pad{border-radius:10px;box-shadow:0 0 0 3px #0b0c0e,0 0 0 4px rgba(255,255,255,.05),inset 0 1px 0 rgba(255,255,255,.1),inset 0 -3px 6px rgba(0,0,0,.45)}
 #pads .pad.sel:not(.hit){box-shadow:0 0 0 3px #0b0c0e,0 0 0 4px rgba(255,211,107,.5),inset 0 0 0 2px #ffd36b,inset 0 -3px 6px rgba(0,0,0,.45)}
@@ -810,9 +810,10 @@ const TUBES={0:["#d7262e","#ffffff","Red","Rojo","red","rojo"], 1:["#e85d4c","#f
   8:["#4a9b8c","#ffffff","Teal","Verde azulado","teal","verde azulado"], 9:["#6a2c91","#ffffff","Purple","Morado","purple","morado"],
   10:["#9b59b6","#ffffff","Purple","Morado","purple","morado"], 11:["#c2185b","#ffffff","Pink","Rosa","pink","rosa"]};
 function paintTubes(box, bk, defs){
-  const B=S.banks[bk]; if(B.type!=="notes") return;
-  const es=S0.lang==="es";
-  box.querySelectorAll(".pad").forEach(el=>{ const d=defs[+el.dataset.p]; if(!d || !d.notes || d.notes.length!==1) return;
+  const B=S.banks[bk];
+  /* Notes and Chords (bank B) both take the boomwhacker colour of the root. Re-applied every paint so a bank change cannot wipe it. */
+  if(B.type!=="notes" && B.type!=="chords") return;
+  box.querySelectorAll(".pad").forEach(el=>{ const d=defs[+el.dataset.p]; if(!d || !d.notes || !d.notes.length) return;
     const T=TUBES[((d.notes[0]%12)+12)%12]; if(!T) return;
     el.classList.add("tube"); el.style.setProperty("--tube", T[0]); el.style.setProperty("--tink", T[1]);
   });
@@ -1035,7 +1036,18 @@ function chopsOf(B, buf){
 function chopLen(B){ const n=+B.clen; return [1,2,4,8,16,32].indexOf(n)>=0 ? n : 2; }
 
 /* ══ the four kinds of bank ══ */
-function KITS(){ return (window.AOGDrumKit ? AOGDrumKit.ids : []).filter(b=>Object.keys(AOGDrumKit.padNames(b)).every(id=>!AOGDrumKit.made(b,id))); }
+function KITS(){
+  if(!window.AOGDrumKit || !Array.isArray(AOGDrumKit.ids)) return [];
+  const seen=new Set();
+  return AOGDrumKit.ids.filter(b=>{
+    if(typeof b!=="string" || seen.has(b)) return false;
+    seen.add(b);
+    let names; try{ names=AOGDrumKit.padNames(b)||{}; }catch(e){ return false; }
+    const ids=Object.keys(names);
+    /* a kit stays in the menu if it has a real pad. One drawn pad (909 stab, reggae synth tom) no longer hides the whole kit. */
+    return ids.length && ids.some(id=>!AOGDrumKit.made(b,id));
+  });
+}
 function kitName(b){ const l=AOGDrumKit.label(b); return l[S0.lang==="es"?1:0]; }
 /* AOG-DRUM-MORE-V1: the kit menus in groups (Drum sets, Electronic, World, Orchestra and marching, Hand percussion) */
 function kitOpts(cur){ const ks=KITS(), G=AOGDrumKit.groups||[], grp=b=>AOGDrumKit.group ? AOGDrumKit.group(b) : "";
