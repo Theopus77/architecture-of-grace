@@ -11,7 +11,7 @@
  * Bump by REPLACING the CACHE line. Don't keep the old one as a comment: every byte here is
  * downloaded again on each update check. Old lines live in tools/sw-cache-history.txt and git log.
  */
-const CACHE = 'aog-cache-2026.12.16.kits2'   // DRUM MACHINE: BANK B PADS KEEP BOOMWHACKER COLOURS; KITS WITH ONE MADE PAD STAY IN THE MENU; BRAZILIAN SAMBA IS ITS OWN KIT
+const CACHE = 'aog-cache-2026.12.17.pads1'   // DRUM MACHINE WHOLE SCREEN: SQUARE 4x4 OR 6x4 PADS, NO STRETCH, NO 4-COLUMN REFLOW
 
 // Same-origin essentials — reliable to precache at install.
 /* AOG-SW-LIGHT-V1 (2026-10-01) — Jimmy: "Why is it taking so long for the website to load on my phone now?"

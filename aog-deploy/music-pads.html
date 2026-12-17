@@ -236,18 +236,20 @@ details.pm-set[open]>summary::before{content:"▾"}
 #padView{display:none}
 html body.aog-play{zoom:1 !important;overflow:hidden;position:fixed;inset:0;width:100%;height:100%;overscroll-behavior:none}
 body.aog-play>*:not(#padView){display:none !important}
-body.aog-play #padView{display:flex;flex-direction:column;position:fixed;inset:0;width:100vw;width:100dvw;height:100vh;height:100dvh;z-index:60;
+body.aog-play #padView{display:flex;flex-direction:column;position:fixed;inset:0;width:auto;height:auto;max-width:100%;max-height:100%;z-index:60;overflow:hidden;
   background:#0e0f12;color:#f6efdf;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));box-sizing:border-box}
 #padView .pv-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex:0 0 auto;margin:0 0 8px}
 #padView .pv-bar .pm-sel{min-height:44px;flex:0 1 auto;max-width:15rem}
 #padView .pv-sp{flex:1 1 0}
-#padView .pv-grids{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}
-#padView .pads{max-width:none;margin:0;width:min(calc(100vw - 28px),calc((100dvh - 96px) * 1.5))}   /* six across, four down */
-#padView .pads.np16{width:min(calc(100vw - 28px),calc(100dvh - 110px))}   /* AOG-PADS-16-V1: four across, four down: as wide as it is tall, so all four rows fit (Jimmy's iPad, 2026-10-27: "The top and bottom rows are cut off") */
-@supports (container-type:size){   /* the pads fit the room left under the bars (inside the Studio too), never past the foot */
+#padView .pv-grids{flex:1 1 auto;min-height:0;min-width:0;display:grid;place-items:center;overflow:hidden;padding:6px;box-sizing:border-box}
+#padView .pads{max-width:none;margin:0;width:min(100%,72dvh);height:auto;aspect-ratio:3/2;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}
+#padView .pads.np16{width:min(100%,72dvh);aspect-ratio:1/1;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}
+@supports (container-type:size){
   #padView .pv-grids{container-type:size}
-  #padView .pads{width:min(100cqw,calc((100cqh - 24px) * 1.5 + 40px))} #padView .pads.np16{width:min(100cqw,100cqh)}}
-#padView .pad{min-height:0}
+  #padView .pads{width:min(100cqw,calc(100cqh * 3 / 2));height:min(100cqh,calc(100cqw * 2 / 3));aspect-ratio:auto}
+  #padView .pads.np16{width:min(100cqw,100cqh);height:min(100cqh,100cqw);aspect-ratio:auto}
+}
+#padView .pad{min-height:0;min-width:0;aspect-ratio:auto;overflow:hidden}
 /* AOG-PADS-KNOBS-V1: four knobs under the screen (Jimmy, 2026-10-28: "the knobs and jog wheel"; the wheel taken out the same day: "I do not like the knobs related to choosing a bank") */
 .pm-knobs{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;margin:0 0 12px}
 .pm-kgrp{display:flex;gap:14px;flex-wrap:wrap}
@@ -292,14 +294,15 @@ body.aog-play #padView{display:flex;flex-direction:column;position:fixed;inset:0
   #padView .pv-sp{display:none} #padView .pv-bn,#padView .pv-lab{display:none}
   #padView .pv-stage{gap:6px 8px;margin-bottom:6px} #padView .pv-bk .pm-b{min-height:40px;font-size:.85rem}
   #padView .pv-bk .pm-b{min-width:40px;padding:0 .6rem} #padView .pv-bk .pm-b:last-child{min-width:40px;padding:0 .45rem}
-  #padView .pv-grids{align-items:stretch} #padView .pads,#padView .pads.np16{width:100%;height:100%;grid-template-rows:repeat(4,minmax(0,1fr))} #padView .pad{aspect-ratio:auto} #padView .pv-scn{min-width:42px} #padView .pv-scenes .pm-b{min-height:40px}
+  #padView .pv-grids{align-items:center} #padView .pv-scn{min-width:42px} #padView .pv-scenes .pm-b{min-height:40px}
   #padView .pm-knobs{margin:0 0 6px;gap:6px 10px} #padView .pm-knob{width:42px;height:42px} #padView .pm-knob::before{inset:5px}
   #padView .pm-knob::after{top:6px;height:10px;transform-origin:50% 15px} #padView .pm-kn{min-width:52px;gap:1px} #padView .pm-kl{font-size:.68rem}}
 @media (max-height:500px){#padView .pv-bn,#padView .pv-lab{display:none}#padView .pv-bk .pm-b:last-child{min-width:48px}#padView .pv-stage{gap:6px 10px}}   /* a phone turned sideways: the letters only, one row */
 #padView.locked #pvClose{background:#2b2410;border-color:#ffd36b;color:#ffe9b0}
-/* AOG-PADS-WIDE-V1: turned sideways, the pads fill the whole screen (Jimmy's iPad, 2026-10-27: "The pads in horizontal mode are much smaller and don't take up the whole screen") */
-@media (orientation:landscape){#padView .pv-grids{align-items:stretch}#padView .pads,#padView .pads.np16{width:100%;max-width:none;height:auto;min-height:200px;grid-template-columns:repeat(4,minmax(60px,1fr));grid-template-rows:repeat(4,minmax(48px,1fr))}#padView .pad{aspect-ratio:auto;min-height:48px;min-width:60px}}
-#padView .pad .pn{font-size:clamp(14px,2.4vmin,22px)}
+/* Whole screen keeps a real machine: 16 pads are four by four, 24 are six by four. Square cells, centered, never stretched, never a 4-column reflow. */
+#padView #pads{max-width:none !important}
+#padView #pads .pad{min-width:0 !important;min-height:0 !important}
+#padView .pad .pn{font-size:clamp(10px,2.2vmin,18px)}
 
 .pad .pk.keyonly{display:none}
 @media (pointer:fine){ .pad .pk.keyonly{display:block} }
