@@ -411,6 +411,18 @@ body.aog-play #padView{display:flex;flex-direction:column;position:fixed;inset:0
 #pads .pad.hit::after,#pads .pad.down::after{opacity:0}
 #pads .pad.hit .pi,#pads .pad.hit .pk,#pads .pad.hit .pc,#pads .pad.down .pi,#pads .pad.down .pk,#pads .pad.down .pc{color:#2b1d08}
 #pads .pad.down .po{background:#1f1206;color:#ffd36b}
+/* Sideways whole screen: one row of buttons, then all 24 pads, six by four, filling what's left. The Stage wall (scenes, mutes, Play along) stays off so the bottom row is not cut off. */
+@media (orientation:landscape){
+  body.aog-play #padView .pv-bar{flex-wrap:nowrap;gap:6px;margin-bottom:4px}
+  body.aog-play #padView.onstage .pv-stage,
+  body.aog-play #padView .aog-along,
+  body.aog-play #padView #pvStop,
+  body.aog-play #padView #pvLock{display:none !important}
+  body.aog-play #padView.onstage #pvBank{display:inline-block !important}
+  body.aog-play #padView #pads,
+  body.aog-play #padView #pads.np16{max-width:none !important;aspect-ratio:auto !important;grid-template-columns:repeat(6,minmax(0,1fr)) !important;grid-template-rows:repeat(4,minmax(0,1fr)) !important}
+  body.aog-play #padView #pads.np16 .pad{display:flex !important}
+}
 </style>
 <link rel="stylesheet" href="/aog-bench.css">
 <script src="/aog-vu.js"></script><!-- AOG-ROOM-VU-V1: before any sound, so the small VU meters hear it -->
@@ -2259,6 +2271,20 @@ function pvZoom(on){   /* as the piano does (AOG-PLAY-ZOOM-V1): the page holds s
 /* AOG-STUDIO-WHOLE-V1 (2026-10-28) — Jimmy, iPhone: "the full screen in the iPhone is not 'full screen'". Inside the Studio the
    whole screen really is the whole screen: the Studio puts its bars away while it is open. */
 function pvWhole(on){ try{ const sh=window.parent!==window && window.parent.AOGStudioShell; if(sh && sh.whole) sh.whole(on, window); }catch(e){} }
+function fitPads(){
+  const pads=$("pads"); if(!pads) return;
+  if(!document.body.classList.contains("aog-play")){
+    pads.style.width=""; pads.style.height=""; return;
+  }
+  const grid=$("pvGrid"); if(!grid) return;
+  const gw=grid.clientWidth, gh=grid.clientHeight;
+  if(gw<40 || gh<40) return;
+  if(pads.style.width!==gw+"px") pads.style.width=gw+"px";
+  if(pads.style.height!==gh+"px") pads.style.height=gh+"px";
+}
+function fitPadsSoon(){ requestAnimationFrame(function(){ fitPads(); requestAnimationFrame(fitPads); }); }
+window.addEventListener("resize", fitPadsSoon);
+window.addEventListener("orientationchange", fitPadsSoon);
 function pvOpen(on){
   if(on===PV.on) return;
   const pads=$("pads"); [...DOWN.keys()].forEach(release);
@@ -2277,6 +2303,7 @@ function pvOpen(on){
   paintPads();
   if(on) $("pvClose").focus(); else { window.scrollTo(0, PV.y); $("bigBtn").focus(); }
   pvPaint();
+  fitPadsSoon();
 }
 /* ══ AOG-PADS-STAGE-V1 (2026-10-27) — Jimmy: "use this on stage in front of an audience and make live beats, with chords,
    notes, chops etc…". Stage, inside the whole screen: the four banks as buttons (one tap, the loop goes on), each with its

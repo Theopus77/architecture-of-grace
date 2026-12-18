@@ -213,13 +213,15 @@
      grp: the kit's group (a kit without one is a drum set; the older kits are placed by GROUP_OF). A kit with hand:1 is a
      kit of its own: its grooves bring it, and the retired classic machine leaves it out. */
   var GROUPS = [
+    { id: "new", en: "New kits", es: "Kits nuevos" },
+    { id: "shelf", en: "One sound, many kinds", es: "Un sonido, muchos tipos" },
     { id: "drums", en: "Drum sets", es: "Baterías" },
     { id: "electronic", en: "Electronic", es: "Electrónica" },
     { id: "world", en: "World", es: "Del mundo" },
     { id: "orch", en: "Orchestra and marching", es: "Orquesta y banda de marcha" },
     { id: "hand", en: "Hand percussion", es: "Percusión de mano" }
   ];
-  var GROUP_OF = { D: "electronic", E: "electronic", G: "electronic", Y: "electronic", L: "electronic", H: "world", N: "world", M: "world", O: "orch", HP: "hand", HD: "hand", HC: "hand", TB: "hand" };
+  var GROUP_OF = { E: "new", L: "new", J: "new", I: "new", D: "electronic", G: "electronic", Y: "electronic", H: "world", N: "world", M: "world", O: "orch", HP: "hand", HD: "hand", HC: "hand", TB: "hand" };
   function group(b) { var k = KITS[b]; return !k ? "" : (k.grp || GROUP_OF[b] || "drums"); }
   /* the grooves of the new kits sit in the beat menus under the same kinds of name */
   var BEAT_GROUPS = {
@@ -276,7 +278,7 @@
      use MuldjordKit (Lars Muldjord, CC BY 4.0); MT, JG Virtuosity Drums; DS Big Rusty Drums; claps, tambourines, a
      cowbell and hats from VCSL; the stomp from body_percussion; PO's synth tom from FreePats (made by a synthesizer) */
   function DK(o) { var p = {}; for (var id in o) p[id] = W2(o[id][0], o[id][1], o[id][2], o[id][3], o[id][4]); return p; }
-  KITS.GS = K("drums", "gospel", "Gospel and church", "Góspel e iglesia", DK({
+  KITS.GS = K("new", "gospel", "Gospel and church", "Góspel e iglesia", DK({
     kick: ["KICK", [2, 3, 2], "Kick", "Bombo"], snare: ["SNARE", [2, 3, 2], "Snare", "Caja"],
     ch: ["HAT", [2, 3, 2], "Hi-hat", "Charles"], oh: ["OPEN", [2, 2, 2], "Open hi-hat", "Charles abierto"],
     clap: ["CLAPS", [2, 3, 2], "Church claps", "Palmas de la iglesia", { look: "small" }], tom: ["TOM", [2, 2, 2], "Tom", "Tom"],
@@ -313,7 +315,7 @@
     ch: ["HAT", [1, 1, 1], "Hi-hat", "Charles"], oh: ["OPEN", [1, 1, 1], "Open hi-hat", "Charles abierto"],
     clap: ["CLAP", [2, 2, 2], "Hand claps", "Palmas", { look: "small" }], tom: ["TIMBAL", [1, 2, 1], "Timbale", "Timbal"],
     rim: ["XSTICK", [1, 2, 1], "Cross-stick", "Aro cruzado"], bell: ["BOOM", [1, 1, 1], "808 boom", "Bum 808"] }));
-  KITS.TR = K("electronic", "trap", "Trap", "Trap", DK({
+  KITS.TR = K("new", "trap", "Trap", "Trap", DK({
     kick: ["KICK", [1, 1, 1], "808 kick", "Bombo 808"], snare: ["SNARE", [1, 1, 1], "Snare", "Caja"],
     ch: ["HAT", [1, 1, 1], "Hi-hat", "Charles"], oh: ["OPEN", [1, 1, 1], "Open hi-hat", "Charles abierto"],
     clap: ["CLAP", [2, 2, 2], "Hand claps", "Palmas", { look: "small" }], tom: ["SNAP", [2, 2, 2], "Finger snap", "Chasquido", { look: "small" }],
@@ -380,7 +382,6 @@
     var src = KITS[from].pads[id], o = {}; for (var k in src) if (k !== "en" && k !== "es") o[k] = src[k];
     o.from = from; o.en = en; o.es = es; if (db) o.db = db; return o; }
   function SK(dir, en, es, pads) { return { dir: dir, en: en, es: es, hand: 1, grp: "shelf", pads: pads }; }
-  GROUPS.splice(1, 0, { id: "shelf", en: "One sound, many kinds", es: "Un sonido, muchos tipos" });
   KITS.KK = SK("", "Bass drums · 8 kinds", "Bombos · 8 tipos", {
     kick: SH("P", "kick", "Kick · studio", "Bombo · estudio", 1.5), snare: SH("Q", "kick", "Kick · big room", "Bombo · sala grande", -2.0),
     ch: SH("U", "kick", "Kick · jazz, small", "Bombo · jazz, pequeño", -0.7), oh: SH("T", "kick", "Kick · metal click", "Bombo · metal con clic", -0.6),
@@ -416,7 +417,22 @@
     ch: SH("GS", "clap", "Claps · church", "Palmas · iglesia", 2.0), oh: SH("PO", "clap", "Claps · 1980s", "Palmas · años 80", -2.0),
     clap: SH("DS", "clap", "Claps · disco", "Palmas · disco", 0.6), tom: SH("MT", "clap", "Claps · soul", "Palmas · soul", 5.6),
     rim: SH("TR", "tom", "Finger snap", "Chasquido de dedos", 0.6), bell: SH("P", "clap", "Cross-stick", "Aro cruzado", -5.2) });
-  IDS.push("KK", "BD", "SN", "CH", "OH", "CY", "CL");
+  KITS.TM = SK("", "Toms · 8 kinds", "Toms · 8 tipos", {
+    kick: SH("P", "tom", "Floor tom · studio", "Tom de piso · estudio", 0), snare: SH("Q", "clap", "High tom · big room", "Tom agudo · sala grande", 0),
+    ch: SH("S", "tom", "Middle tom · prog", "Tom medio · progresivo", 0), oh: SH("S", "rim", "Floor tom · prog", "Tom de piso · progresivo", 0),
+    clap: SH("J", "tom", "Tom · arena", "Tom · estadio", 0), tom: SH("I", "tom", "Floor tom · live", "Tom de piso · en vivo", 0),
+    rim: SH("X", "tom", "Floor tom · 1970s", "Tom de piso · años 70", 0), bell: SH("O", "tom", "Tenor · marching", "Tenor · banda de marcha", 0) });
+  KITS.RS = SK("", "Rims and sticks · 8 kinds", "Aros y baquetas · 8 tipos", {
+    kick: SH("P", "clap", "Cross-stick · studio", "Aro cruzado · estudio", 0), snare: SH("E", "rim", "Stick · boom bap", "Baquetas · boom bap", 0),
+    ch: SH("I", "clap", "Cross-stick · live", "Aro cruzado · en vivo", 0), oh: SH("W", "clap", "Cross-stick · funk", "Aro cruzado · funk", 0),
+    clap: SH("Y", "clap", "Cross-stick · hip-hop", "Aro cruzado · hip-hop", 0), tom: SH("N", "rim", "Sticks · afrobeat", "Baquetas · afrobeat", 0),
+    rim: SH("M", "rim", "Cross-stick · reggae", "Aro cruzado · reggae", 0), bell: SH("BM", "rim", "Cross-stick · beat machine", "Aro cruzado · caja de ritmos", 0) });
+  KITS.RD = SK("", "Rides · 8 kinds", "Rides · 8 tipos", {
+    kick: SH("P", "rim", "Ride · studio", "Ride · estudio", 0), snare: SH("I", "rim", "Ride · live", "Ride · en vivo", 0),
+    ch: SH("U", "rim", "Ride · jazz", "Ride · jazz", 6.3), oh: SH("R", "rim", "Ride · big band", "Ride · big band", 0),
+    clap: SH("Q", "rim", "Ride · big room", "Ride · sala grande", 0), tom: SH("W", "rim", "Ride · funk", "Ride · funk", 0),
+    rim: SH("T", "rim", "Ride · metal", "Ride · metal", 0), bell: SH("K", "rim", "Ride · brushes", "Ride · escobillas", 0) });
+  IDS.push("KK", "BD", "SN", "CH", "OH", "CY", "CL", "TM", "RS", "RD");
   /* the kit whose level a pad plays at in each room: its own kit for a borrowed pad, else none ("") */
   function from(b, id) { var k = KITS[b], p = k && k.pads[id]; return (p && p.from) || ""; }
   var LAYERS = ["s", "m", "h"];

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- AOG-FAST-BUILD-V1 source:8349433009b64ff8 · MADE BY tools/build-fast.py from music-pads.html: edit music-pads.html, then run it. -->
+<!-- AOG-FAST-BUILD-V1 source:801be8bf81721d32 · MADE BY tools/build-fast.py from music-pads.html: edit music-pads.html, then run it. -->
 <html lang="en">
 <head>
 <script>/* AOG-STUDIO-ONLY-V1 (Jimmy, 2026-10-10: "one location for all the instruments … and that is the studio"): opened on its own address, this room opens inside the Studio instead, at this exact address (its lesson, take or link). Inside the Studio's frame, and for the site's own checks, it stays. */(function(){try{if(window.top!==window||navigator.webdriver)return;var M={"music-pads":"pads","drum-machine":"pads","beat-lab":"pads","music-kit":"kit","drum-kit":"kit","music-piano":"piano","piano":"piano","keys":"piano","music-guitar":"guitar","guitar":"guitar","music-bass":"bass","bass":"bass","music-band":"band","band":"band","music-decks":"decks","decks":"decks","turntables":"decks","music-vocal":"vocal","vocal-booth":"vocal","vocal":"vocal","booth":"vocal","music-studio":"studio","studio":"studio","mixing-desk":"studio"},f=(location.pathname.split("/").pop()||"").replace(/\.html$/,""),r=M[f];if(!r)return;var F={pads:"music-pads",kit:"music-kit",piano:"music-piano",guitar:"music-guitar",bass:"music-bass",band:"music-band",decks:"music-decks",vocal:"music-vocal",studio:"music-studio"};location.replace("/the-studio.html?at="+encodeURIComponent("/"+F[r]+".html"+location.search+location.hash)+"#"+r);}catch(e){}})();</script>
@@ -237,18 +237,20 @@ details.pm-set[open]>summary::before{content:"▾"}
 #padView{display:none}
 html body.aog-play{zoom:1 !important;overflow:hidden;position:fixed;inset:0;width:100%;height:100%;overscroll-behavior:none}
 body.aog-play>*:not(#padView){display:none !important}
-body.aog-play #padView{display:flex;flex-direction:column;position:fixed;inset:0;width:100vw;width:100dvw;height:100vh;height:100dvh;z-index:60;
+body.aog-play #padView{display:flex;flex-direction:column;position:fixed;inset:0;width:auto;height:auto;max-width:100%;max-height:100%;z-index:60;overflow:hidden;
   background:#0e0f12;color:#f6efdf;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));box-sizing:border-box}
 #padView .pv-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex:0 0 auto;margin:0 0 8px}
 #padView .pv-bar .pm-sel{min-height:44px;flex:0 1 auto;max-width:15rem}
 #padView .pv-sp{flex:1 1 0}
-#padView .pv-grids{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}
-#padView .pads{max-width:none;margin:0;width:min(calc(100vw - 28px),calc((100dvh - 96px) * 1.5))}   /* six across, four down */
-#padView .pads.np16{width:min(calc(100vw - 28px),calc(100dvh - 110px))}   /* AOG-PADS-16-V1: four across, four down: as wide as it is tall, so all four rows fit (Jimmy's iPad, 2026-10-27: "The top and bottom rows are cut off") */
-@supports (container-type:size){   /* the pads fit the room left under the bars (inside the Studio too), never past the foot */
+#padView .pv-grids{flex:1 1 auto;min-height:0;min-width:0;display:grid;place-items:center;overflow:hidden;padding:6px;box-sizing:border-box}
+#padView .pads{max-width:none;margin:0;width:min(100%,72dvh);height:auto;aspect-ratio:3/2;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}
+#padView .pads.np16{width:min(100%,72dvh);aspect-ratio:1/1;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}
+@supports (container-type:size){
   #padView .pv-grids{container-type:size}
-  #padView .pads{width:min(100cqw,calc((100cqh - 24px) * 1.5 + 40px))} #padView .pads.np16{width:min(100cqw,100cqh)}}
-#padView .pad{min-height:0}
+  #padView .pads{width:min(100cqw,calc(100cqh * 3 / 2));height:min(100cqh,calc(100cqw * 2 / 3));aspect-ratio:auto}
+  #padView .pads.np16{width:min(100cqw,100cqh);height:min(100cqh,100cqw);aspect-ratio:auto}
+}
+#padView .pad{min-height:0;min-width:0;aspect-ratio:auto;overflow:hidden}
 /* AOG-PADS-KNOBS-V1: four knobs under the screen (Jimmy, 2026-10-28: "the knobs and jog wheel"; the wheel taken out the same day: "I do not like the knobs related to choosing a bank") */
 .pm-knobs{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;margin:0 0 12px}
 .pm-kgrp{display:flex;gap:14px;flex-wrap:wrap}
@@ -293,14 +295,15 @@ body.aog-play #padView{display:flex;flex-direction:column;position:fixed;inset:0
   #padView .pv-sp{display:none} #padView .pv-bn,#padView .pv-lab{display:none}
   #padView .pv-stage{gap:6px 8px;margin-bottom:6px} #padView .pv-bk .pm-b{min-height:40px;font-size:.85rem}
   #padView .pv-bk .pm-b{min-width:40px;padding:0 .6rem} #padView .pv-bk .pm-b:last-child{min-width:40px;padding:0 .45rem}
-  #padView .pv-grids{align-items:stretch} #padView .pads,#padView .pads.np16{width:100%;height:100%;grid-template-rows:repeat(4,minmax(0,1fr))} #padView .pad{aspect-ratio:auto} #padView .pv-scn{min-width:42px} #padView .pv-scenes .pm-b{min-height:40px}
+  #padView .pv-grids{align-items:center} #padView .pv-scn{min-width:42px} #padView .pv-scenes .pm-b{min-height:40px}
   #padView .pm-knobs{margin:0 0 6px;gap:6px 10px} #padView .pm-knob{width:42px;height:42px} #padView .pm-knob::before{inset:5px}
   #padView .pm-knob::after{top:6px;height:10px;transform-origin:50% 15px} #padView .pm-kn{min-width:52px;gap:1px} #padView .pm-kl{font-size:.68rem}}
 @media (max-height:500px){#padView .pv-bn,#padView .pv-lab{display:none}#padView .pv-bk .pm-b:last-child{min-width:48px}#padView .pv-stage{gap:6px 10px}}   /* a phone turned sideways: the letters only, one row */
 #padView.locked #pvClose{background:#2b2410;border-color:#ffd36b;color:#ffe9b0}
-/* AOG-PADS-WIDE-V1: turned sideways, the pads fill the whole screen (Jimmy's iPad, 2026-10-27: "The pads in horizontal mode are much smaller and don't take up the whole screen") */
-@media (orientation:landscape){#padView .pv-grids{align-items:stretch}#padView .pads,#padView .pads.np16{width:100%;max-width:none;height:auto;min-height:200px;grid-template-columns:repeat(4,minmax(60px,1fr));grid-template-rows:repeat(4,minmax(48px,1fr))}#padView .pad{aspect-ratio:auto;min-height:48px;min-width:60px}}
-#padView .pad .pn{font-size:clamp(14px,2.4vmin,22px)}
+/* Whole screen keeps a real machine: 16 pads are four by four, 24 are six by four. Square cells, centered, never stretched, never a 4-column reflow. */
+#padView #pads{max-width:none !important}
+#padView #pads .pad{min-width:0 !important;min-height:0 !important}
+#padView .pad .pn{font-size:clamp(10px,2.2vmin,18px)}
 
 .pad .pk.keyonly{display:none}
 @media (pointer:fine){ .pad .pk.keyonly{display:block} }
@@ -362,7 +365,7 @@ body.aog-play #padView{display:flex;flex-direction:column;position:fixed;inset:0
 /* ══ AOG-FINISH-PADS-V1 (Jimmy, 2026-10-09: "1, 3, 2, 4" — 2: each instrument its own finish). The pads as rubber: matte,
    a soft dish in the middle, a dark gap around each one as if set into the panel; a hit lights the pad from underneath in
    gold, only while your finger is on it. Nothing glows on its own. ══ */
-#pads .pad:not(.hit){background-color:#25282d;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='90'><filter id='r'><feTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0'/></filter><rect width='100%25' height='100%25' filter='url(%23r)'/></svg>"),
+#pads .pad:not(.hit):not(.down):not(.tube){background-color:#25282d;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='90'><filter id='r'><feTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0'/></filter><rect width='100%25' height='100%25' filter='url(%23r)'/></svg>"),
   radial-gradient(120% 120% at 50% 40%,#30343a 0%,#272a30 55%,#1d2024 100%)}
 #pads .pad{border-radius:10px;box-shadow:0 0 0 3px #0b0c0e,0 0 0 4px rgba(255,255,255,.05),inset 0 1px 0 rgba(255,255,255,.1),inset 0 -3px 6px rgba(0,0,0,.45)}
 #pads .pad.sel:not(.hit){box-shadow:0 0 0 3px #0b0c0e,0 0 0 4px rgba(255,211,107,.5),inset 0 0 0 2px #ffd36b,inset 0 -3px 6px rgba(0,0,0,.45)}
@@ -409,6 +412,18 @@ body.aog-play #padView{display:flex;flex-direction:column;position:fixed;inset:0
 #pads .pad.hit::after,#pads .pad.down::after{opacity:0}
 #pads .pad.hit .pi,#pads .pad.hit .pk,#pads .pad.hit .pc,#pads .pad.down .pi,#pads .pad.down .pk,#pads .pad.down .pc{color:#2b1d08}
 #pads .pad.down .po{background:#1f1206;color:#ffd36b}
+/* Sideways whole screen: one row of buttons, then all 24 pads, six by four, filling what's left. The Stage wall (scenes, mutes, Play along) stays off so the bottom row is not cut off. */
+@media (orientation:landscape){
+  body.aog-play #padView .pv-bar{flex-wrap:nowrap;gap:6px;margin-bottom:4px}
+  body.aog-play #padView.onstage .pv-stage,
+  body.aog-play #padView .aog-along,
+  body.aog-play #padView #pvStop,
+  body.aog-play #padView #pvLock{display:none !important}
+  body.aog-play #padView.onstage #pvBank{display:inline-block !important}
+  body.aog-play #padView #pads,
+  body.aog-play #padView #pads.np16{max-width:none !important;aspect-ratio:auto !important;grid-template-columns:repeat(6,minmax(0,1fr)) !important;grid-template-rows:repeat(4,minmax(0,1fr)) !important}
+  body.aog-play #padView #pads.np16 .pad{display:flex !important}
+}
 </style>
 <link rel="stylesheet" href="/aog-bench.css">
 <script src="/aog-vu.js"></script><!-- AOG-ROOM-VU-V1: before any sound, so the small VU meters hear it -->
@@ -565,7 +580,7 @@ body.aog-play #padView{display:flex;flex-direction:column;position:fixed;inset:0
   <div class="pv-stage" id="pvStageRow"><div class="pv-banks" id="pvBanks"></div><div class="pv-scenes" id="pvScenes"></div></div>
   <div class="pv-grids" id="pvGrid"></div>
 </div>
-<script src="/front/dda435fb71c0.js"></script>
+<script src="/front/0b697447740d.js"></script>
 
 <!-- morph script removed: the bar is gone -->
 </body>
