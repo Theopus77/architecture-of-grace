@@ -144,7 +144,7 @@
     kick: ["KICK", [1, 2, 2], "Deep kick", "Bombo profundo"], snare: ["SNARE", [1, 2, 2], "Low snare", "Caja grave"],
     ch: ["HAT", [1, 2, 1], "Hat", "Charles"], oh: ["OPEN", [1, 1, 1], "Open hat", "Charles abierto"],
     clap: ["CLAP", [1, 2, 1], "Clap", "Palmas"], tom: ["LOWTOM", [1, 1, 1], "Sub tom", "Tom subgrave"],
-    rim: ["STICK", [1, 1, 1], "Click", "Clic"], bell: ["SCRTCH", [1, 2, 1], "Rumble", "Retumbo"] }));
+    rim: ["STICK", [1, 1, 1], "Click", "Clic"], bell: ["SCRTCH", [1, 2, 1], "Vinyl", "Vinilo"] }));
   KITS.BZ = K("world", "latin2", "Brazilian · samba", "Brasil · samba", DK({
     kick: ["BOMBO", [1, 2, 1], "Surdo", "Surdo"], snare: ["TIMBAL", [1, 2, 1], "Caixa", "Caixa"],
     ch: ["GUIRO", [1, 1, 1], "Ganzá", "Ganzá"], oh: ["SHAKER", [1, 1, 1], "Chocalho", "Chocalho"],
@@ -332,7 +332,7 @@
     kick: ["KICK", [1, 2, 2], "Kick (stacked)", "Bombo (apilado)"], snare: ["SNARE", [1, 2, 2], "Snare (stacked)", "Caja (apilada)"],
     ch: ["HAT", [1, 2, 1], "Hi-hat", "Charles"], oh: ["OPEN", [1, 1, 1], "Open hi-hat", "Charles abierto"],
     clap: ["CLAP", [1, 2, 1], "Clap", "Palmas"], tom: ["LOWTOM", [1, 1, 1], "Low tom", "Tom grave"],
-    rim: ["STICK", [1, 1, 1], "Stick", "Baquetas"], bell: ["SCRTCH", [1, 2, 1], "Scratch", "Scratch"] }));
+    rim: ["STICK", [1, 1, 1], "Stick", "Baquetas"], bell: ["SCRTCH", [1, 2, 1], "Vinyl", "Vinilo"] }));
   KITS.BM = K("electronic", "crunch", "Crunchy beat machine", "Caja de ritmos crujiente", DK({
     kick: ["KICK", [1, 2, 2], "Kick", "Bombo"], snare: ["SNARE", [1, 2, 2], "Snare", "Caja"],
     ch: ["HAT", [1, 2, 2], "Hi-hat", "Charles"], oh: ["OPEN", [1, 2, 2], "Open hi-hat", "Charles abierto"],
