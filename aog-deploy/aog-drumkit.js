@@ -48,7 +48,7 @@
    file plays as before. ════════════════════════════════════════════════════════════════════════════════════════ */
 (function (root) {
   "use strict";
-  var BASE = "/audio/drums/", VER = "7";   /* 5: Kit Y's kicks stop ringing low into the next beat (kick_rattle.py --tail; Jimmy, 2026-10-06: "it sounds like a wind up") · 4: the snare-wire buzz in eight kits' kicks quieted (music-handoff/tools/drumkits/kick_rattle.py; Jimmy, 2026-10-06: "a spring before the snare") · 3: Kit T's kick made again with its body, so it is a drum, not a stick (Jimmy, 2026-10-04) (2 was its two hard kicks brought under full scale) */
+  var BASE = "/audio/drums/", VER = "8";   /* 5: Kit Y's kicks stop ringing low into the next beat (kick_rattle.py --tail; Jimmy, 2026-10-06: "it sounds like a wind up") · 4: the snare-wire buzz in eight kits' kicks quieted (music-handoff/tools/drumkits/kick_rattle.py; Jimmy, 2026-10-06: "a spring before the snare") · 3: Kit T's kick made again with its body, so it is a drum, not a stick (Jimmy, 2026-10-04) (2 was its two hard kicks brought under full scale) */
   var HI = 44100, LO = 26040;
   /* A pad: the name it shows, the file it plays (name-s / name-m / name-h, numbered when there are two or more takes),
      and how many takes each layer has: [soft, normal, hard]. hat:1 = it shuts the open hat, as a foot does.
@@ -164,7 +164,7 @@
     kick: ["GHE", [2, 2, 2], "Bayan · ghe", "Bayan · ghe"], snare: ["NA", [1, 1, 1], "Dayan · na", "Dayan · na"],
     ch: ["TE", [2, 2, 2], "Dayan · te", "Dayan · te"], oh: ["TIN", [2, 2, 2], "Dayan · tin", "Dayan · tin"],
     clap: ["TUN", [2, 2, 2], "Dayan · tun", "Dayan · tun"], tom: ["DHA", [2, 2, 2], "Dha", "Dha"],
-    rim: ["KE", [2, 2, 2], "Ke", "Ke"], bell: ["GLIDE", [2, 2, 2], "Glide", "Deslizamiento"] }));
+    rim: ["KE", [2, 2, 2], "Ke", "Ke"], bell: ["GLIDE", [1, 2, 2], "Glide", "Deslizamiento"] }));
   KITS.CB = K("world", "congas", "Caribbean · congas", "Caribe · congas", DK({
     kick: ["CGBASS", [2, 2, 2], "Conga bass", "Conga grave"], snare: ["CGSLAP", [2, 2, 2], "Conga slap", "Conga slap"],
     ch: ["CGMUTE", [2, 2, 2], "Conga muted", "Conga tapado"], oh: ["CGOPEN", [2, 2, 2], "Conga open", "Conga abierto"],
