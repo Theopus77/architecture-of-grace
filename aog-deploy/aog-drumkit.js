@@ -48,7 +48,7 @@
    file plays as before. ════════════════════════════════════════════════════════════════════════════════════════ */
 (function (root) {
   "use strict";
-  var BASE = "/audio/drums/", VER = "8";   /* 5: Kit Y's kicks stop ringing low into the next beat (kick_rattle.py --tail; Jimmy, 2026-10-06: "it sounds like a wind up") · 4: the snare-wire buzz in eight kits' kicks quieted (music-handoff/tools/drumkits/kick_rattle.py; Jimmy, 2026-10-06: "a spring before the snare") · 3: Kit T's kick made again with its body, so it is a drum, not a stick (Jimmy, 2026-10-04) (2 was its two hard kicks brought under full scale) */
+  var BASE = "/audio/drums/", VER = "9";   /* 5: Kit Y's kicks stop ringing low into the next beat (kick_rattle.py --tail; Jimmy, 2026-10-06: "it sounds like a wind up") · 4: the snare-wire buzz in eight kits' kicks quieted (music-handoff/tools/drumkits/kick_rattle.py; Jimmy, 2026-10-06: "a spring before the snare") · 3: Kit T's kick made again with its body, so it is a drum, not a stick (Jimmy, 2026-10-04) (2 was its two hard kicks brought under full scale) */
   var HI = 44100, LO = 26040;
   /* A pad: the name it shows, the file it plays (name-s / name-m / name-h, numbered when there are two or more takes),
      and how many takes each layer has: [soft, normal, hard]. hat:1 = it shuts the open hat, as a foot does.
@@ -154,7 +154,7 @@
     kick: ["DOUM", [2, 2, 2], "Doum", "Doum"], snare: ["TEK", [2, 2, 2], "Tek", "Tek"],
     ch: ["KA", [2, 2, 2], "Ka", "Ka"], oh: ["PA", [2, 2, 2], "Pa", "Pa"],
     clap: ["JINGLE", [2, 2, 2], "Jingles", "Sonajas"], tom: ["FRAMLO", [2, 2, 2], "Frame low", "Marco grave"],
-    rim: ["FRAMHI", [2, 2, 2], "Frame high", "Marco agudo"], bell: ["JINGLE", [1, 1, 1], "Zill", "Zill"] }));
+    rim: ["FRAMHI", [2, 2, 2], "Frame high", "Marco agudo"], bell: ["ZILLS", [1, 1, 1], "Zill", "Zill"] }));
   KITS.WD = K("world", "handdrums", "West African · djembe", "África occidental · yembé", DK({
     kick: ["DJBASS", [2, 2, 2], "Djembe bass", "Yembé grave"], snare: ["DJTONE", [2, 2, 2], "Djembe tone", "Yembé tono"],
     ch: ["DJSLAP", [2, 2, 2], "Djembe slap", "Yembé slap"], oh: ["MARACA", [2, 2, 2], "Maracas", "Maracas"],
