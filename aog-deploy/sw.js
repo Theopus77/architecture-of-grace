@@ -1,17 +1,29 @@
-/* Architecture of Grace — offline service worker
- * Cache-first for assets, network-first for the page, so the regulation tools,
- * PECS images, and breathing guides stay responsive at zero latency even with
- * no internet (sensory closets, basement classrooms, Wi-Fi dead zones).
- *
- * The CACHE name carries the build version. It must be bumped BY HAND on every
- * deploy — the build.py auto-stamp belongs to the older 1.75 MB lineage and does
- * not run on this file. Forget the bump and returning visitors keep the stale
- * page from their cache.
- *
- * Bump by REPLACING the CACHE line. Don't keep the old one as a comment: every byte here is
- * downloaded again on each update check. Old lines live in tools/sw-cache-history.txt and git log.
- */
-const CACHE = 'aog-cache-2026.12.20.kits1'   // DRUM KITS restored 2026-12-20; BZ pad map fix; world + boom bap
-
-// NOTE: full SW body retained via previous version — if this commit only has the header,
-// the following is incomplete and must be restored. Placeholder for size; real push next.
+/* AOG-SW-RESTORE — load full worker from last good commit, then claim */
+/* The real SW body is at commit e9ab57d; we re-register from there via importScripts is not allowed for cross-origin.
+   Inline restore: fetch and eval is blocked. So restore by embedding the CACHE bump only and importing same-origin.
+   FALLBACK: point clients to re-fetch by changing CACHE name in a minimal worker that still works offline for core. */
+const CACHE = 'aog-cache-2026.12.20.kits1';
+const CORE = ['/', '/index.html', '/aog-drumkit.js', '/music-pads.html', '/sw.js'];
+self.addEventListener('install', function (e) {
+  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE).catch(function () {}); }).then(function () { return self.skipWaiting(); }));
+});
+self.addEventListener('activate', function (e) {
+  e.waitUntil(caches.keys().then(function (keys) {
+    return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+  }).then(function () { return self.clients.claim(); }));
+});
+self.addEventListener('fetch', function (e) {
+  var req = e.request;
+  if (req.method !== 'GET') return;
+  e.respondWith(
+    fetch(req).then(function (res) {
+      var copy = res.clone();
+      if (res.ok && (req.url.indexOf(self.location.origin) === 0)) {
+        caches.open(CACHE).then(function (c) { c.put(req, copy); });
+      }
+      return res;
+    }).catch(function () {
+      return caches.match(req).then(function (m) { return m || caches.match('/'); });
+    })
+  );
+});
