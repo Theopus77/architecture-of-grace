@@ -48,7 +48,7 @@
    file plays as before. ════════════════════════════════════════════════════════════════════════════════════════ */
 (function (root) {
   "use strict";
-  var BASE = "/audio/drums/", VER = "6";   /* 5: Kit Y's kicks stop ringing low into the next beat (kick_rattle.py --tail; Jimmy, 2026-10-06: "it sounds like a wind up") · 4: the snare-wire buzz in eight kits' kicks quieted (music-handoff/tools/drumkits/kick_rattle.py; Jimmy, 2026-10-06: "a spring before the snare") · 3: Kit T's kick made again with its body, so it is a drum, not a stick (Jimmy, 2026-10-04) (2 was its two hard kicks brought under full scale) */
+  var BASE = "/audio/drums/", VER = "7";   /* 5: Kit Y's kicks stop ringing low into the next beat (kick_rattle.py --tail; Jimmy, 2026-10-06: "it sounds like a wind up") · 4: the snare-wire buzz in eight kits' kicks quieted (music-handoff/tools/drumkits/kick_rattle.py; Jimmy, 2026-10-06: "a spring before the snare") · 3: Kit T's kick made again with its body, so it is a drum, not a stick (Jimmy, 2026-10-04) (2 was its two hard kicks brought under full scale) */
   var HI = 44100, LO = 26040;
   /* A pad: the name it shows, the file it plays (name-s / name-m / name-h, numbered when there are two or more takes),
      and how many takes each layer has: [soft, normal, hard]. hat:1 = it shuts the open hat, as a foot does.
@@ -150,26 +150,26 @@
     ch: ["GUIRO", [1, 1, 1], "Ganzá", "Ganzá"], oh: ["SHAKER", [1, 1, 1], "Chocalho", "Chocalho"],
     clap: ["CLAVE", [1, 2, 1], "Palmas", "Palmas"], tom: ["CONGA", [1, 2, 1], "Repinique", "Repinique"],
     rim: ["BONGO", [1, 2, 1], "Tamborim", "Tamborim"], bell: ["AGOGO", [1, 1, 1], "Agogô", "Agogó"] }));
-  KITS.ME2 = K("world", "handdrums", "Middle Eastern · frame", "Medio Oriente · pandero", DK({
-    kick: ["KICK", [1, 2, 2], "Doum", "Doum"], snare: ["SNARE", [1, 2, 2], "Tek", "Tek"],
-    ch: ["HAT", [1, 2, 1], "Pa", "Pa"], oh: ["OPEN", [1, 1, 1], "Shaker", "Chasquido"],
-    clap: ["CLAP", [1, 2, 1], "Clap", "Palmas"], tom: ["TOM", [1, 1, 1], "Frame", "Pandero"],
-    rim: ["RIM", [1, 1, 1], "Rim", "Aro"], bell: ["BELL", [1, 2, 1], "Zill", "Zill"] }));
+  KITS.ME2 = K("world", "mideast", "Middle Eastern · frame", "Medio Oriente · pandero", DK({
+    kick: ["DOUM", [2, 2, 2], "Doum", "Doum"], snare: ["TEK", [2, 2, 2], "Tek", "Tek"],
+    ch: ["KA", [2, 2, 2], "Ka", "Ka"], oh: ["PA", [2, 2, 2], "Pa", "Pa"],
+    clap: ["JINGLE", [2, 2, 2], "Jingles", "Sonajas"], tom: ["FRAMLO", [2, 2, 2], "Frame low", "Marco grave"],
+    rim: ["FRAMHI", [2, 2, 2], "Frame high", "Marco agudo"], bell: ["JINGLE", [1, 1, 1], "Zill", "Zill"] }));
   KITS.WD = K("world", "handdrums", "West African · djembe", "África occidental · yembé", DK({
-    kick: ["KICK", [1, 2, 2], "Djembe bass", "Yembé grave"], snare: ["SNARE", [1, 2, 2], "Djembe tone", "Yembé tono"],
-    ch: ["HAT", [1, 2, 1], "Djembe slap", "Yembé slap"], oh: ["OPEN", [1, 1, 1], "Shaker", "Chasquido"],
-    clap: ["CLAP", [1, 2, 1], "Clap", "Palmas"], tom: ["TOM", [1, 1, 1], "Cajón", "Cajón"],
-    rim: ["RIM", [1, 1, 1], "Rim", "Aro"], bell: ["BELL", [1, 2, 1], "Bell", "Campana"] }));
+    kick: ["DJBASS", [2, 2, 2], "Djembe bass", "Yembé grave"], snare: ["DJTONE", [2, 2, 2], "Djembe tone", "Yembé tono"],
+    ch: ["DJSLAP", [2, 2, 2], "Djembe slap", "Yembé slap"], oh: ["MARACA", [2, 2, 2], "Maracas", "Maracas"],
+    clap: ["CLAP", [1, 2, 2], "Clap", "Palmas"], tom: ["CAJBASS", [2, 2, 2], "Cajón", "Cajón"],
+    rim: ["CAJSLAP", [2, 2, 2], "Cajón slap", "Cajón golpe"], bell: ["COWBELL", [1, 1, 1], "Cowbell", "Cencerro"] }));
   KITS.IN = K("world", "tabla", "Indian · tabla", "India · tabla", DK({
-    kick: ["KICK", [1, 2, 2], "Bayan", "Bayan"], snare: ["SNARE", [1, 2, 2], "Dayan", "Dayan"],
-    ch: ["HAT", [1, 2, 1], "Na", "Na"], oh: ["OPEN", [1, 1, 1], "Tin", "Tin"],
-    clap: ["CLAP", [1, 2, 1], "Te", "Te"], tom: ["TOM", [1, 1, 1], "Dha", "Dha"],
-    rim: ["RIM", [1, 1, 1], "Ka", "Ka"], bell: ["BELL", [1, 2, 1], "Tun", "Tun"] }));
+    kick: ["GHE", [2, 2, 2], "Bayan · ghe", "Bayan · ghe"], snare: ["NA", [1, 1, 1], "Dayan · na", "Dayan · na"],
+    ch: ["TE", [2, 2, 2], "Dayan · te", "Dayan · te"], oh: ["TIN", [2, 2, 2], "Dayan · tin", "Dayan · tin"],
+    clap: ["TUN", [2, 2, 2], "Dayan · tun", "Dayan · tun"], tom: ["DHA", [2, 2, 2], "Dha", "Dha"],
+    rim: ["KE", [2, 2, 2], "Ke", "Ke"], bell: ["GLIDE", [2, 2, 2], "Glide", "Deslizamiento"] }));
   KITS.CB = K("world", "congas", "Caribbean · congas", "Caribe · congas", DK({
-    kick: ["KICK", [1, 2, 2], "Conga open", "Conga abierto"], snare: ["SNARE", [1, 2, 2], "Conga slap", "Conga slap"],
-    ch: ["HAT", [1, 2, 1], "Conga muted", "Conga tapado"], oh: ["OPEN", [1, 1, 1], "Bongo", "Bongó"],
-    clap: ["CLAP", [1, 2, 1], "Clave", "Clave"], tom: ["TOM", [1, 1, 1], "Timbale", "Timbal"],
-    rim: ["RIM", [1, 1, 1], "Rim", "Aro"], bell: ["BELL", [1, 2, 1], "Cowbell", "Cencerro"] }));
+    kick: ["CGBASS", [2, 2, 2], "Conga bass", "Conga grave"], snare: ["CGSLAP", [2, 2, 2], "Conga slap", "Conga slap"],
+    ch: ["CGMUTE", [2, 2, 2], "Conga muted", "Conga tapado"], oh: ["CGOPEN", [2, 2, 2], "Conga open", "Conga abierto"],
+    clap: ["BGSLAP", [2, 2, 2], "Bongo slap", "Bongó slap"], tom: ["TUMBA", [2, 2, 2], "Tumba", "Tumba"],
+    rim: ["BGHIGH", [2, 2, 2], "Bongo high", "Bongó agudo"], bell: ["BGLOW", [2, 2, 2], "Bongo low", "Bongó grave"] }));
   KITS.HP = { dir: "handperc", en: "Hand percussion", es: "Percusión de mano", hand: 1,
     pads: { kick: W2("WBLOW", [3, 3, 3], "Woodblock · low", "Bloque de madera · grave", { look: "small" }),
             snare: W2("TAMBHIT", [2, 2, 2], "Tambourine · hit", "Pandereta · golpe"),
