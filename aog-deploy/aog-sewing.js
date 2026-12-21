@@ -1192,7 +1192,7 @@ function words() {
   $("mastL").textContent = L("Watch each stitch up close, step by step.", "Mira cada puntada de cerca, paso a paso.");
   $("langBtn").textContent = es() ? "EN" : "ES";
   $("themeBtn").textContent = document.documentElement.getAttribute("data-theme") === "dark" ? L("Light", "Claro") : L("Dark", "Oscuro");
-  $("nav").innerHTML = `<a href="/kitchen">${L("Kitchen & Sewing Table", "Cocina y mesa de costura")}</a>`;
+  $("nav").innerHTML = `<a href="/kitchen-lab">${L("The Kitchen Lab", "El laboratorio de cocina")}</a><a href="/facs-course">${L("The course", "El curso")}</a>`;
   $("foot").textContent = L("Architecture of Grace · The Sewing Room · Needles and pins live in the pincushion. Children sew and iron with a grown-up nearby.",
     "Architecture of Grace · El Taller de Costura · Las agujas y los alfileres viven en el alfiletero. Los niños cosen y planchan con un adulto cerca.");
 }
