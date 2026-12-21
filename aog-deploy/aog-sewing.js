@@ -1439,6 +1439,5 @@ const start = location.hash.slice(1);
 openMove(MOVES[start] ? start : S.move, !!MOVES[start]);
 // the words are up; the 3D room comes right after, without holding them back
 setTimeout(load3D, 100);
-  setTimeout(() => { if (G3state === "loading") load3D(); }, 3000);
-  setTimeout(() => { if (G3state === "loading" && $("loading") && !$("loading").hidden) { $("loadTxt").textContent = L("3D sewing room unavailable. Try Chrome or Firefox.", "Taller 3D no disponible. Prueba Chrome o Firefox."); } }, 10000);
+  setTimeout(() => { if (G3state === "loading" && $("loading") && !$("loading").hidden) { $("loadTxt").textContent = L("3D sewing room unavailable. Try Chrome or Firefox.", "Taller 3D no disponible. Prueba Chrome o Firefox."); } }, 12000);
 })();
