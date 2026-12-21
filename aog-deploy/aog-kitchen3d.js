@@ -45,7 +45,16 @@ export async function create(opts) {
   const phone = Math.min(innerWidth, innerHeight) < 600;
   const canvas = document.createElement("canvas"); canvas.setAttribute("aria-hidden", "true");
   host.insertBefore(canvas, opts.before || null);
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance", preserveDrawingBuffer: false });
+  const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+  const rendererOpts = { canvas, antialias: !isSafari, alpha: false, preserveDrawingBuffer: false };
+  if (!isSafari) rendererOpts.powerPreference = "high-performance";
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer(rendererOpts);
+  } catch (e) {
+    console.warn("WebGLRenderer failed, retrying simpler:", e);
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false });
+  }
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
