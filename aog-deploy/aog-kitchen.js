@@ -338,16 +338,24 @@ document.addEventListener("keydown", e => {
 /* ── the 3D kitchen, right after the words ── */
 function load3D() {
   K3state = "loading";
-  import("/aog-kitchen3d.js").then(m => m.create({ host: $("stage"), before: $("clock"), dark: isDark(), view: S.view, R })).then(k => {
-    K3 = k; K3state = "ready"; $("wait").hidden = true;
-    K3.load(rec); K3.show(P.k, P.u);
+  const stage = $("stage"), wait = $("wait");
+  import("/aog-kitchen3d.js").then(m => m.create({ host: stage, before: $("clock"), dark: isDark(), view: S.view, R })).then(k => {
+    K3 = k; K3state = "ready";
+    if (wait) wait.hidden = true;
+    try { K3.load(rec); K3.show(P.k, P.u); } catch (e) { console.warn("Kitchen show:", e); }
     window.addEventListener("pagehide", () => { if (K3) { K3.dispose(); K3 = null; } }, { once: true });
-  }).catch(err => { K3state = "fail"; console.warn("Kitchen 3D:", err && err.message); words(); });
+  }).catch(err => {
+    K3state = "fail";
+    console.warn("Kitchen 3D:", err && err.message);
+    if (wait) wait.innerHTML = "<span>" + L("3D kitchen unavailable on this device.", "Cocina 3D no disponible en este dispositivo.") + "</span>";
+  });
+  // safety: hide overlay after 8 s even if the promise is slow
+  setTimeout(() => { if (wait && !wait.hidden && stage.querySelector("canvas")) wait.hidden = true; }, 8000);
 }
 
 /* for the site's checks (tools/check-kitchen.js) */
 window.AOGKitchen = { R, P, state: S, go, setStep, setView, openRecipe, openSkill, openMode, route, plan, readDraft, mine,
   get K3() { return K3; }, get K3state() { return K3state; }, get rec() { return rec; }, REDUCE };
 words(); modes(); views(); route();
-if ("requestIdleCallback" in window) requestIdleCallback(load3D, { timeout: 400 }); else setTimeout(load3D, 50);
+setTimeout(load3D, 100);
 })();
