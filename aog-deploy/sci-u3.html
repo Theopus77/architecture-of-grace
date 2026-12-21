@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><style id="aog-first-paint">/* AOG-ONE-PAINT-V1 (2026-09-27) — Jimmy: moving between units was "very choppy, makes me sick". The page now shows once, fully built: it waits on its paper colour until the shared scripts and fonts are in (aog-sketch.js adds .aog-ready), and never longer than ~1 s even if a script fails. No fade, no motion. */html{background:#F7F2E6}html[data-theme="dark"]{background:#0A1E33}html:not(.aog-ready) body{visibility:hidden;animation:aogOnePaint 0s linear 1.1s forwards}@keyframes aogOnePaint{to{visibility:visible}}@media print{html:not(.aog-ready) body{visibility:visible;animation:none}}</style><script>/* AOG-LIGHT-START-V1 — Jimmy: "All pages should start in light mode." Light unless this site was switched to dark. */(function(){var h=document.documentElement;if(!h.getAttribute("data-theme"))h.setAttribute("data-theme","light");})();</script>
+<meta charset="utf-8">
+<style id="aog-first-paint">/* AOG-ONE-PAINT-V1 (2026-09-27) — Jimmy: moving between units was "very choppy, makes me sick". The page now shows once, fully built: it waits on its paper colour until the shared scripts and fonts are in (aog-sketch.js adds .aog-ready), and never longer than ~1 s even if a script fails. No fade, no motion. */html{background:#F7F2E6}html[data-theme="dark"]{background:#0A1E33}html:not(.aog-ready) body{visibility:hidden;animation:aogOnePaint 0s linear 1.1s forwards}@keyframes aogOnePaint{to{visibility:visible}}@media print{html:not(.aog-ready) body{visibility:visible;animation:none}}</style><script>/* AOG-LIGHT-START-V1 — Jimmy: "All pages should start in light mode." Light unless this site was switched to dark. */(function(){var h=document.documentElement;if(!h.getAttribute("data-theme"))h.setAttribute("data-theme","light");})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* .30eg: begin in light. Dark only when this device chose it - the stored choice, never the OS setting, decides. Same key as every Interior page. */
 (function(){var t="light";try{if(localStorage.getItem("aog.theme.lightstart.v1")==="1"&&localStorage.getItem("aog.interior.ws.v1.theme")==="dark")t="dark";}catch(e){}document.documentElement.setAttribute("data-theme",t);})();</script>
@@ -209,6 +210,7 @@ a{color:var(--navy-2)}
 .lbtn{min-height:44px; padding:8px 14px; border-radius:999px; border:1px solid var(--rule); background:var(--field); cursor:pointer; font-weight:700; font-size:.88rem; display:inline-flex; align-items:center; gap:8px}
 .lbtn svg{width:16px; height:16px}
 .lbtn[aria-pressed="true"]{background:var(--navy); color:var(--on-navy); border-color:var(--navy)}
+.lbtn.try{color:inherit; text-decoration:none}
 :root[data-theme="dark"] .lbtn[aria-pressed="true"]{background:var(--gold); color:#12161C; border-color:var(--gold)}
 
 /* the look panel: a source on parchment, a bar chart, a scenario */
@@ -236,6 +238,16 @@ a{color:var(--navy-2)}
 .chart line.ax{stroke:var(--rule); stroke-width:1}
 
 /* checks */
+.gradual{grid-column:1/-1; margin-top:4px; padding:4px 2px 2px; border-top:1px solid var(--rule-soft)}
+.gradual .k{font:700 .7rem var(--sans); letter-spacing:.18em; text-transform:uppercase; color:var(--navy-2); margin:12px 0 6px}
+.gradual .ido-note{margin:0 0 4px; font-size:.95rem; color:var(--ink-soft)}
+.plist{margin:.2em 0 .4em; padding-left:1.3em}
+.pitem{margin:0 0 .75em}
+.pitem .pq{margin:0}
+.phint{margin:.2em 0 0; font-size:.92rem; color:var(--ink-soft)}
+.pans{margin-top:.2em}
+.pans summary{cursor:pointer; font:700 .82rem var(--sans); color:var(--navy-2)}
+.pans p{margin:.25em 0 0}
 .checks{margin-top:14px; padding:12px 14px 6px; border-top:1px solid var(--rule-soft); grid-column:1/-1}
 .checks .k{font:700 .7rem var(--sans); letter-spacing:.18em; text-transform:uppercase; color:var(--navy-2); margin-bottom:8px; display:flex; justify-content:space-between; gap:8px; align-items:center}
 .checks .score{font:800 .9rem var(--cond); letter-spacing:.06em; color:var(--good); min-width:3ch; text-align:right}
@@ -402,7 +414,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 
 
 </style>
-<style id="aog-pencil-veil">.spread .scene .pencil-veil{position:absolute;inset:0;display:block;pointer-events:none;background:linear-gradient(90deg,rgba(10,30,51,.93) 0%,rgba(10,30,51,.86) 28%,rgba(10,30,51,.6) 42%,rgba(10,30,51,.22) 53%,rgba(10,30,51,0) 61%),linear-gradient(180deg,rgba(10,30,51,0) 42%,rgba(10,30,51,.86) 78%,rgba(10,30,51,.95) 100%)}@media (max-width:720px){.spread .scene .pencil-veil{background:linear-gradient(180deg,rgba(10,30,51,.06) 0%,rgba(10,30,51,.16) 22%,rgba(10,30,51,.76) 35%,rgba(10,30,51,.93) 44%,rgba(10,30,51,.97) 100%)}}</style></head>
+</head>
 <body>
 <script src="/aog-topbar.js"></script>
 <script src="/aog-grace.js" defer></script>
@@ -424,11 +436,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <div class="jump no-print"><label><span data-en="Jump to another unit" data-es="Ir a otra unidad">Jump to another unit</span>
 <select id="jumpSel">
 <optgroup label="Social Studies · Grades K–2">
-<option value="social-studies-course.html">Social Studies · Course contents</option>
-<option value="ssc-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Me, My Family, My School</option>
-<option value="ssc-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Our Community</option>
-<option value="ssc-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Maps and Places</option>
-<option value="ssc-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Then and Now, and Our Country</option>
 <option value="s7-me-family-class.html">Me, My Family, My Class</option>
 <option value="s8-rules-fair-choices.html">Rules and Fair Choices</option>
 <option value="s9-maps-where-things-are.html">Maps: Where Things Are</option>
@@ -437,12 +444,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="s12-symbols-stories.html">Symbols and Stories of Our Country</option>
 </optgroup>
 <optgroup label="Social Studies · Grades 3–5">
-<option value="social-studies-course.html">Social Studies · Course contents</option>
-<option value="ssc-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Illinois: Land and People</option>
-<option value="ssc-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · The First Peoples of North America</option>
-<option value="ssc-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Colonies to a New Nation</option>
-<option value="ssc-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Government: Local, State, National</option>
-<option value="ssc-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Money, Markets and Regions</option>
 <option value="s1-government.html">Government: Local, State, National</option>
 <option value="s2-communities-illinois.html">Communities and Illinois</option>
 <option value="s3-first-peoples.html">The First Peoples</option>
@@ -451,23 +452,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="s6-maps-us-regions.html">Maps and Regions of the United States</option>
 </optgroup>
 <optgroup label="Social Studies · Grades 6–8">
-<option value="social-studies-course.html">Social Studies · Course contents</option>
-<option value="ssc-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The First Civilizations</option>
-<option value="ssc-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Classical Worlds</option>
-<option value="ssc-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Faiths, Empires and Exchange</option>
-<option value="ssc-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Geography of the World</option>
-<option value="ssc-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Citizens of Illinois</option>
-<option value="us-history.html">U.S. History · Course contents</option>
-<option value="ush-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Early Encounters</option>
-<option value="ush-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · English Settlement</option>
-<option value="ush-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · A New Nation</option>
-<option value="ush-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · The Early Republic</option>
-<option value="ush-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Pushing National Boundaries</option>
-<option value="ush-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Civil War and Reconstruction</option>
-<option value="ush-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · America on the Move</option>
-<option value="ush-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Twentieth-Century Crises</option>
-<option value="ush-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Postwar America</option>
-<option value="ush-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · America in a Changing World</option>
 <option value="b9-new-nation.html">A More Perfect Union</option>
 <option value="b9-new-nation.html?mod=founding">&nbsp;&nbsp;&nbsp;&nbsp;The Founding · 1776–1791</option>
 <option value="b9-new-nation.html?mod=branches">&nbsp;&nbsp;&nbsp;&nbsp;Civics · The Three Branches</option>
@@ -478,24 +462,12 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="s15-reconstruction-to-present.html">Reconstruction to the Present</option>
 </optgroup>
 <optgroup label="Social Studies · Grades 9–10">
-<option value="social-studies-course.html">Social Studies · Course contents</option>
-<option value="ssc-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · World History: Empires and Exchange</option>
-<option value="ssc-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Revolutions and the Modern World</option>
-<option value="ssc-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · The Twentieth-Century World</option>
-<option value="ssc-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Human Geography</option>
-<option value="ssc-u19.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 19 · Civics: Rights, Power and Participation</option>
 <option value="s16-empires-and-exchange.html">Empires and Exchange</option>
 <option value="s17-revolutions-modern-world.html">Revolutions and the Modern World</option>
 <option value="s18-human-geography.html">Human Geography</option>
 <option value="s19-civics-rights-power.html">Civics: Rights, Power and Participation</option>
 </optgroup>
 <optgroup label="Social Studies · Grades 11–12">
-<option value="social-studies-course.html">Social Studies · Course contents</option>
-<option value="ssc-u20.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 20 · U.S. History: Industry to the Progressive Era</option>
-<option value="ssc-u21.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 21 · U.S. History: World Wars and the Cold War</option>
-<option value="ssc-u22.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 22 · U.S. History: Civil Rights to Today</option>
-<option value="ssc-u23.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 23 · Government and Economics</option>
-<option value="ssc-u24.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 24 · Capstone: Inquiry from the Sources</option>
 <option value="s20-industry-progressive-era.html">Industry to the Progressive Era</option>
 <option value="s21-world-wars-cold-war.html">The World Wars and the Cold War</option>
 <option value="s22-civil-rights-to-today.html">Civil Rights to Today</option>
@@ -514,12 +486,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="religions-hub.html">All of World Religions — every band</option>
 </optgroup>
 <optgroup label="Math · Grades K–2">
-<option value="math-course.html">Math · Course contents</option>
-<option value="mth-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Counting and Numbers</option>
-<option value="mth-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Adding and Subtracting</option>
-<option value="mth-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Place Value to 1,000</option>
-<option value="mth-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Measuring, Time and Money</option>
-<option value="mth-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Shapes and Equal Shares</option>
 <option value="m15-counting-how-many.html">Counting and how many</option>
 <option value="m16-add-subtract-within-20.html">Adding and subtracting within 20</option>
 <option value="m17-tens-ones-hundreds.html">Tens and ones, then hundreds</option>
@@ -528,13 +494,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="m20-shapes-equal-shares.html">Shapes and equal shares</option>
 </optgroup>
 <optgroup label="Math · Grades 3–5">
-<option value="math-course.html">Math · Course contents</option>
-<option value="mth-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Multiplication and Division</option>
-<option value="mth-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Place Value and Multi-Digit Arithmetic</option>
-<option value="mth-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Fractions</option>
-<option value="mth-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Decimals</option>
-<option value="mth-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Measurement and Data</option>
-<option value="mth-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Geometry and the Coordinate Plane</option>
 <option value="m21-multiplication-division-meaning.html">Multiplication and division: what they mean</option>
 <option value="m22-multi-digit-multiplication.html">Multi-digit multiplication</option>
 <option value="m23-fractions-add-subtract-multiply.html">Fractions: add, subtract, multiply</option>
@@ -543,13 +502,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="m26-geometry-coordinate-plane.html">Geometry and the coordinate plane</option>
 </optgroup>
 <optgroup label="Math · Grades 6–8">
-<option value="math-course.html">Math · Course contents</option>
-<option value="mth-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Ratios, Rates and Proportions</option>
-<option value="mth-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · The Number System</option>
-<option value="mth-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Expressions, Equations and Inequalities</option>
-<option value="mth-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Functions and Linear Equations</option>
-<option value="mth-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Geometry</option>
-<option value="mth-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Statistics and Probability</option>
 <option value="interior-math.html">The 7th-grade year, month by month</option>
 <option value="concepts-and-data.html">Number Concepts &amp; Data</option>
 <option value="b10-interior-math.html">The Fall Skills</option>
@@ -582,12 +534,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="m37-pythagorean-theorem.html">The Pythagorean theorem</option>
 </optgroup>
 <optgroup label="Math · Grades 9–10">
-<option value="math-course.html">Math · Course contents</option>
-<option value="mth-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Algebra I: Linear Equations, Functions and Systems</option>
-<option value="mth-u19.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 19 · Algebra I: Exponents, Polynomials and Quadratics</option>
-<option value="mth-u20.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 20 · Geometry: Reasoning, Congruence and Triangles</option>
-<option value="mth-u21.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 21 · Geometry: Similarity, Trigonometry and Circles</option>
-<option value="mth-u22.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 22 · Statistics in Algebra I</option>
 <option value="m38-alg1-linear-equations-inequalities.html">Algebra I: linear equations and inequalities</option>
 <option value="m39-alg1-functions-linear-models.html">Algebra I: functions and linear models</option>
 <option value="m40-alg1-systems.html">Algebra I: systems</option>
@@ -598,12 +544,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="m45-geo-circles-area-volume.html">Geometry: circles, area and volume</option>
 </optgroup>
 <optgroup label="Math · Grades 11–12">
-<option value="math-course.html">Math · Course contents</option>
-<option value="mth-u23.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 23 · Algebra II: Polynomial, Rational and Radical Functions</option>
-<option value="mth-u24.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 24 · Algebra II: Exponential, Logarithmic and Trigonometric Functions</option>
-<option value="mth-u25.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 25 · Sequences, Series and Modeling</option>
-<option value="mth-u26.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 26 · Statistics: From a Sample to a Claim</option>
-<option value="mth-u27.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 27 · Financial Math and Capstone</option>
 <option value="m46-alg2-polynomial-rational.html">Algebra II: polynomial and rational functions</option>
 <option value="m47-alg2-exponential-logarithmic.html">Algebra II: exponential and logarithmic functions</option>
 <option value="m48-trigonometric-functions.html">Trigonometric functions</option>
@@ -692,52 +632,24 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="b43-capstone-evidence.html">Capstone: Argue From Evidence</option>
 </optgroup>
 <optgroup label="Economics · Grades K–2">
-<option value="economics-course.html">Economics · Course contents</option>
-<option value="eco-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Wants, Needs and Choices</option>
-<option value="eco-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Money, Saving and Spending</option>
-<option value="eco-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Workers, Makers and Markets</option>
 </optgroup>
 <optgroup label="Economics · Grades 3–5">
-<option value="economics-course.html">Economics · Course contents</option>
-<option value="eco-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Scarcity and the Choices People Make</option>
-<option value="eco-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Markets, Prices and Money</option>
-<option value="eco-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Trade, Government and the Community</option>
 </optgroup>
 <optgroup label="Economics · Grades 6–8">
-<option value="economics-course.html">Economics · Course contents</option>
-<option value="eco-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · The Economic Way of Thinking</option>
-<option value="eco-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Markets in Action</option>
-<option value="eco-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Personal Finance</option>
-<option value="eco-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The Nation and the World</option>
 </optgroup>
 <optgroup label="Economics · Grades 9–10">
-<option value="economics-course.html">Economics · Course contents</option>
-<option value="eco-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Scarcity, Choice and Opportunity Cost</option>
-<option value="eco-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Supply, Demand and the Market</option>
-<option value="eco-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Prices, Controls and Market Failure</option>
-<option value="eco-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Competition, Firms and Market Structure</option>
 <option value="ec1-scarcity-and-choice.html">Scarcity, Choice and Opportunity Cost</option>
 <option value="ec2-supply-and-demand.html">Supply, Demand and the Market</option>
 <option value="ec3-prices-and-market-failure.html">Prices, Controls and Market Failure</option>
 <option value="ec4-competition-and-firms.html">Competition, Firms and Market Structure</option>
 </optgroup>
 <optgroup label="Economics · Grades 11–12">
-<option value="economics-course.html">Economics · Course contents</option>
-<option value="eco-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Measuring the Economy</option>
-<option value="eco-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · The Business Cycle and Fiscal Policy</option>
-<option value="eco-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Money, Banking and the Federal Reserve</option>
-<option value="eco-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Trade, Taxes and the World Economy</option>
 <option value="ec5-measuring-the-economy.html">Measuring the Economy</option>
 <option value="ec6-business-cycle-and-fiscal.html">The Business Cycle and Fiscal Policy</option>
 <option value="ec7-money-banking-and-the-fed.html">Money, Banking and the Federal Reserve</option>
 <option value="ec8-trade-taxes-and-the-world.html">Trade, Taxes and the World Economy</option>
 </optgroup>
 <optgroup label="English · Grades K–2">
-<option value="english-course.html">English · Course contents</option>
-<option value="ela-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Sounds and Letters</option>
-<option value="ela-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Words and Sentences</option>
-<option value="ela-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Stories and True Books</option>
-<option value="ela-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Writing and Telling</option>
 <option value="e1-sounds-and-letters.html">Sounds and Letters</option>
 <option value="e2-sight-words.html">Words You Know by Sight</option>
 <option value="e3-a-whole-thought.html">A Sentence Is a Whole Thought</option>
@@ -746,12 +658,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="e6-true-books-story-books.html">True Books and Story Books</option>
 </optgroup>
 <optgroup label="English · Grades 3–5">
-<option value="english-course.html">English · Course contents</option>
-<option value="ela-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Word Power</option>
-<option value="ela-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Reading Stories</option>
-<option value="ela-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Reading to Learn</option>
-<option value="ela-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Writing</option>
-<option value="ela-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Grammar, Speaking and Listening</option>
 <option value="e7-word-parts.html">Word Parts: Prefixes, Suffixes, Roots</option>
 <option value="e8-context-clues.html">Context Clues</option>
 <option value="e9-main-idea.html">Main Idea and Details</option>
@@ -760,22 +666,10 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="e12-the-paragraph.html">The Paragraph: a Claim and Reasons</option>
 </optgroup>
 <optgroup label="English · Grades 6–8">
-<option value="english-course.html">English · Course contents</option>
-<option value="ela-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The Novel</option>
-<option value="ela-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Nonfiction and Argument</option>
-<option value="ela-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Words: Stems and Meaning</option>
-<option value="ela-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Grammar and Style</option>
-<option value="ela-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Writing Across Forms</option>
 <option value="n1-the-outsiders.html">The Outsiders (novel study)</option>
 <option value="b11-grammar.html">Grammar · 16 Modules</option>
 </optgroup>
 <optgroup label="English · Grades 9–10">
-<option value="english-course.html">English · Course contents</option>
-<option value="ela-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Literature: Close Reading</option>
-<option value="ela-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · The Language of Persuasion</option>
-<option value="ela-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Words and Structure</option>
-<option value="ela-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Grammar for Writers</option>
-<option value="ela-u19.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 19 · Research and Writing</option>
 <option value="e13-clues-and-word-parts.html">Context Clues and Word Parts</option>
 <option value="e14-figurative-language.html">Figurative Language</option>
 <option value="e15-tone-and-voice.html">Tone and Voice</option>
@@ -784,12 +678,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="e18-clauses-parallel-usage.html">Clauses, Parallel Structure and Usage</option>
 </optgroup>
 <optgroup label="English · Grades 11–12">
-<option value="english-course.html">English · Course contents</option>
-<option value="ela-u20.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 20 · Literary Devices and American Voices</option>
-<option value="ela-u21.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 21 · Diction, Syntax and Style</option>
-<option value="ela-u22.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 22 · Reasoning and Argument</option>
-<option value="ela-u23.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 23 · Advanced Grammar and Usage</option>
-<option value="ela-u24.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 24 · Capstone: Research, Cite, Defend</option>
 <option value="e19-literary-devices.html">Literary Devices</option>
 <option value="e20-diction-and-syntax.html">Diction and Syntax</option>
 <option value="e21-reasoning-and-fallacies.html">Reasoning and Fallacies</option>
@@ -798,144 +686,72 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="e24-capstone.html">Capstone — Research, Cite, Defend</option>
 </optgroup>
 <optgroup label="Spanish · Grades K–2">
-<option value="spanish-course.html">Spanish · Course contents</option>
-<option value="spa-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Sounds of Spanish</option>
-<option value="spa-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Colors and Numbers</option>
-<option value="spa-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · El and La: Naming Things</option>
-<option value="spa-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · One and Many, Big and Little</option>
 <option value="sp13-five-vowels.html">Five Vowels That Never Change</option>
 <option value="sp14-colors-numbers.html">Colors and Counting to Twenty</option>
 <option value="sp15-el-and-la.html">El and La — Naming What Is Here</option>
 <option value="sp16-one-and-many.html">One and Many, Big and Little</option>
 </optgroup>
 <optgroup label="Spanish · Grades 3–5">
-<option value="spanish-course.html">Spanish · Course contents</option>
-<option value="spa-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · A Whole Thought in Spanish</option>
-<option value="spa-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Soy and Estoy</option>
-<option value="spa-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Who, Where, When, Why</option>
-<option value="spa-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · First, Then, Last: Telling a Day</option>
 <option value="sp17-whole-thought.html">A Whole Thought in Spanish</option>
 <option value="sp18-soy-estoy.html">Soy and Estoy — Who I Am, How I Am</option>
 <option value="sp19-who-where-when.html">Who, Where, When, Why</option>
 <option value="sp20-first-then-last.html">First, Then, Last — Telling a Day</option>
 </optgroup>
 <optgroup label="Spanish · Grades 6–8">
-<option value="spanish-course.html">Spanish · Course contents</option>
-<option value="spa-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Greetings and Introductions</option>
-<option value="spa-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Numbers, Time and Dates</option>
-<option value="spa-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · The Classroom: Nouns and Articles</option>
-<option value="spa-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Ser, Estar and Describing People</option>
 <option value="sp1-greetings.html">Greetings and Introductions</option>
 <option value="sp2-numbers-time.html">Numbers, Time and Dates</option>
 <option value="sp3-classroom-nouns.html">The Classroom — Nouns and Articles</option>
 <option value="sp4-ser-estar.html">Ser, Estar and Describing People</option>
 </optgroup>
 <optgroup label="Spanish · Grades 9–10">
-<option value="spanish-course.html">Spanish · Course contents</option>
-<option value="spa-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · The Present Tense</option>
-<option value="spa-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Tener, Gustar and Stem Changes</option>
-<option value="spa-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · The Preterite: What Happened</option>
-<option value="spa-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · The Imperfect and Telling a Story</option>
 <option value="sp5-present-tense.html">The Present Tense</option>
 <option value="sp6-tener-gustar.html">Tener, Gustar and Stem Changes</option>
 <option value="sp7-preterite.html">The Preterite</option>
 <option value="sp8-imperfect.html">The Imperfect and Telling a Story</option>
 </optgroup>
 <optgroup label="Spanish · Grades 11–12">
-<option value="spanish-course.html">Spanish · Course contents</option>
-<option value="spa-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Pronouns, Reflexives and Commands</option>
-<option value="spa-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · The Subjunctive</option>
-<option value="spa-u19.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 19 · The Spanish-Speaking World and Register</option>
-<option value="spa-u20.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 20 · Capstone: Present and Defend</option>
 <option value="sp9-pronouns-commands.html">Pronouns, Reflexives and Commands</option>
 <option value="sp10-subjunctive.html">The Subjunctive</option>
 <option value="sp11-world-register.html">The Spanish-Speaking World and Register</option>
 <option value="sp12-capstone.html">Capstone — Present and Defend</option>
 </optgroup>
 <optgroup label="Family &amp; Consumer Sciences · Grades K–2">
-<option value="facs-course.html">FACS · Course contents</option>
-<option value="fcs-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Clean Hands</option>
-<option value="fcs-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Hot, Cold and Sharp</option>
-<option value="fcs-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Everyday Food and Sometimes Food</option>
-<option value="fcs-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · A Job Done to the End</option>
 <option value="fc13-clean-hands.html">Clean Hands</option>
 <option value="fc14-hot-cold-sharp.html">Hot, Cold and Sharp</option>
 <option value="fc15-everyday-sometimes.html">Everyday Food and Sometimes Food</option>
 <option value="fc16-job-to-the-end.html">A Job Done to the End</option>
 </optgroup>
 <optgroup label="Family &amp; Consumer Sciences · Grades 3–5">
-<option value="facs-course.html">FACS · Course contents</option>
-<option value="fcs-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Measure It Right</option>
-<option value="fcs-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · The Needle and the Button</option>
-<option value="fcs-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Money and Choices</option>
-<option value="fcs-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Plan It, Cook It, Clean It Up</option>
 <option value="fc17-measure-it-right.html">Measure It Right</option>
 <option value="fc18-needle-and-button.html">The Needle and the Button</option>
 <option value="fc19-money-and-choices.html">Money and Choices</option>
 <option value="fc20-plan-cook-clean.html">Plan It, Cook It, Clean It Up</option>
 </optgroup>
 <optgroup label="Family &amp; Consumer Sciences · Grades 6–8">
-<option value="facs-course.html">FACS · Course contents</option>
-<option value="fcs-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Kitchen Safety and Sanitation</option>
-<option value="fcs-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Knife Skills</option>
-<option value="fcs-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Measuring and Reading a Recipe</option>
-<option value="fcs-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Hand Sewing</option>
 <option value="fc1-kitchen-safety.html">Kitchen Safety and Sanitation</option>
 <option value="fc2-knife-skills.html">Knife Skills</option>
 <option value="fc3-measuring-recipes.html">Measuring and Reading a Recipe</option>
 <option value="fc4-hand-sewing.html">Hand Sewing</option>
 </optgroup>
 <optgroup label="Family &amp; Consumer Sciences · Grades 9–10">
-<option value="facs-course.html">FACS · Course contents</option>
-<option value="fcs-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · The Sewing Machine</option>
-<option value="fcs-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Fabric, Fibers and Patterns</option>
-<option value="fcs-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Cooking Methods and Heat</option>
-<option value="fcs-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Nutrition and Meal Planning</option>
 <option value="fc5-sewing-machine.html">The Sewing Machine</option>
 <option value="fc6-fabric-patterns.html">Fabric, Fibers and Patterns</option>
 <option value="fc7-cooking-methods.html">Cooking Methods and Heat</option>
 <option value="fc8-nutrition.html">Nutrition and Meal Planning</option>
 </optgroup>
 <optgroup label="Family &amp; Consumer Sciences · Grades 11–12">
-<option value="facs-course.html">FACS · Course contents</option>
-<option value="fcs-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Food Science: What Happens When You Cook</option>
-<option value="fcs-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Child Development and Care</option>
-<option value="fcs-u19.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 19 · Independent Living and Money</option>
-<option value="fcs-u20.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 20 · Capstone: Plan, Cost, Produce</option>
 <option value="fc9-food-science.html">Food Science</option>
 <option value="fc10-child-development.html">Child Development and Care</option>
 <option value="fc11-independent-living.html">Independent Living and Money</option>
 <option value="fc12-capstone.html">Capstone — Plan, Cost, Produce</option>
 </optgroup>
 <optgroup label="World Religions · Grades K–2">
-<option value="religions-course.html">World Religions · Course contents</option>
-<option value="rel-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Families and Their Special Days</option>
-<option value="rel-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Stories People Keep</option>
-<option value="rel-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Being Kind, Being Fair</option>
 </optgroup>
 <optgroup label="World Religions · Grades 3–5">
-<option value="religions-course.html">World Religions · Course contents</option>
-<option value="rel-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · What Is a Religion?</option>
-<option value="rel-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Judaism, Christianity and Islam</option>
-<option value="rel-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Traditions of India and East Asia</option>
-<option value="rel-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Religion in Our Community</option>
 </optgroup>
 <optgroup label="World Religions · Grades 6–8">
-<option value="religions-course.html">World Religions · Course contents</option>
-<option value="rel-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Studying Religion Like a Historian</option>
-<option value="rel-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Judaism and Christianity in History</option>
-<option value="rel-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Islam in History</option>
-<option value="rel-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · South and East Asian Traditions</option>
-<option value="rel-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Traditions Without One Book, and Religion Today</option>
 </optgroup>
 <optgroup label="World Religions · Grades 9–10">
-<option value="religions-course.html">World Religions · Course contents</option>
-<option value="rel-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · How to Read a Sacred Text</option>
-<option value="rel-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · The Biblical Lens I: The Hebrew Bible</option>
-<option value="rel-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · The Biblical Lens II: The New Testament</option>
-<option value="rel-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Judaism: Torah, Talmud and a People</option>
-<option value="rel-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Islam: The Qur'an and the Five Pillars</option>
-<option value="rel-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Hinduism: Dharma, Karma and the Gita</option>
 <option value="r1-reading-sacred-texts.html">How to Read a Sacred Text</option>
 <option value="r2-hebrew-bible.html">The Hebrew Bible</option>
 <option value="r3-new-testament.html">The New Testament</option>
@@ -944,13 +760,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="r6-hinduism.html">Hinduism</option>
 </optgroup>
 <optgroup label="World Religions · Grades 11–12">
-<option value="religions-course.html">World Religions · Course contents</option>
-<option value="rel-u19.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 19 · Buddhism: The Four Noble Truths</option>
-<option value="rel-u20.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 20 · Confucianism and Daoism</option>
-<option value="rel-u21.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 21 · Sikhism, Jainism, and the Traditions of Africa and the Americas</option>
-<option value="rel-u22.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 22 · Religion and the World</option>
-<option value="rel-u23.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 23 · One Question, Many Lenses</option>
-<option value="rel-u24.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 24 · Capstone: The Sources Speak</option>
 <option value="r7-buddhism.html">Buddhism</option>
 <option value="r8-confucianism-daoism.html">Confucianism and Daoism</option>
 <option value="r9-sikhism-jainism-africa-americas.html">Sikhism, Jainism, Africa and the Americas</option>
@@ -959,464 +768,178 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="r12-capstone.html">Capstone</option>
 </optgroup>
 <optgroup label="The Bible · Grades K–2">
-<option value="bible-course.html">The Bible · Course contents</option>
-<option value="bib-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Beginnings</option>
-<option value="bib-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Abraham's Family</option>
-<option value="bib-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Moses and the Way Out</option>
-<option value="bib-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Kings, Prophets and a Teacher</option>
 </optgroup>
 <optgroup label="The Bible · Grades 3–5">
-<option value="bible-course.html">The Bible · Course contents</option>
-<option value="bib-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · What the Bible Is</option>
-<option value="bib-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · The Land, the Judges and the Kings</option>
-<option value="bib-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Prophets, Exile and Return</option>
-<option value="bib-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · The New Testament Story</option>
 </optgroup>
 <optgroup label="The Bible · Grades 6–8">
-<option value="bible-course.html">The Bible · Course contents</option>
-<option value="bib-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Genres and How to Read Them</option>
-<option value="bib-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The Pentateuch as Literature and History</option>
-<option value="bib-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · The History Books and the Ancient Near East</option>
-<option value="bib-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Poetry and Wisdom</option>
-<option value="bib-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · The New Testament in Its World</option>
 </optgroup>
 <optgroup label="The Bible · Grades 9–10">
-<option value="bible-course.html">The Bible · Course contents</option>
-<option value="bib-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Close Reading the Torah</option>
-<option value="bib-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Prophets and Poets Close Up</option>
-<option value="bib-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Reading the Gospels Closely</option>
 </optgroup>
 <optgroup label="The Bible · Grades 11–12">
-<option value="bible-course.html">The Bible · Course contents</option>
-<option value="bib-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Paul, Interpretation and the Making of the Canon</option>
-<option value="bib-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · The Bible in Culture and Capstone</option>
 </optgroup>
 <optgroup label="The Hebrew Bible · Grades K–2">
-<option value="hebrew-bible-course.html">The Hebrew Bible · Course contents</option>
-<option value="heb-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · In the Beginning</option>
-<option value="heb-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Abraham, Sarah and Their Family</option>
-<option value="heb-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Moses and the Torah</option>
 </optgroup>
 <optgroup label="The Hebrew Bible · Grades 3–5">
-<option value="hebrew-bible-course.html">The Hebrew Bible · Course contents</option>
-<option value="heb-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · What the Tanakh Is</option>
-<option value="heb-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Into the Land</option>
-<option value="heb-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Kings and Prophets</option>
-<option value="heb-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Songs, Sayings and Scrolls</option>
 </optgroup>
 <optgroup label="The Hebrew Bible · Grades 6–8">
-<option value="hebrew-bible-course.html">The Hebrew Bible · Course contents</option>
-<option value="heb-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · The Shape of the Tanakh</option>
-<option value="heb-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Torah: Genesis and Exodus</option>
-<option value="heb-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Torah: Leviticus to Deuteronomy, and the Former Prophets</option>
-<option value="heb-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · The Latter Prophets and the Writings</option>
 </optgroup>
 <optgroup label="The Hebrew Bible · Grades 9–10">
-<option value="hebrew-bible-course.html">The Hebrew Bible · Course contents</option>
-<option value="heb-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Close Reading Genesis</option>
-<option value="heb-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Law, Covenant and the Prophetic Voice</option>
-<option value="heb-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Poetry, Wisdom and the Scroll of Esther</option>
 </optgroup>
 <optgroup label="The Hebrew Bible · Grades 11–12">
-<option value="hebrew-bible-course.html">The Hebrew Bible · Course contents</option>
-<option value="heb-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Text, Transmission and Translation</option>
-<option value="heb-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Interpretation Across the Centuries</option>
-<option value="heb-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · The Tanakh in Jewish Life and Capstone</option>
 </optgroup>
 <optgroup label="The Qur’an · Grades K–2">
-<option value="quran-course.html">The Qur’an · Course contents</option>
-<option value="qur-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · A Book Called the Qur'an</option>
-<option value="qur-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Muhammad and the First Words</option>
-<option value="qur-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Words Muslims Say Every Day</option>
 </optgroup>
 <optgroup label="The Qur’an · Grades 3–5">
-<option value="quran-course.html">The Qur’an · Course contents</option>
-<option value="qur-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · The Shape of the Qur'an</option>
-<option value="qur-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · The Life of the Prophet as Context</option>
-<option value="qur-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Prophets in the Qur'an</option>
-<option value="qur-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · What the Qur'an Teaches</option>
 </optgroup>
 <optgroup label="The Qur’an · Grades 6–8">
-<option value="quran-course.html">The Qur’an · Course contents</option>
-<option value="qur-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Structure, Style and Recitation</option>
-<option value="qur-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Seerah: Mecca, Medina and the Occasions of Revelation</option>
-<option value="qur-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Major Themes</option>
-<option value="qur-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Reading with the Tradition</option>
 </optgroup>
 <optgroup label="The Qur’an · Grades 9–10">
-<option value="quran-course.html">The Qur’an · Course contents</option>
-<option value="qur-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Close Reading Meccan Surahs</option>
-<option value="qur-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Close Reading Medinan Surahs</option>
-<option value="qur-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · The Qur'an and the Bible</option>
 </optgroup>
 <optgroup label="The Qur’an · Grades 11–12">
-<option value="quran-course.html">The Qur’an · Course contents</option>
-<option value="qur-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Interpretation: Classical and Modern</option>
-<option value="qur-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Law, Ethics and Society</option>
-<option value="qur-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Recitation as Art, and Capstone</option>
 </optgroup>
 <optgroup label="The Talmud · Grades K–2">
-<option value="talmud-course.html">The Talmud · Course contents</option>
-<option value="tal-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · A Very Big Book of Questions</option>
-<option value="tal-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Rabbis Who Told Stories</option>
-<option value="tal-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Learning Together</option>
 </optgroup>
 <optgroup label="The Talmud · Grades 3–5">
-<option value="talmud-course.html">The Talmud · Course contents</option>
-<option value="tal-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · From Sinai to the Mishnah</option>
-<option value="tal-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · The Gemara and the Two Talmuds</option>
-<option value="tal-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Famous Stories from the Talmud</option>
-<option value="tal-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Fair and Kind: Talmud in Everyday Life</option>
 </optgroup>
 <optgroup label="The Talmud · Grades 6–8">
-<option value="talmud-course.html">The Talmud · Course contents</option>
-<option value="tal-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · How a Page Is Read</option>
-<option value="tal-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · The Rabbis and Their World</option>
-<option value="tal-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Sugyot in Paraphrase I: Time and Damages</option>
-<option value="tal-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Sugyot in Paraphrase II: Argument and Mercy</option>
 </optgroup>
 <optgroup label="The Talmud · Grades 9–10">
-<option value="talmud-course.html">The Talmud · Course contents</option>
-<option value="tal-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Reading Real Passages: Berakhot and Shabbat</option>
-<option value="tal-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Reading Real Passages: Bava Metzia and Sanhedrin</option>
-<option value="tal-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Law and Story Together</option>
 </optgroup>
 <optgroup label="The Talmud · Grades 11–12">
-<option value="talmud-course.html">The Talmud · Course contents</option>
-<option value="tal-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Talmudic Reasoning and Halakhah</option>
-<option value="tal-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · The Talmud in History</option>
-<option value="tal-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Great Debates and Capstone</option>
 </optgroup>
 <optgroup label="Chinese Classics · Grades K–2">
-<option value="chinese-classics-course.html">Chinese Classics · Course contents</option>
-<option value="chn-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Stories of Confucius</option>
-<option value="chn-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Stories of Laozi and Zhuangzi</option>
-<option value="chn-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Family, Friends and Harmony</option>
 </optgroup>
 <optgroup label="Chinese Classics · Grades 3–5">
-<option value="chinese-classics-course.html">Chinese Classics · Course contents</option>
-<option value="chn-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · What the Classics Are</option>
-<option value="chn-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Key Teachings of Confucius</option>
-<option value="chn-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Key Teachings of the Dao</option>
-<option value="chn-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Festivals and Everyday Life</option>
 </optgroup>
 <optgroup label="Chinese Classics · Grades 6–8">
-<option value="chinese-classics-course.html">Chinese Classics · Course contents</option>
-<option value="chn-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · The Age of Philosophers</option>
-<option value="chn-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · The Confucian Classics</option>
-<option value="chn-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The Daoist Texts</option>
-<option value="chn-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · The Classics Through History</option>
 </optgroup>
 <optgroup label="Chinese Classics · Grades 9–10">
-<option value="chinese-classics-course.html">Chinese Classics · Course contents</option>
-<option value="chn-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Close Reading the Analects</option>
-<option value="chn-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Close Reading the Daodejing</option>
-<option value="chn-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Mencius and Zhuangzi Close Up</option>
 </optgroup>
 <optgroup label="Chinese Classics · Grades 11–12">
-<option value="chinese-classics-course.html">Chinese Classics · Course contents</option>
-<option value="chn-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Interpreters Across the Centuries</option>
-<option value="chn-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Comparison and Debate</option>
-<option value="chn-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · The Classics Today, and Capstone</option>
 </optgroup>
 <optgroup label="Hindu Texts · Grades K–2">
-<option value="hindu-texts-course.html">Hindu Texts · Course contents</option>
-<option value="hin-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Rama, Sita and Hanuman</option>
-<option value="hin-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Krishna, Ganesha and the Stories Families Tell</option>
-<option value="hin-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Lights, Colors and Kindness</option>
 </optgroup>
 <optgroup label="Hindu Texts · Grades 3–5">
-<option value="hindu-texts-course.html">Hindu Texts · Course contents</option>
-<option value="hin-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · What the Hindu Texts Are</option>
-<option value="hin-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · The Ramayana</option>
-<option value="hin-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · The Mahabharata and the Gita</option>
-<option value="hin-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Key Teachings and Festivals</option>
 </optgroup>
 <optgroup label="Hindu Texts · Grades 6–8">
-<option value="hindu-texts-course.html">Hindu Texts · Course contents</option>
-<option value="hin-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · The Vedas</option>
-<option value="hin-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · The Upanishads</option>
-<option value="hin-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Epics, Puranas and Poets</option>
-<option value="hin-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Hindu Texts in History</option>
 </optgroup>
 <optgroup label="Hindu Texts · Grades 9–10">
-<option value="hindu-texts-course.html">Hindu Texts · Course contents</option>
-<option value="hin-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Close Reading the Bhagavad Gita</option>
-<option value="hin-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Devotion, Vision and the Upanishads</option>
-<option value="hin-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Hymns and Hard Cases</option>
 </optgroup>
 <optgroup label="Hindu Texts · Grades 11–12">
-<option value="hindu-texts-course.html">Hindu Texts · Course contents</option>
-<option value="hin-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Interpreters Across the Centuries</option>
-<option value="hin-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Comparison and Critique</option>
-<option value="hin-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · The Texts in Life, and Capstone</option>
 </optgroup>
 <optgroup label="Buddhist Texts · Grades K–2">
-<option value="buddhist-texts-course.html">Buddhist Texts · Course contents</option>
-<option value="bud-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · The Prince Who Asked Why</option>
-<option value="bud-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Jataka Tales</option>
-<option value="bud-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Calm and Kindness</option>
 </optgroup>
 <optgroup label="Buddhist Texts · Grades 3–5">
-<option value="buddhist-texts-course.html">Buddhist Texts · Course contents</option>
-<option value="bud-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · What the Buddhist Texts Are</option>
-<option value="bud-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · The Buddha's Life as the Texts Tell It</option>
-<option value="bud-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Key Teachings</option>
-<option value="bud-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Festivals and Communities</option>
 </optgroup>
 <optgroup label="Buddhist Texts · Grades 6–8">
-<option value="buddhist-texts-course.html">Buddhist Texts · Course contents</option>
-<option value="bud-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · From India Across Asia</option>
-<option value="bud-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Genres of the Pali Canon</option>
-<option value="bud-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Mahayana Sutras, Zen and Tibet</option>
-<option value="bud-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Buddhist Texts Come to America</option>
 </optgroup>
 <optgroup label="Buddhist Texts · Grades 9–10">
-<option value="buddhist-texts-course.html">Buddhist Texts · Course contents</option>
-<option value="bud-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Close Reading the Suttas</option>
-<option value="bud-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Close Reading the Dhammapada</option>
-<option value="bud-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Jatakas and Hard Questions</option>
 </optgroup>
 <optgroup label="Buddhist Texts · Grades 11–12">
-<option value="buddhist-texts-course.html">Buddhist Texts · Course contents</option>
-<option value="bud-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Interpreters Across the Centuries</option>
-<option value="bud-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Comparison</option>
-<option value="bud-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · The Texts in Life, and Capstone</option>
 </optgroup>
 <optgroup label="World Cultures · Grades K–2">
-<option value="world-cultures-course.html">World Cultures · Course contents</option>
-<option value="wcs-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Families and Homes Around the World</option>
-<option value="wcs-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Food, Clothes, Words and Holidays</option>
-<option value="wcs-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Rules, Fairness and Leaders</option>
 </optgroup>
 <optgroup label="World Cultures · Grades 3–5">
-<option value="world-cultures-course.html">World Cultures · Course contents</option>
-<option value="wcs-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Continents and Cultures</option>
-<option value="wcs-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Rich and Poor, Then and Now</option>
-<option value="wcs-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · How Countries Are Governed</option>
-<option value="wcs-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Festivals, Arts and Everyday Life</option>
 </optgroup>
 <optgroup label="World Cultures · Grades 6–8">
-<option value="world-cultures-course.html">World Cultures · Course contents</option>
-<option value="wcs-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Social Class in Europe</option>
-<option value="wcs-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Social Order in Asia</option>
-<option value="wcs-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Societies of the Americas</option>
-<option value="wcs-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Left, Right and the Kinds of Government</option>
 </optgroup>
 <optgroup label="World Cultures · Grades 9–10">
-<option value="world-cultures-course.html">World Cultures · Course contents</option>
-<option value="wcs-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · The Political Spectrum in Depth</option>
-<option value="wcs-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · The Extremes: Communism and Fascism</option>
-<option value="wcs-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Class and Culture Today</option>
 </optgroup>
 <optgroup label="World Cultures · Grades 11–12">
-<option value="world-cultures-course.html">World Cultures · Course contents</option>
-<option value="wcs-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Comparing Systems</option>
-<option value="wcs-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Propaganda, Extremism and Civic Life</option>
-<option value="wcs-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · World Cultures Today, and Capstone</option>
 </optgroup>
 <optgroup label="Medicine and Health · Grades K–2">
-<option value="medicine-health-course.html">Medicine and Health · Course contents</option>
-<option value="med-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · My Healthy Body</option>
-<option value="med-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Helpers Who Keep Us Well</option>
-<option value="med-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Healthy Ways Around the World</option>
 </optgroup>
 <optgroup label="Medicine and Health · Grades 3–5">
-<option value="medicine-health-course.html">Medicine and Health · Course contents</option>
-<option value="med-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · How the Body Works</option>
-<option value="med-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Germs, Vaccines and First Aid</option>
-<option value="med-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Medicine East and West</option>
-<option value="med-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Mind and Body</option>
 </optgroup>
 <optgroup label="Medicine and Health · Grades 6–8">
-<option value="medicine-health-course.html">Medicine and Health · Course contents</option>
-<option value="med-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Ancient Medicine</option>
-<option value="med-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · From the Islamic Golden Age to the Renaissance</option>
-<option value="med-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The Germ Revolution</option>
-<option value="med-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Your Body's Defenses and Choices</option>
 </optgroup>
 <optgroup label="Medicine and Health · Grades 9–10">
-<option value="medicine-health-course.html">Medicine and Health · Course contents</option>
-<option value="med-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · How Medicine Knows</option>
-<option value="med-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Traditional Medicine and the Evidence</option>
-<option value="med-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Global Health</option>
 </optgroup>
 <optgroup label="Medicine and Health · Grades 11–12">
-<option value="medicine-health-course.html">Medicine and Health · Course contents</option>
-<option value="med-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Health Systems Around the World</option>
-<option value="med-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Ethics and the Mind</option>
-<option value="med-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · The Future of Medicine, and Capstone</option>
 </optgroup>
 <optgroup label="Sports History · Grades K–2">
-<option value="sports-course.html">Sports History · Course contents</option>
-<option value="spt-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Play Has Kinds</option>
-<option value="spt-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Our Field</option>
-<option value="spt-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Many Games, One Book</option>
 </optgroup>
 <optgroup label="Sports History · Grades 3–5">
-<option value="sports-course.html">Sports History · Course contents</option>
-<option value="spt-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · How a Diamond Got Lines</option>
-<option value="spt-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · An Indoor Winter Game</option>
-<option value="spt-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · School Fields and World Pitches</option>
-<option value="spt-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Time, Water, a Line</option>
 </optgroup>
 <optgroup label="Sports History · Grades 6–8">
-<option value="sports-course.html">Sports History · Course contents</option>
-<option value="spt-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Who Was Written Out</option>
-<option value="spt-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · City Rooms and Civic Nights</option>
-<option value="spt-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Nations and New Rosters</option>
-<option value="spt-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Other Institutions, Same State</option>
 </optgroup>
 <optgroup label="Sports History · Grades 9–10">
-<option value="sports-course.html">Sports History · Course contents</option>
-<option value="spt-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · School, Work, and the Clip</option>
-<option value="spt-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Numbers and Squares</option>
-<option value="spt-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Field as Square</option>
 </optgroup>
 <optgroup label="Sports History · Grades 11–12">
-<option value="sports-course.html">Sports History · Course contents</option>
-<option value="spt-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · What a League Is</option>
-<option value="spt-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Bodies, Data, and the State</option>
-<option value="spt-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Capstone</option>
 </optgroup>
 <optgroup label="The Measured Step · Grades K–2">
-<option value="martial-arts-course.html">The Measured Step · Course contents</option>
-<option value="mar-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · The Circle on the Floor</option>
-<option value="mar-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Jacket and Belt</option>
-<option value="mar-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Fair Start</option>
 </optgroup>
 <optgroup label="The Measured Step · Grades 3–5">
-<option value="martial-arts-course.html">The Measured Step · Course contents</option>
-<option value="mar-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Wrestling Older Than the League</option>
-<option value="mar-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · A School with a Rulebook</option>
-<option value="mar-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Okinawa and Korea</option>
-<option value="mar-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Circle and Ring</option>
 </optgroup>
 <optgroup label="The Measured Step · Grades 6–8">
-<option value="martial-arts-course.html">The Measured Step · Course contents</option>
-<option value="mar-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · China Is Not One Kung Fu</option>
-<option value="mar-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Southeast Asia and Travel</option>
-<option value="mar-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Who May Stand on the Mat</option>
-<option value="mar-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Illinois Storefronts</option>
 </optgroup>
 <optgroup label="The Measured Step · Grades 9–10">
-<option value="martial-arts-course.html">The Measured Step · Course contents</option>
-<option value="mar-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Who Hangs the Sign</option>
-<option value="mar-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Film and the New League</option>
-<option value="mar-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · What PE Flattens</option>
 </optgroup>
 <optgroup label="The Measured Step · Grades 11–12">
-<option value="martial-arts-course.html">The Measured Step · Course contents</option>
-<option value="mar-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Ownership</option>
-<option value="mar-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Compare Without Ranking</option>
-<option value="mar-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Object and Plan</option>
 </optgroup>
 <optgroup label="The Unseen Realm · Grades K–2">
-<option value="unseen-realm-course.html">The Unseen Realm · Course contents</option>
-<option value="unr-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · God's Family in Heaven</option>
-<option value="unr-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Big Choices Go Wrong</option>
-<option value="unr-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Everyone Invited Home</option>
 </optgroup>
 <optgroup label="The Unseen Realm · Grades 3–5">
-<option value="unseen-realm-course.html">The Unseen Realm · Course contents</option>
-<option value="unr-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Old Books and God's Council</option>
-<option value="unr-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Three Rebellions</option>
-<option value="unr-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Babel and the Nations</option>
-<option value="unr-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Angels and the Angel of the LORD</option>
 </optgroup>
 <optgroup label="The Unseen Realm · Grades 6–8">
-<option value="unseen-realm-course.html">The Unseen Realm · Course contents</option>
-<option value="unr-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Enoch and the Watchers</option>
-<option value="unr-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Giants in the Land</option>
-<option value="unr-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The Gods of the Nations</option>
-<option value="unr-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · The Satan, Demons and Dark Powers</option>
 </optgroup>
 <optgroup label="The Unseen Realm · Grades 9–10">
-<option value="unseen-realm-course.html">The Unseen Realm · Course contents</option>
-<option value="unr-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Reversing Hermon: The Forgotten Mission</option>
-<option value="unr-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Enoch in the New Testament</option>
-<option value="unr-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Angels Up Close</option>
 </optgroup>
 <optgroup label="The Unseen Realm · Grades 11–12">
-<option value="unseen-realm-course.html">The Unseen Realm · Course contents</option>
-<option value="unr-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · The Primary Documents and the Scholars</option>
-<option value="unr-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Destiny: God's Family and the Nations Restored</option>
-<option value="unr-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · How the Story Was Received, and Capstone</option>
 </optgroup>
 <optgroup label="Secret Societies · Grades K–2">
-<option value="secret-societies-course.html">Secret Societies · Course contents</option>
-<option value="sec-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Clubs, Secrets and Staying Safe</option>
-<option value="sec-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Signs, Symbols and Secret Codes</option>
-<option value="sec-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Builders and Helpers</option>
 </optgroup>
 <optgroup label="Secret Societies · Grades 3–5">
-<option value="secret-societies-course.html">Secret Societies · Course contents</option>
-<option value="sec-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Mystery Rites of the Ancient World</option>
-<option value="sec-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · The Knights Templar</option>
-<option value="sec-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Lodges and Orders in America</option>
-<option value="sec-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Codebreakers</option>
 </optgroup>
 <optgroup label="Secret Societies · Grades 6–8">
-<option value="secret-societies-course.html">Secret Societies · Course contents</option>
-<option value="sec-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · From Stonemasons to Freemasons</option>
-<option value="sec-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Orders Around the World</option>
-<option value="sec-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · America Fears the Secret Societies</option>
-<option value="sec-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · The Black Hand and the Chicago Outfit</option>
 </optgroup>
 <optgroup label="Secret Societies · Grades 9–10">
-<option value="secret-societies-course.html">Secret Societies · Course contents</option>
-<option value="sec-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · The Real Illuminati and the Legend After</option>
-<option value="sec-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · The Klan and the People Who Fought It</option>
-<option value="sec-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · The Mafia on Trial</option>
 </optgroup>
 <optgroup label="Secret Societies · Grades 11–12">
-<option value="secret-societies-course.html">Secret Societies · Course contents</option>
-<option value="sec-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Forgeries and Fakes</option>
-<option value="sec-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Real Government Secrets</option>
-<option value="sec-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Bill Cooper and the Conspiracy Age, and Capstone</option>
 </optgroup>
 <optgroup label="Skateboarding · Grades K–2">
-<option value="skateboarding-course.html">Skateboarding · Course contents</option>
-<option value="skt-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · A Board With Wheels</option>
-<option value="skt-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Safe and Steady</option>
-<option value="skt-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Push, Roll, Stop</option>
 </optgroup>
 <optgroup label="Skateboarding · Grades 3–5">
-<option value="skateboarding-course.html">Skateboarding · Course contents</option>
-<option value="skt-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · From Clay Wheels to Urethane</option>
-<option value="skt-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Forces on Four Wheels</option>
-<option value="skt-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · First Tricks</option>
 </optgroup>
 <optgroup label="Skateboarding · Grades 6–8">
-<option value="skateboarding-course.html">Skateboarding · Course contents</option>
-<option value="skt-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Pools, Parks and the Ollie</option>
-<option value="skt-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · The Physics of the Ollie</option>
-<option value="skt-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Ollies and Flip Tricks</option>
 </optgroup>
 <optgroup label="Skateboarding · Grades 9–10">
-<option value="skateboarding-course.html">Skateboarding · Course contents</option>
-<option value="skt-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Street, Video and the World Stage</option>
-<option value="skt-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Grinds and Slides</option>
-<option value="skt-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Balance, Turning and Spin</option>
 </optgroup>
 <optgroup label="Skateboarding · Grades 11–12">
-<option value="skateboarding-course.html">Skateboarding · Course contents</option>
-<option value="skt-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Skateboarding, the City and the World</option>
-<option value="skt-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Engineering the Board and the Ramp</option>
-<option value="skt-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Advanced Tricks and How Skill Is Built</option>
 </optgroup>
 <optgroup label="Skateboarding · Adult">
-<option value="skateboarding-course.html">Skateboarding · Course contents</option>
-<option value="skt-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Culture, Art and Who Skates</option>
-<option value="skt-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Starting or Returning as an Adult</option>
-<option value="skt-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Capstone: Science and Community</option>
 </optgroup>
 </select></label></div>
 <nav class="rail no-print" aria-label="Units"><div class="in"><span class="k"><span data-en="Unit" data-es="Unidad">Unit</span></span><a href="sci-u1.html" title="Pushes, Pulls and Stuff">1</a><a href="sci-u2.html" title="Light, Sound and Waves">2</a><a href="sci-u3.html" aria-current="page" title="Living Things and Where They Live">3</a><a href="sci-u4.html" title="Earth, Sky and Weather">4</a><span class="sp"></span><button type="button" class="drawerbtn" id="drawerBtn" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="3.5" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="3.5" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg><span data-en="Contents" data-es="Contenido">Contents</span></button></div></nav>
 
 <section class="spread" aria-labelledby="ut">
-  <div class="scene" aria-hidden="true" data-aog-render="sci-u3" data-aog-style="pencil"><picture style="display:block;width:100%;height:100%"><source type="image/webp" srcset="img/banners/sci-u3-pencil-900.webp 900w, img/banners/sci-u3-pencil-1600.webp 1600w" sizes="(max-width: 720px) 860px, min(100vw, 1200px)"><img src="img/banners/sci-u3-pencil-900.jpg" srcset="img/banners/sci-u3-pencil-900.jpg 900w" sizes="(max-width: 720px) 860px, min(100vw, 1200px)" width="1600" height="560" alt="A pencil drawing of a young leafy plant growing in a clay pot, a bird nest holding three eggs, and a small watering can" decoding="async" fetchpriority="high" style="display:block;width:100%;height:100%;object-fit:cover;object-position:85%% 45%%"></picture><span class="pencil-veil" aria-hidden="true"></span></div>
-  <div class="credit">Pencil drawing, not a photograph: a young leafy plant growing in a clay pot, a bird nest holding three eggs, and a small watering can</div>
+  <div class="scene" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawn scene: a bean sprout in a cup on a sunny windowsill, with a pond, prairie, a butterfly and a bird's nest outside the window" focusable="false"><defs><linearGradient id="sb3-room" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF0D8"/><stop offset="1" stop-color="#C6D3A8"/></linearGradient><linearGradient id="sb3-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FC4E8"/><stop offset="0.5" stop-color="#CFE6EE"/><stop offset="1" stop-color="#FBE8B4"/></linearGradient><radialGradient id="sb3-sun" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFF6D0" stop-opacity="1"/><stop offset="0.35" stop-color="#FFE08A" stop-opacity="0.6"/><stop offset="1" stop-color="#FFE08A" stop-opacity="0"/></radialGradient><linearGradient id="sb3-prairie" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A8C860"/><stop offset="1" stop-color="#6E9A3C"/></linearGradient><linearGradient id="sb3-pond" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BDE0E8"/><stop offset="1" stop-color="#5FA0B6"/></linearGradient><linearGradient id="sb3-sill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B0885A"/><stop offset="0.3" stop-color="#8A6A40"/><stop offset="1" stop-color="#3C2E1C"/></linearGradient><linearGradient id="sb3-curt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8DB27A"/><stop offset="1" stop-color="#5E8752"/></linearGradient></defs>
+<rect width="1200" height="420" fill="url(#sb3-room)"/>
+<rect x="270" y="30" width="660" height="220" fill="url(#sb3-sky)"/>
+<circle cx="380" cy="120" r="120" fill="url(#sb3-sun)"/><circle cx="380" cy="120" r="30" fill="#FFF6D0"/>
+<g fill="#FFFFFF" opacity=".7"><ellipse cx="640" cy="70" rx="80" ry="9"/><ellipse cx="820" cy="100" rx="60" ry="7"/></g>
+<path d="M270 200 Q400 176 520 190 T760 186 T930 194 V250 H270z" fill="#7FA95A"/>
+<path d="M270 214 Q500 200 930 212 V250 H270z" fill="url(#sb3-prairie)"/>
+<ellipse cx="600" cy="232" rx="160" ry="18" fill="url(#sb3-pond)"/><g fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity=".6"><path d="M520 230 h40 M600 236 h60 M640 226 h30"/></g>
+<ellipse cx="560" cy="234" rx="12" ry="4" fill="#5E8752"/><ellipse cx="660" cy="238" rx="10" ry="3.5" fill="#5E8752"/>
+<path d="M520 226 v-30" stroke="#5E8752" stroke-width="2"/><ellipse cx="520" cy="200" rx="2.5" ry="7" fill="#7A5A3A"/><path d="M532 226 v-30" stroke="#5E8752" stroke-width="2"/><ellipse cx="532" cy="200" rx="2.5" ry="7" fill="#7A5A3A"/><path d="M548 226 v-30" stroke="#5E8752" stroke-width="2"/><ellipse cx="548" cy="200" rx="2.5" ry="7" fill="#7A5A3A"/>
+<g fill="#7A9A4A"><path d="M280 232 l2 -14 l3 14z"/><path d="M302 232 l2 -14 l3 14z"/><path d="M324 232 l2 -14 l3 14z"/><path d="M346 232 l2 -14 l3 14z"/><path d="M368 232 l2 -14 l3 14z"/><path d="M390 232 l2 -14 l3 14z"/><path d="M412 232 l2 -14 l3 14z"/><path d="M434 232 l2 -14 l3 14z"/><path d="M456 232 l2 -14 l3 14z"/><path d="M478 232 l2 -14 l3 14z"/><path d="M500 232 l2 -14 l3 14z"/><path d="M522 232 l2 -14 l3 14z"/><path d="M544 232 l2 -14 l3 14z"/><path d="M566 232 l2 -14 l3 14z"/><path d="M588 232 l2 -14 l3 14z"/><path d="M610 232 l2 -14 l3 14z"/><path d="M632 232 l2 -14 l3 14z"/><path d="M654 232 l2 -14 l3 14z"/><path d="M676 232 l2 -14 l3 14z"/><path d="M698 232 l2 -14 l3 14z"/><path d="M720 232 l2 -14 l3 14z"/><path d="M742 232 l2 -14 l3 14z"/><path d="M764 232 l2 -14 l3 14z"/><path d="M786 232 l2 -14 l3 14z"/><path d="M808 232 l2 -14 l3 14z"/><path d="M830 232 l2 -14 l3 14z"/><path d="M852 232 l2 -14 l3 14z"/><path d="M874 232 l2 -14 l3 14z"/><path d="M896 232 l2 -14 l3 14z"/><path d="M918 232 l2 -14 l3 14z"/></g>
+<path d="M846 250 v-100 M846 172 l-40 -26 M846 160 l34 -22" stroke="#5A3E2A" stroke-width="7" fill="none" stroke-linecap="round"/><g fill="#4E6B34"><circle cx="850" cy="110" r="46"/><circle cx="812" cy="132" r="30"/><circle cx="892" cy="128" r="32"/><circle cx="840" cy="84" r="28"/></g><g fill="#6A8C48"><circle cx="836" cy="100" r="18"/><circle cx="880" cy="120" r="14"/></g>
+<path d="M800 154 q4 -14 14 -18 h28 q10 4 14 18 q-28 8 -56 0z" fill="#8A6A40"/><path d="M804 148 q24 10 48 0" stroke="#5A3E2A" stroke-width="1.5" fill="none"/><g fill="#BFE0E8"><ellipse cx="820" cy="142" rx="5" ry="6"/><ellipse cx="832" cy="142" rx="5" ry="6"/><ellipse cx="844" cy="142" rx="5" ry="6"/></g>
+<g fill="#3A2A1A"><ellipse cx="884" cy="140" rx="10" ry="7"/><circle cx="893" cy="134" r="6"/><path d="M898 134 l8 2 l-8 2z"/><path d="M876 142 l-10 6 l6 -8z"/></g>
+<g fill="#7A9A4A" opacity=".8"><path d="M300 170 q-14 -30 0 -60 q14 30 0 60z"/><path d="M330 174 q-10 -24 0 -48 q10 24 0 48z"/></g>
+<g fill="#5E8752"><rect x="262" y="22" width="676" height="10"/><rect x="262" y="22" width="10" height="230"/><rect x="928" y="22" width="10" height="230"/><rect x="596" y="22" width="8" height="230"/><rect x="262" y="132" width="676" height="6"/></g>
+<rect x="240" y="250" width="720" height="24" fill="url(#sb3-sill)"/><rect x="240" y="250" width="720" height="4" fill="#D6B586"/>
+<path d="M180 20 h100 v220 q-30 -20 -50 -40 q-6 20 -50 40z" fill="url(#sb3-curt)"/><path d="M920 20 h100 v220 q-44 -20 -50 -40 q-20 20 -50 40z" fill="url(#sb3-curt)"/>
+<path d="M360 196 h56 l-6 56 h-44z" fill="#F4E9D2"/><path d="M360 196 h56 v8 h-56z" fill="#E4573D"/><path d="M366 236 h44 l-2 16 h-40z" fill="#5A4030"/>
+<path d="M388 236 q-4 -30 8 -52 q4 -14 -6 -24" stroke="#5E9A3E" stroke-width="3.5" fill="none"/>
+<g fill="#7CBF4E"><path d="M390 160 q-24 -6 -30 -30 q26 2 30 30z"/><path d="M392 158 q22 -10 34 -30 q-4 28 -34 30z"/><path d="M393 184 q-16 -4 -20 -18 q16 2 20 18z"/></g>
+<path d="M386 220 q-6 -2 -8 6" stroke="#E8DCA8" stroke-width="2" fill="none"/>
+<path d="M470 204 h40 v48 h-40z" fill="#DCE8F4" opacity=".55"/><rect x="474" y="200" width="32" height="6" fill="#8A6A40"/><path d="M474 214 h32 v36 h-32z" fill="#E8E0C8" opacity=".75"/><ellipse cx="490" cy="236" rx="6" ry="4" fill="#7A5A3A"/><path d="M490 234 q6 -10 2 -18" stroke="#9AC06A" stroke-width="2" fill="none"/>
+<g transform="translate(760 176)"><path d="M0 0 q-30 -34 -10 -46 q18 -6 12 40z" fill="#F0923A"/><path d="M0 0 q30 -34 10 -46 q-18 -6 -12 40z" fill="#F0923A"/><path d="M0 0 q-26 10 -10 18 q10 2 12 -16z M0 0 q26 10 10 18 q-10 2 -12 -16z" fill="#F0923A"/><path d="M0 -8 v18" stroke="#2A1A10" stroke-width="3"/><path d="M-4 -30 q-6 -10 -12 -16 M4 -30 q6 -10 12 -16" stroke="#2A1A10" stroke-width="1.5" fill="none"/></g>
+<path d="M0 274 H1200 V420 H0z" fill="#8A7050"/><path d="M0 274 H1200 V420 H0z" fill="url(#sb3-sill)" opacity=".85"/>
+</svg></div>
+  <div class="credit">Drawn scene: a bean sprout in a cup on a sunny windowsill, with a pond, prairie, a butterfly and a bird&#x27;s nest outside the window</div>
   <div class="txt">
     <div class="unum"><b>3</b><span data-en="Unit" data-es="Unidad">Unit</span></div>
     <h2 class="ut" id="ut">Living Things and Where They Live</h2>
@@ -1459,6 +982,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>A Robot Dog and a Real Dog</h5><p class="sc">A robot dog walks. It barks. It wags its tail. Then its battery runs out. It stops. A real dog eats. It drinks. It grows from a puppy. One day it can have puppies of its own.</p><p class="prompt">Which dog is living? What clues tell you?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>living</dt><dd>alive; it grows, needs water and air, and makes more of its kind</dd><dt>nonliving</dt><dd>not alive; it does not grow, eat or make babies</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> A robot dog walks and barks, then stops when the battery runs out. A real dog eats, grows, and can have puppies. Which dog is living?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Living things grow and make more of their kind.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The real dog.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> A rock never grows and never has baby rocks. Is the rock living or nonliving?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> It does not eat or drink.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Nonliving.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A tree does not walk, but it grows and makes seeds. Is the tree living?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Walking is not the only clue.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says a toy car is living because it moves. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Ask what makes it move.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>It moves only when you push it. It does not need food.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Which one is living, a cat or a rock?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A cat.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Does a living thing need water?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Does a rock make baby rocks?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A tree drinks water with its roots and makes seeds. Is it living?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> What does living mean?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>It grows, needs water and air, and makes more of its kind.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> A toy car does not need food. Is it living?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> A kitten grows into a cat. Is that a clue it is living?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student says a tree is nonliving because it cannot walk. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A tree is living. It grows, drinks water, and makes seeds.</p></details></li></ol></div>
     <div class="checks" data-lesson="l5-1">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l5-1-c0" data-a="0"><p class="qq"><span class="qn">1.</span> Which one is living?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>A tree</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>A rock</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>A toy car</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A tree grows, drinks water with its roots, and makes seeds.</div></div><div class="q" data-q="l5-1-c1" data-a="1"><p class="qq"><span class="qn">2.</span> Why is a rock nonliving?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>It is too heavy to move</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>It does not grow or need food</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>It is gray</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Living things grow and need food and water. A rock does neither.</div></div><div class="q" data-q="l5-1-c2" data-a="2"><p class="qq"><span class="qn">3.</span> A toy car moves. Is it living?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Yes. Moving things are alive.</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Yes. It has wheels.</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>No. It only moves when you push it.</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Moving is not enough. A toy car does not grow, eat or make new toy cars.</div></div>
@@ -1479,6 +1003,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>The Puddle and the Plant</h5><p class="sc">After rain, a puddle sits next to a small plant. The next day, the puddle is smaller. The plant is a little taller. A week later, the puddle is gone. The plant has a new leaf.</p><p class="prompt">Which one is living, the puddle or the plant? What clues tell you?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>clue</dt><dd>something you notice that helps you find an answer</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> A puddle gets smaller and is gone in a week. A plant next to it grows a new leaf. Which one is living?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Look for growing that is not just shrinking water.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The plant.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> A fire grows bigger. Is fire living?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Ask if it eats and makes babies that grow up.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Mold spreads on old bread and takes water from it. Is the mold living?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> It grows.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says the puddle is living because it moved and changed. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The puddle got smaller and vanished. The plant grew a leaf.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The puddle is nonliving. The plant is the living one.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Which clue shows something is living?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>It grows and needs water.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> A river moves. Does a river eat?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Is a river living?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> What is a clue?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Something you notice that helps you find an answer.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> Mold on bread grows and spreads. Is that a sign of life?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> A fire does not have baby fires that grow up. Is fire living?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> The plant got a new leaf. Did the puddle grow a new part?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student says fire is living because it grows bigger. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Fire does not eat or make babies that grow. It is nonliving.</p></details></li></ol></div>
     <div class="checks" data-lesson="l5-2">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l5-2-c0" data-a="0"><p class="qq"><span class="qn">1.</span> Which clue shows that something is living?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>It grows and needs water</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>It is wet</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>It moves in the wind</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Growing and needing water are signs of life. Wet things and moving things can be nonliving.</div></div><div class="q" data-q="l5-2-c1" data-a="1"><p class="qq"><span class="qn">2.</span> A fire grows bigger. Is fire living?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Yes, because it grows.</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>No. It does not eat or make babies that grow.</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Yes, because it is hot.</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Fire gets bigger, but it does not eat, drink or make baby fires. It is nonliving.</div></div><div class="q" data-q="l5-2-c2" data-a="2"><p class="qq"><span class="qn">3.</span> Mold on bread is...</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>nonliving, because it is small</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>nonliving, because it does not walk</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>living, because it grows and spreads</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Mold grows, spreads and takes water. Those are signs of life, even in tiny things.</div></div>
@@ -1499,6 +1024,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>Two Cups on a Shelf</h5><p class="sc">Ana has two bean plants. Both sit on the windowsill. She waters Cup A every day. She never waters Cup B. After one week, Cup A is tall and green. Cup B is brown and dry.</p><p class="prompt">What did Cup B need? How did Ana&#x27;s test show it?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>sunlight</dt><dd>light from the sun; plants use it to make their food</dd><dt>roots</dt><dd>the parts of a plant under the ground; they drink water</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Ana waters Cup A every day. She never waters Cup B. After one week Cup A is tall and green and Cup B is brown and dry. What did Cup B need?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Both cups sat in the same window.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Water.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Leo&#x27;s bean had water and air in a closet, but no light. What happened to it?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Light was the missing thing.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>It turned yellow and weak.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> What do roots do?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> They are the parts under the ground.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>They drink water from the dirt.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says leaves are flat and wide so they can walk to water. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Leaves stay on the plant.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Leaves spread out to catch light and air. Roots drink the water.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Name three things a plant needs to grow.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Water, light, and air.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> What do plants use sunlight for?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>To make their food.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Why are leaves flat and wide?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>To catch more light and air.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A plant in a dark closet gets water. What can happen?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>It turns yellow and weak.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> Cup A is watered and stays green. What does that show?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The plant needed water.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> Can a plant walk to a store for food?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No. It makes its own food.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> Leaves take in air. Roots take in what?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Water.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student says a plant can grow with no light if it has water. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Leo&#x27;s bean had water and no light. It turned yellow and weak.</p></details></li></ol></div>
     <div class="checks" data-lesson="l5-3">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l5-3-c0" data-a="0"><p class="qq"><span class="qn">1.</span> What do roots do?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Drink water from the dirt</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Catch sunlight</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Make flowers</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Roots are under the ground. They take in water for the plant.</div></div><div class="q" data-q="l5-3-c1" data-a="1"><p class="qq"><span class="qn">2.</span> A plant in a dark closet gets water. What will happen?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>It grows big and green</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>It turns yellow and weak</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>It grows extra leaves</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Plants need light to make food. Without light, Leo&#x27;s bean turned yellow and floppy.</div></div><div class="q" data-q="l5-3-c2" data-a="2"><p class="qq"><span class="qn">3.</span> Why are leaves flat and wide?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>To keep the plant warm</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>To hold water like a cup</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>To catch more light and air</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Flat, wide leaves spread out. That lets them catch lots of sunlight and air.</div></div>
@@ -1519,6 +1045,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>Setting Up a Hamster Cage</h5><p class="sc">You get a pet hamster. You hang a water bottle in the cage. You fill a dish with food. You add a little plastic house. The cage has holes in the top, so air gets in.</p><p class="prompt">Name the four things the hamster needs. Which thing in the cage gives each one?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>shelter</dt><dd>a safe place to rest and stay warm and dry</dd><dt>gills</dt><dd>parts of a fish that take air out of the water</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> A hamster cage has a water bottle, a food dish, a plastic house, and holes in the top. What do the holes give the hamster?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The cage top is not sealed shut.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Air.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> A rabbit digs a hole and a bird builds a nest. What need is that?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> It is a safe place.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Shelter.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> How does a fish get air?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> It does not come up like a whale every time.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>With its gills, from the water.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says animals make their own food the way plants do. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Think about a rabbit and clover.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Animals must find food. A rabbit eats clover. It does not make food.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> What is shelter?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A safe place to stay warm and dry.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> A deer drinks from a creek. Which need is that?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Water.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A whale swims up to breathe. Which need is that?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Air.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> What does the little plastic house give the hamster?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Shelter.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> What do gills do?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Take air out of the water.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> A robin pulls up worms. Is that food?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> Name the four things an animal needs.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Food, water, air, and shelter.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student says a hamster does not need air because it is in a cage. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The cage has holes so air gets in. The hamster needs air.</p></details></li></ol></div>
     <div class="checks" data-lesson="l5-4">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l5-4-c0" data-a="0"><p class="qq"><span class="qn">1.</span> What is shelter?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>A safe place to stay warm and dry</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>A kind of food</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Water for drinking</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A nest or a hole is shelter. It keeps an animal safe, warm and dry.</div></div><div class="q" data-q="l5-4-c1" data-a="1"><p class="qq"><span class="qn">2.</span> How is an animal different from a plant?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>An animal does not need water</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>An animal must find its food</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>An animal does not need air</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Plants make their own food. Animals must eat plants or other animals.</div></div><div class="q" data-q="l5-4-c2" data-a="2"><p class="qq"><span class="qn">3.</span> A fish gets air from...</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>the plants it eats</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>its fins</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>the water, using its gills</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Gills pull air out of the water. That is how a fish breathes.</div></div>
@@ -1539,6 +1066,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>A Meal on the Prairie</h5><p class="sc">A grasshopper chews a blade of grass. A frog snaps up the grasshopper. A snake swallows the frog. A hawk swoops down and grabs the snake.</p><p class="prompt">Where did the hawk&#x27;s energy come from at the very start of the chain?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>energy</dt><dd>what living things use to move, grow and stay warm; it comes from food</dd><dt>food chain</dt><dd>a line that shows who eats what</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> A grasshopper eats grass. A frog eats the grasshopper. A snake eats the frog. A hawk eats the snake. Where did the hawk&#x27;s energy start?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Follow the chain back to the sun.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>From the sun, through the grass.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> A cow has flat teeth. What does it eat?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Flat teeth grind plants.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Grass and plants.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Which is a food chain: grass then rabbit then fox, or a fox eating a rock?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Energy has to come from food.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Grass, then rabbit, then fox.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says a hawk&#x27;s energy starts in the snake and nowhere else. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The snake ate the frog, and the chain keeps going back.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The energy started with the sun and the grass, then moved up the chain.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> What is energy for a living thing?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>What it uses to move, grow, and stay warm.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> A rabbit eats plants. Where did the rabbit&#x27;s energy come from?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>From the plants.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A fox eats the rabbit. Where does the fox get energy?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>From the rabbit it eats.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Sharp pointy teeth are a clue the animal eats what?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Meat.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> People have both flat teeth and pointy teeth. What can people eat?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Plants and meat.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> A raccoon eats berries and frogs. Does it eat only plants?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> What is a food chain?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A line that shows who eats what.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student says plants get energy by eating rabbits. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Plants get energy from the sun. Rabbits eat the plants.</p></details></li></ol></div>
     <div class="checks" data-lesson="l5-5">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l5-5-c0" data-a="0"><p class="qq"><span class="qn">1.</span> A cow has flat teeth. What does it eat?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Grass and plants</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Mice</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Fish</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Flat teeth grind plants. Cows chew grass all day.</div></div><div class="q" data-q="l5-5-c1" data-a="1"><p class="qq"><span class="qn">2.</span> Where does a fox get its energy?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>From sunlight, like a plant</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>From the animals it eats</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>From drinking water</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A fox cannot make food from sunlight. It gets energy by eating rabbits and mice.</div></div><div class="q" data-q="l5-5-c2" data-a="2"><p class="qq"><span class="qn">3.</span> Which one is a food chain?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Rock, then water, then air</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Fox, then grass, then sun</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Grass, then rabbit, then fox</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A food chain shows who eats what. The rabbit eats grass, and the fox eats the rabbit.</div></div>
@@ -1559,6 +1087,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>The Bumpy Sidewalk</h5><p class="sc">A big tree grows next to a sidewalk. Each year the trunk gets wider. Its roots grow long under the ground. The sidewalk slabs tilt up. Now there is a bump you could trip on.</p><p class="prompt">What pushed the sidewalk up? What might happen in ten more years?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>acorn</dt><dd>the seed of an oak tree</dd><dt>dam</dt><dd>a wall across a stream that holds back water</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> A big tree grows next to a sidewalk and the slabs tilt up. What pushed the sidewalk?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Look under the ground.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The tree roots.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> A squirrel buries acorns and forgets one. What may happen in spring?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> An acorn is an oak seed.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A new oak tree may grow.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A beaver builds a dam across a stream. What new place can form?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Water backs up.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A pond.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says the sidewalk bump came from the tree&#x27;s leaves pulling down. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The roots are the parts under the slabs.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The roots pushed the sidewalk up.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> What is an acorn?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The seed of an oak tree.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> What is a dam?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A wall across a stream that holds water back.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Frogs and ducks move in after a beaver dam. What did the beaver change?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The stream became a pond.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Tree roots grow thicker each year by a sidewalk. What can happen to the concrete?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>It cracks and tilts up.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> A forgotten acorn can turn into what?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>An oak tree.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> Does a beaver cut small trees with its teeth?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> Can one animal change a whole place?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes. A beaver can.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student says a squirrel buries acorns only for fun and nothing grows. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Forgotten acorns can grow into new oak trees.</p></details></li></ol></div>
     <div class="checks" data-lesson="l5-6">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l5-6-c0" data-a="0"><p class="qq"><span class="qn">1.</span> What cracks a sidewalk next to a tree?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Roots pushing up from below</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Leaves falling on it</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Birds sitting on it</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Roots grow thick and strong. They push the concrete up until it cracks.</div></div><div class="q" data-q="l5-6-c1" data-a="1"><p class="qq"><span class="qn">2.</span> A squirrel forgets a buried acorn. What may happen?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>The acorn turns into a rock</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>A new oak tree grows</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Nothing ever happens</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> An acorn is a seed. Left in the dirt, it can sprout into an oak.</div></div><div class="q" data-q="l5-6-c2" data-a="2"><p class="qq"><span class="qn">3.</span> What does a beaver dam make?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>A desert</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>A mountain</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>A pond</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> The dam holds back the stream. Water backs up and makes a pond.</div></div>
@@ -1579,6 +1108,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>Two Schoolyards</h5><p class="sc">Schoolyard A is all blacktop. Schoolyard B has a garden, a few trees and a patch of tall grass. On a spring day, you count the birds and bees at each one.</p><p class="prompt">Which schoolyard has more living things? Why do you think so?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>prairie</dt><dd>land covered with tall grass and wildflowers, with few trees</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Schoolyard A is all blacktop. Schoolyard B has a garden, trees, and tall grass. Which one likely has more birds and bees?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Living things need food and places to live.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Schoolyard B.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> A field becomes a parking lot. What happens to the mice that lived there?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Their homes are gone.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>They lose their homes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Long ago, the land under Chicago was what?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> It was not always a city.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Prairie and marsh.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says people can only hurt the land, never help it. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Think about trees, trash, and prairies.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>People can plant trees, pick up trash, and plant new prairies.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> What is a prairie?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Land with tall grass and wildflowers and few trees.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Trash in a creek can hurt what?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Fish.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Name one way to take care of the land.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Plant trees or pick up trash.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> People plant new prairies in Illinois. What can come back?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Butterflies.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> We build roads and houses. Does that change the land?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> A wild corner of the yard can help what?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Bees.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> Schoolyard A is only blacktop. Does it give many homes to birds?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student says a parking lot is a better home for field mice than a field. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Mice lose their homes when a field becomes a parking lot.</p></details></li></ol></div>
     <div class="checks" data-lesson="l5-7">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l5-7-c0" data-a="0"><p class="qq"><span class="qn">1.</span> What was the land under Chicago long ago?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Prairie and marsh</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>A big city</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>A hot desert</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Before the city, the land was tall grass and wet marsh. People changed it.</div></div><div class="q" data-q="l5-7-c1" data-a="1"><p class="qq"><span class="qn">2.</span> A field becomes a parking lot. What happens to the mice?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>They get more food</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>They lose their homes</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>They turn into birds</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> The field was their shelter and food. Blacktop takes that away.</div></div><div class="q" data-q="l5-7-c2" data-a="2"><p class="qq"><span class="qn">3.</span> Which is a way to take care of the land?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Pave over a garden</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Throw trash in a creek</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Plant trees and pick up trash</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Trees and clean creeks give living things food, water and shelter.</div></div>
@@ -1619,6 +1149,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>A Litter of Puppies</h5><p class="sc">A brown dog has five puppies. Three are brown. One is black. One is white with brown spots. All five have floppy ears and a long tail, just like their mother.</p><p class="prompt">How are the puppies like their mother? How are they different?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>parent</dt><dd>a mother or a father</dd><dt>young</dt><dd>a baby animal or a new, small plant</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> A brown dog has five puppies. Three are brown, one is black, and one is white with brown spots. All five have floppy ears and a long tail. How are they like their mother?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Look at the parts they all share.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>They have floppy ears and a long tail.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> A kitten has fur, four legs, and whiskers, but it is smaller. Is it like its parent?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Young can match and still be different.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes, but not exactly.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A tadpole has a tail and no legs. What does it grow up to be?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Its tail shrinks and legs grow.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A frog.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says the white puppy cannot be that mother&#x27;s young because the fur color is different. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The puppies share ears and a tail with their mother.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Young can have different colors and still look like their parent.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> A baby rabbit looks like which animal?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Its mother, a rabbit.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> What grows from an acorn?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>An oak tree.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A baby oak has what kind of leaves?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Oak leaves.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> What is a parent?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A mother or a father.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> What is a young animal?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A baby animal.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> A puppy is smaller than the dog. Can it still look like the dog?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> A tadpole looks very different at first. Does it become like its parents?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes. It becomes a frog.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student says young plants and animals must match a parent in every way. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>They look like their parents, but not exactly. Fur color or size can differ.</p></details></li></ol></div>
     <div class="checks" data-lesson="l6-1">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l6-1-c0" data-a="0"><p class="qq"><span class="qn">1.</span> A kitten is like its mother. But it may have...</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>a different fur color</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>feathers</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>six legs</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Young look like their parents, but not exactly. Color and size can be different.</div></div><div class="q" data-q="l6-1-c1" data-a="1"><p class="qq"><span class="qn">2.</span> What grows from an acorn?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>A pine tree</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>An oak tree, like the parent tree</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>A tulip</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> An acorn is an oak seed. The young tree grows oak leaves like its parent.</div></div><div class="q" data-q="l6-1-c2" data-a="2"><p class="qq"><span class="qn">3.</span> A tadpole grows up to be...</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>a fish</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>a bird</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>a frog</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A tadpole grows legs and loses its tail. It becomes a frog like its parents.</div></div>
@@ -1639,6 +1170,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look data"><div class="k"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="15" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg><span data-en="Read the numbers" data-es="Lee los números">Read the numbers</span></div><h5>Eggs in One Nest</h5><svg class="chart" viewBox="0 0 520 240" role="img" aria-label="Eggs in One Nest"><line class="ax" x1="44" y1="206.0" x2="512" y2="206.0"/><rect class="bar" x="44.0" y="199.0" width="148.0" height="7.0" rx="3"/><text class="val" x="118.0" y="194.0" text-anchor="middle">4</text><text x="118.0" y="222" text-anchor="middle">Robin</text><rect class="bar" x="202.0" y="188.4" width="148.0" height="17.6" rx="3"/><text class="val" x="276.0" y="183.4" text-anchor="middle">10</text><text x="276.0" y="222" text-anchor="middle">Mallard duck</text><rect class="bar" x="360.0" y="30.0" width="148.0" height="176.0" rx="3"/><text class="val" x="434.0" y="25.0" text-anchor="middle">100</text><text x="434.0" y="222" text-anchor="middle">Sea turtle</text><text x="44" y="236" text-anchor="start" font-size="10">eggs, about</text></svg><p class="cite">standard reference values, rounded</p><p class="prompt">The sea turtle lays the most eggs. She does not stay to care for them. Why might she lay so many?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>protect</dt><dd>to keep safe from harm</dd><dt>hatch</dt><dd>to break out of an egg</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> The chart says a robin lays about 4 eggs, a mallard about 10, and a sea turtle about 100. Which parent lays the most?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Compare 4, 10, and 100.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The sea turtle.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Baby birds open their beaks and chirp. What do the parents bring?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The babies cannot find food yet.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Worms and bugs.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A mother deer hides her fawn in tall grass. What is she trying to do?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> She comes back to feed it milk.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Protect it, or keep it safe.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says the sea turtle stays and feeds all 100 babies. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The chart&#x27;s biggest number goes with a parent who leaves.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>She lays the eggs and leaves. The babies hatch and crawl to the sea alone.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> A mother cat licks her kittens and keeps them warm. Is she caring for them?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> What does hatch mean?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>To break out of an egg.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Which parent leaves its eggs, a robin or a sea turtle?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A sea turtle.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A robin lays about how many eggs?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>About 4.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> A mallard duck lays about how many eggs?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>About 10.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> Why might a sea turtle lay about 100 eggs?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>She does not stay to care for them.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> What does protect mean?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>To keep safe from harm.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student says baby birds find their own worms on the first day. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>They cannot fly or find food. Parents bring worms and bugs.</p></details></li></ol></div>
     <div class="checks" data-lesson="l6-2">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l6-2-c0" data-a="0"><p class="qq"><span class="qn">1.</span> Why do baby birds chirp with open beaks?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>They want food from their parents</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>They are learning to sing</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>They are showing their teeth</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Baby birds cannot find food. Chirping tells the parents to bring worms.</div></div><div class="q" data-q="l6-2-c1" data-a="1"><p class="qq"><span class="qn">2.</span> A mother deer hides her fawn in tall grass. This keeps the fawn...</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>cold and wet</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>safe from danger</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>away from milk</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Hiding protects the fawn. The mother comes back to feed it.</div></div><div class="q" data-q="l6-2-c2" data-a="2"><p class="qq"><span class="qn">3.</span> Which animal parent leaves its eggs?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Robin</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Cat</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Sea turtle</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A sea turtle lays eggs on the beach and goes back to the sea. The babies hatch alone.</div></div>
@@ -1659,6 +1191,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look data"><div class="k"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="15" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg><span data-en="Read the numbers" data-es="Lee los números">Read the numbers</span></div><h5>How Many Legs?</h5><svg class="chart" viewBox="0 0 520 240" role="img" aria-label="How Many Legs?"><line class="ax" x1="44" y1="206.0" x2="512" y2="206.0"/><rect class="bar" x="44.0" y="162.0" width="108.5" height="44.0" rx="3"/><text class="val" x="98.2" y="157.0" text-anchor="middle">2</text><text x="98.2" y="222" text-anchor="middle">Robin</text><rect class="bar" x="162.5" y="118.0" width="108.5" height="88.0" rx="3"/><text class="val" x="216.8" y="113.0" text-anchor="middle">4</text><text x="216.8" y="222" text-anchor="middle">Dog</text><rect class="bar" x="281.0" y="74.0" width="108.5" height="132.0" rx="3"/><text class="val" x="335.2" y="69.0" text-anchor="middle">6</text><text x="335.2" y="222" text-anchor="middle">Beetle</text><rect class="bar" x="399.5" y="30.0" width="108.5" height="176.0" rx="3"/><text class="val" x="453.8" y="25.0" text-anchor="middle">8</text><text x="453.8" y="222" text-anchor="middle">Spider</text><text x="44" y="236" text-anchor="start" font-size="10">legs</text></svg><p class="cite">standard reference</p><p class="prompt">Which animal has the most legs? How do legs help each animal move or hold on?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>beak</dt><dd>the hard mouth of a bird</dd><dt>claw</dt><dd>a sharp, curved nail on an animal&#x27;s foot</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> The chart says a robin has 2 legs, a dog 4, a beetle 6, and a spider 8. Which has the most legs?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Compare 2, 4, 6, and 8.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The spider.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> A hawk&#x27;s beak is sharp and hooked. What does the hawk eat?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> A sharp hooked beak tears one kind of food.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Meat.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A bird has a short, thick beak. What does it likely eat?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Think of a finch.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Seeds.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says a duck&#x27;s wide flat beak is for tearing meat. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Match the beak to the job.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A duck&#x27;s beak scoops food from water. A hawk&#x27;s hooked beak tears meat.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> What is a beak?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The hard mouth of a bird.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> What do a mole&#x27;s wide claws do?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Dig through dirt.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A cat&#x27;s claws help it do what?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Grip and climb.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> An eagle&#x27;s claws grab what?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Fish.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> How many legs does a beetle have on the chart?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>6.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> How many legs does a dog have on the chart?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>4.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> A squirrel&#x27;s claws hold onto what?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Bark.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student says every bird beak does the same job. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A duck scoops, a hawk tears meat, and a finch cracks seeds.</p></details></li></ol></div>
     <div class="checks" data-lesson="l6-3">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l6-3-c0" data-a="0"><p class="qq"><span class="qn">1.</span> A hawk&#x27;s beak is sharp and hooked. What does it eat?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Meat</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Seeds</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Water plants</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A hooked beak tears meat. Hawks eat mice and other small animals.</div></div><div class="q" data-q="l6-3-c1" data-a="1"><p class="qq"><span class="qn">2.</span> What do a mole&#x27;s wide claws do?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Crack nuts</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Dig through dirt</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Catch fish</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Moles live under the ground. Wide claws work like little shovels.</div></div><div class="q" data-q="l6-3-c2" data-a="2"><p class="qq"><span class="qn">3.</span> A bird has a short, thick beak. What does it likely eat?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Fish</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Mice</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Seeds</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A short, thick beak cracks hard seeds, like a finch&#x27;s beak.</div></div>
@@ -1679,6 +1212,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>A Turtle by the Pond</h5><p class="sc">A raccoon finds a turtle by the pond. The turtle pulls its head and legs into its shell. The raccoon pokes and paws at it. The shell stays shut. The raccoon gives up and leaves.</p><p class="prompt">What did the shell do for the turtle? Name another animal with a part that protects it.</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>thorn</dt><dd>a sharp point on a plant stem</dd><dt>survive</dt><dd>to stay alive</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> A raccoon pokes a turtle. The turtle pulls its head and legs into its shell. What did the shell do?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The raccoon gives up.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>It protected the turtle.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> A deer wants rose leaves and gets poked. Why does the rose have thorns?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The deer walks away.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>To keep animals from eating it.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A rabbit has thick fur in an Illinois winter. What does the fur do?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Winter air is cold.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Keeps the rabbit warm.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says a cactus has thick skin so animals can drink from it. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The cactus lives where water is hard to find.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The thick skin helps the cactus hold water inside.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> What is a thorn?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A sharp point on a plant stem.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> What does survive mean?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>To stay alive.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A fox cannot bite through a turtle&#x27;s shell. Does the shell help the turtle survive?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A skunk&#x27;s stinky spray helps it do what?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Stay safe.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> A porcupine has sharp quills. Do they protect it?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> A cactus has spines and thick skin. The skin holds what?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Water.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> Name one animal part that protects, besides a turtle shell.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Fur, quills, or a skunk&#x27;s spray.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student says thorns help a rose get eaten. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Thorns poke animals so they leave the plant alone.</p></details></li></ol></div>
     <div class="checks" data-lesson="l6-4">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l6-4-c0" data-a="0"><p class="qq"><span class="qn">1.</span> Why does a rose have thorns?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>To keep animals from eating it</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>To catch more sun</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>To drink water</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Thorns poke any animal that tries to eat the leaves. The plant stays safe.</div></div><div class="q" data-q="l6-4-c1" data-a="1"><p class="qq"><span class="qn">2.</span> What does thick fur do for a rabbit?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Helps it swim</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Keeps it warm</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Helps it fly</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Fur holds in heat. It helps the rabbit survive cold winters.</div></div><div class="q" data-q="l6-4-c2" data-a="2"><p class="qq"><span class="qn">3.</span> A cactus has a thick skin. It helps the cactus...</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>catch bugs</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>grow taller</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>hold water inside</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> The desert is dry. Thick skin keeps the cactus from losing its water.</div></div>
@@ -1699,6 +1233,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>The Wrong Home</h5><p class="sc">Imagine a duck in a forest with no water. Imagine an owl in a pond with no trees. Now switch them. Put the duck on the pond and the owl in the forest.</p><p class="prompt">Why does each animal fit its own habitat? What does each one need?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>habitat</dt><dd>the place where a plant or animal lives and gets what it needs</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> A duck is put in a forest with no water, and an owl is put in a pond with no trees. Why is each in the wrong place?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Each animal needs the parts of its own home.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A duck needs water. An owl needs trees.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> What is a habitat?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> It gives food, water, air, and shelter.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The place where a living thing lives.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Which animal fits a pond, a frog or an owl?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Frogs sit on lily pads.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A frog.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says an owl should sleep in pond weeds. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Owls use tree trunks.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Owls sleep in holes in trees. A forest fits them, not a pond.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Ducks dip for plants in which habitat?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A pond.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Squirrels leap from branch to branch in which habitat?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A forest.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Fish hide in the weeds. Is that a pond clue?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Mushrooms grow on old logs. Is that a forest clue?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> Cattails grow at the edge of what?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A pond.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> Deer eat leaves under tall trees. Where are they?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>In a forest.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> Does a habitat give food, water, air, and shelter?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student says any animal can live in any place. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A duck needs a pond. An owl needs a forest.</p></details></li></ol></div>
     <div class="checks" data-lesson="l6-5">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l6-5-c0" data-a="0"><p class="qq"><span class="qn">1.</span> What is a habitat?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>The place where a living thing lives</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>A kind of food</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>A baby animal</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A habitat gives a living thing its food, water, air and shelter.</div></div><div class="q" data-q="l6-5-c1" data-a="1"><p class="qq"><span class="qn">2.</span> Which animal fits a pond habitat?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>An owl</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>A frog</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>A camel</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Frogs need water. A pond gives them water, bugs to eat and lily pads to sit on.</div></div><div class="q" data-q="l6-5-c2" data-a="2"><p class="qq"><span class="qn">3.</span> Why do owls live in forests?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>There is lots of open water</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>There are no other animals</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Trees give them holes to sleep in</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> An owl needs shelter. A hole in a tree trunk is a safe place to rest.</div></div>
@@ -1719,6 +1254,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look data"><div class="k"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="15" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg><span data-en="Read the numbers" data-es="Lee los números">Read the numbers</span></div><h5>Rain in One Year</h5><svg class="chart" viewBox="0 0 520 240" role="img" aria-label="Rain in One Year"><line class="ax" x1="44" y1="206.0" x2="512" y2="206.0"/><rect class="bar" x="44.0" y="194.9" width="148.0" height="11.1" rx="3"/><text class="val" x="118.0" y="189.9" text-anchor="middle">8</text><text x="118.0" y="222" text-anchor="middle">Phoenix, a desert city</text><rect class="bar" x="202.0" y="153.3" width="148.0" height="52.7" rx="3"/><text class="val" x="276.0" y="148.3" text-anchor="middle">38</text><text x="276.0" y="222" text-anchor="middle">Chicago, prairie land</text><rect class="bar" x="360.0" y="30.0" width="148.0" height="176.0" rx="3"/><text class="val" x="434.0" y="25.0" text-anchor="middle">127</text><text x="434.0" y="222" text-anchor="middle">Hilo, Hawaii, a rainforest town</text><text x="44" y="236" text-anchor="start" font-size="10">inches, about</text></svg><p class="cite">NOAA yearly averages, rounded</p><p class="prompt">Which place is a desert? How can you tell from the numbers?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>prairie</dt><dd>land of tall grass and wildflowers, with few trees</dd><dt>desert</dt><dd>a very dry place that gets little rain</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> The chart says Phoenix gets about 8 inches of rain, Chicago about 38, and Hilo about 127. Which place is a desert?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> A desert gets little rain.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Phoenix.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Why does prairie grass have deep roots?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Some roots go down deeper than a grown-up is tall.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>To find water deep down.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> How does a cactus live where rain is scarce?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Its stem is the clue.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>It stores water in its stem.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says Chicago is a desert because it is the Prairie State. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Compare the rain numbers.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Chicago gets about 38 inches. Phoenix, at about 8, is the desert.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> What is a prairie?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Land of tall grass and wildflowers, with few trees.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> What is a desert?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A very dry place with little rain.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> How much rain does Hilo get on the chart, about?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>About 127 inches.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A kangaroo rat gets water from what?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The seeds it eats.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> A lizard in the desert hides where in the heat?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Under a rock.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> Illinois is called the Prairie State. Name one animal that lives on the prairie.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A grasshopper, a meadowlark, or a rabbit.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> Deep roots help prairie grass live through what?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Dry summers and cold winters.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student says Hilo is the driest because the number 127 is biggest. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>127 inches is the most rain. Phoenix, at about 8 inches, is driest.</p></details></li></ol></div>
     <div class="checks" data-lesson="l6-6">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l6-6-c0" data-a="0"><p class="qq"><span class="qn">1.</span> Why does prairie grass have deep roots?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>To find water deep down</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>To hold up trees</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>To catch sunlight</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Deep roots reach water far below. That helps the grass live through dry summers.</div></div><div class="q" data-q="l6-6-c1" data-a="1"><p class="qq"><span class="qn">2.</span> A desert is...</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>full of ponds</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>very dry, with little rain</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>covered with tall trees</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Deserts get little rain. Plants and animals there must save water.</div></div><div class="q" data-q="l6-6-c2" data-a="2"><p class="qq"><span class="qn">3.</span> How does a cactus live in a dry desert?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>It drinks from a pond</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>It eats lizards</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>It stores water in its stem</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A cactus keeps water inside its thick stem for the long dry times.</div></div>
@@ -1739,6 +1275,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>Socks After a Hike</h5><p class="sc">You walk through tall grass in the fall. Back home, your socks are covered in little sticky seeds. You pull them off and drop them in the yard.</p><p class="prompt">How did the seeds travel? What might grow in your yard next spring?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>pollen</dt><dd>yellow dust from a flower that helps it make seeds</dd><dt>pollinator</dt><dd>an animal that carries pollen from flower to flower</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Yellow dust sticks to a bee&#x27;s legs and the bee flies to the next flower. What is that dust?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> It helps the flower make seeds.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Pollen.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> You hike through tall grass and your socks are covered in sticky seeds. How did the seeds travel?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> They stuck to you like a burr on a dog.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>They stuck to your socks.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A dandelion seed leaves the flower. How does it travel?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> It is light and fluffy.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>It floats on the wind.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says the flower gets nothing from a bee. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The bee carries something the flower needs.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The bee carries pollen so the flower can make seeds. The bee gets nectar.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> What is a pollinator?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>An animal that carries pollen from flower to flower.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> What does a flower give a bee?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Sweet nectar.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A butterfly can carry pollen. Is it a pollinator?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A bird eats a berry and drops the seed far away. Can a new plant grow there?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> A burr sticks to a dog&#x27;s fur. Is that a way seeds travel?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> You drop sticky sock seeds in the yard. What might grow next spring?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>New plants.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> What is pollen?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yellow dust from a flower that helps it make seeds.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student says a dandelion seed walks to a new place. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A dandelion seed floats on the wind.</p></details></li></ol></div>
     <div class="checks" data-lesson="l6-7">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l6-7-c0" data-a="0"><p class="qq"><span class="qn">1.</span> What is pollen?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Yellow dust that helps a flower make seeds</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>A kind of bee</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Water inside a flower</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Pollen is the yellow dust on a flower. When it moves to another flower, seeds can form.</div></div><div class="q" data-q="l6-7-c1" data-a="1"><p class="qq"><span class="qn">2.</span> What does a flower give a bee?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Fur</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Sweet nectar</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Seeds to bury</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> The bee drinks nectar. In return, it carries the flower&#x27;s pollen.</div></div><div class="q" data-q="l6-7-c2" data-a="2"><p class="qq"><span class="qn">3.</span> How does a dandelion seed travel?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>It swims</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>It walks</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>It floats on the wind</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Dandelion seeds have fluffy tops. The wind carries them to new places.</div></div>

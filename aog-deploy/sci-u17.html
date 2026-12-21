@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><style id="aog-first-paint">/* AOG-ONE-PAINT-V1 (2026-09-27) — Jimmy: moving between units was "very choppy, makes me sick". The page now shows once, fully built: it waits on its paper colour until the shared scripts and fonts are in (aog-sketch.js adds .aog-ready), and never longer than ~1 s even if a script fails. No fade, no motion. */html{background:#F7F2E6}html[data-theme="dark"]{background:#0A1E33}html:not(.aog-ready) body{visibility:hidden;animation:aogOnePaint 0s linear 1.1s forwards}@keyframes aogOnePaint{to{visibility:visible}}@media print{html:not(.aog-ready) body{visibility:visible;animation:none}}</style><script>/* AOG-LIGHT-START-V1 — Jimmy: "All pages should start in light mode." Light unless this site was switched to dark. */(function(){var h=document.documentElement;if(!h.getAttribute("data-theme"))h.setAttribute("data-theme","light");})();</script>
+<meta charset="utf-8">
+<style id="aog-first-paint">/* AOG-ONE-PAINT-V1 (2026-09-27) — Jimmy: moving between units was "very choppy, makes me sick". The page now shows once, fully built: it waits on its paper colour until the shared scripts and fonts are in (aog-sketch.js adds .aog-ready), and never longer than ~1 s even if a script fails. No fade, no motion. */html{background:#F7F2E6}html[data-theme="dark"]{background:#0A1E33}html:not(.aog-ready) body{visibility:hidden;animation:aogOnePaint 0s linear 1.1s forwards}@keyframes aogOnePaint{to{visibility:visible}}@media print{html:not(.aog-ready) body{visibility:visible;animation:none}}</style><script>/* AOG-LIGHT-START-V1 — Jimmy: "All pages should start in light mode." Light unless this site was switched to dark. */(function(){var h=document.documentElement;if(!h.getAttribute("data-theme"))h.setAttribute("data-theme","light");})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* .30eg: begin in light. Dark only when this device chose it - the stored choice, never the OS setting, decides. Same key as every Interior page. */
 (function(){var t="light";try{if(localStorage.getItem("aog.theme.lightstart.v1")==="1"&&localStorage.getItem("aog.interior.ws.v1.theme")==="dark")t="dark";}catch(e){}document.documentElement.setAttribute("data-theme",t);})();</script>
@@ -209,6 +210,7 @@ a{color:var(--navy-2)}
 .lbtn{min-height:44px; padding:8px 14px; border-radius:999px; border:1px solid var(--rule); background:var(--field); cursor:pointer; font-weight:700; font-size:.88rem; display:inline-flex; align-items:center; gap:8px}
 .lbtn svg{width:16px; height:16px}
 .lbtn[aria-pressed="true"]{background:var(--navy); color:var(--on-navy); border-color:var(--navy)}
+.lbtn.try{color:inherit; text-decoration:none}
 :root[data-theme="dark"] .lbtn[aria-pressed="true"]{background:var(--gold); color:#12161C; border-color:var(--gold)}
 
 /* the look panel: a source on parchment, a bar chart, a scenario */
@@ -236,6 +238,16 @@ a{color:var(--navy-2)}
 .chart line.ax{stroke:var(--rule); stroke-width:1}
 
 /* checks */
+.gradual{grid-column:1/-1; margin-top:4px; padding:4px 2px 2px; border-top:1px solid var(--rule-soft)}
+.gradual .k{font:700 .7rem var(--sans); letter-spacing:.18em; text-transform:uppercase; color:var(--navy-2); margin:12px 0 6px}
+.gradual .ido-note{margin:0 0 4px; font-size:.95rem; color:var(--ink-soft)}
+.plist{margin:.2em 0 .4em; padding-left:1.3em}
+.pitem{margin:0 0 .75em}
+.pitem .pq{margin:0}
+.phint{margin:.2em 0 0; font-size:.92rem; color:var(--ink-soft)}
+.pans{margin-top:.2em}
+.pans summary{cursor:pointer; font:700 .82rem var(--sans); color:var(--navy-2)}
+.pans p{margin:.25em 0 0}
 .checks{margin-top:14px; padding:12px 14px 6px; border-top:1px solid var(--rule-soft); grid-column:1/-1}
 .checks .k{font:700 .7rem var(--sans); letter-spacing:.18em; text-transform:uppercase; color:var(--navy-2); margin-bottom:8px; display:flex; justify-content:space-between; gap:8px; align-items:center}
 .checks .score{font:800 .9rem var(--cond); letter-spacing:.06em; color:var(--good); min-width:3ch; text-align:right}
@@ -402,7 +414,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 
 
 </style>
-<style id="aog-pencil-veil">.spread .scene .pencil-veil{position:absolute;inset:0;display:block;pointer-events:none;background:linear-gradient(90deg,rgba(10,30,51,.93) 0%,rgba(10,30,51,.86) 28%,rgba(10,30,51,.6) 42%,rgba(10,30,51,.22) 53%,rgba(10,30,51,0) 61%),linear-gradient(180deg,rgba(10,30,51,0) 42%,rgba(10,30,51,.86) 78%,rgba(10,30,51,.95) 100%)}@media (max-width:720px){.spread .scene .pencil-veil{background:linear-gradient(180deg,rgba(10,30,51,.06) 0%,rgba(10,30,51,.16) 22%,rgba(10,30,51,.76) 35%,rgba(10,30,51,.93) 44%,rgba(10,30,51,.97) 100%)}}</style></head>
+</head>
 <body>
 <script src="/aog-topbar.js"></script>
 <script src="/aog-grace.js" defer></script>
@@ -424,11 +436,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <div class="jump no-print"><label><span data-en="Jump to another unit" data-es="Ir a otra unidad">Jump to another unit</span>
 <select id="jumpSel">
 <optgroup label="Social Studies · Grades K–2">
-<option value="social-studies-course.html">Social Studies · Course contents</option>
-<option value="ssc-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Me, My Family, My School</option>
-<option value="ssc-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Our Community</option>
-<option value="ssc-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Maps and Places</option>
-<option value="ssc-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Then and Now, and Our Country</option>
 <option value="s7-me-family-class.html">Me, My Family, My Class</option>
 <option value="s8-rules-fair-choices.html">Rules and Fair Choices</option>
 <option value="s9-maps-where-things-are.html">Maps: Where Things Are</option>
@@ -437,12 +444,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="s12-symbols-stories.html">Symbols and Stories of Our Country</option>
 </optgroup>
 <optgroup label="Social Studies · Grades 3–5">
-<option value="social-studies-course.html">Social Studies · Course contents</option>
-<option value="ssc-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Illinois: Land and People</option>
-<option value="ssc-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · The First Peoples of North America</option>
-<option value="ssc-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Colonies to a New Nation</option>
-<option value="ssc-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Government: Local, State, National</option>
-<option value="ssc-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Money, Markets and Regions</option>
 <option value="s1-government.html">Government: Local, State, National</option>
 <option value="s2-communities-illinois.html">Communities and Illinois</option>
 <option value="s3-first-peoples.html">The First Peoples</option>
@@ -451,23 +452,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="s6-maps-us-regions.html">Maps and Regions of the United States</option>
 </optgroup>
 <optgroup label="Social Studies · Grades 6–8">
-<option value="social-studies-course.html">Social Studies · Course contents</option>
-<option value="ssc-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The First Civilizations</option>
-<option value="ssc-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Classical Worlds</option>
-<option value="ssc-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Faiths, Empires and Exchange</option>
-<option value="ssc-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Geography of the World</option>
-<option value="ssc-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Citizens of Illinois</option>
-<option value="us-history.html">U.S. History · Course contents</option>
-<option value="ush-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Early Encounters</option>
-<option value="ush-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · English Settlement</option>
-<option value="ush-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · A New Nation</option>
-<option value="ush-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · The Early Republic</option>
-<option value="ush-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Pushing National Boundaries</option>
-<option value="ush-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Civil War and Reconstruction</option>
-<option value="ush-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · America on the Move</option>
-<option value="ush-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Twentieth-Century Crises</option>
-<option value="ush-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Postwar America</option>
-<option value="ush-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · America in a Changing World</option>
 <option value="b9-new-nation.html">A More Perfect Union</option>
 <option value="b9-new-nation.html?mod=founding">&nbsp;&nbsp;&nbsp;&nbsp;The Founding · 1776–1791</option>
 <option value="b9-new-nation.html?mod=branches">&nbsp;&nbsp;&nbsp;&nbsp;Civics · The Three Branches</option>
@@ -478,24 +462,12 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="s15-reconstruction-to-present.html">Reconstruction to the Present</option>
 </optgroup>
 <optgroup label="Social Studies · Grades 9–10">
-<option value="social-studies-course.html">Social Studies · Course contents</option>
-<option value="ssc-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · World History: Empires and Exchange</option>
-<option value="ssc-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Revolutions and the Modern World</option>
-<option value="ssc-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · The Twentieth-Century World</option>
-<option value="ssc-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Human Geography</option>
-<option value="ssc-u19.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 19 · Civics: Rights, Power and Participation</option>
 <option value="s16-empires-and-exchange.html">Empires and Exchange</option>
 <option value="s17-revolutions-modern-world.html">Revolutions and the Modern World</option>
 <option value="s18-human-geography.html">Human Geography</option>
 <option value="s19-civics-rights-power.html">Civics: Rights, Power and Participation</option>
 </optgroup>
 <optgroup label="Social Studies · Grades 11–12">
-<option value="social-studies-course.html">Social Studies · Course contents</option>
-<option value="ssc-u20.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 20 · U.S. History: Industry to the Progressive Era</option>
-<option value="ssc-u21.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 21 · U.S. History: World Wars and the Cold War</option>
-<option value="ssc-u22.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 22 · U.S. History: Civil Rights to Today</option>
-<option value="ssc-u23.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 23 · Government and Economics</option>
-<option value="ssc-u24.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 24 · Capstone: Inquiry from the Sources</option>
 <option value="s20-industry-progressive-era.html">Industry to the Progressive Era</option>
 <option value="s21-world-wars-cold-war.html">The World Wars and the Cold War</option>
 <option value="s22-civil-rights-to-today.html">Civil Rights to Today</option>
@@ -514,12 +486,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="religions-hub.html">All of World Religions — every band</option>
 </optgroup>
 <optgroup label="Math · Grades K–2">
-<option value="math-course.html">Math · Course contents</option>
-<option value="mth-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Counting and Numbers</option>
-<option value="mth-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Adding and Subtracting</option>
-<option value="mth-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Place Value to 1,000</option>
-<option value="mth-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Measuring, Time and Money</option>
-<option value="mth-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Shapes and Equal Shares</option>
 <option value="m15-counting-how-many.html">Counting and how many</option>
 <option value="m16-add-subtract-within-20.html">Adding and subtracting within 20</option>
 <option value="m17-tens-ones-hundreds.html">Tens and ones, then hundreds</option>
@@ -528,13 +494,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="m20-shapes-equal-shares.html">Shapes and equal shares</option>
 </optgroup>
 <optgroup label="Math · Grades 3–5">
-<option value="math-course.html">Math · Course contents</option>
-<option value="mth-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Multiplication and Division</option>
-<option value="mth-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Place Value and Multi-Digit Arithmetic</option>
-<option value="mth-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Fractions</option>
-<option value="mth-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Decimals</option>
-<option value="mth-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Measurement and Data</option>
-<option value="mth-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Geometry and the Coordinate Plane</option>
 <option value="m21-multiplication-division-meaning.html">Multiplication and division: what they mean</option>
 <option value="m22-multi-digit-multiplication.html">Multi-digit multiplication</option>
 <option value="m23-fractions-add-subtract-multiply.html">Fractions: add, subtract, multiply</option>
@@ -543,13 +502,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="m26-geometry-coordinate-plane.html">Geometry and the coordinate plane</option>
 </optgroup>
 <optgroup label="Math · Grades 6–8">
-<option value="math-course.html">Math · Course contents</option>
-<option value="mth-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Ratios, Rates and Proportions</option>
-<option value="mth-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · The Number System</option>
-<option value="mth-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Expressions, Equations and Inequalities</option>
-<option value="mth-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Functions and Linear Equations</option>
-<option value="mth-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Geometry</option>
-<option value="mth-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Statistics and Probability</option>
 <option value="interior-math.html">The 7th-grade year, month by month</option>
 <option value="concepts-and-data.html">Number Concepts &amp; Data</option>
 <option value="b10-interior-math.html">The Fall Skills</option>
@@ -582,12 +534,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="m37-pythagorean-theorem.html">The Pythagorean theorem</option>
 </optgroup>
 <optgroup label="Math · Grades 9–10">
-<option value="math-course.html">Math · Course contents</option>
-<option value="mth-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Algebra I: Linear Equations, Functions and Systems</option>
-<option value="mth-u19.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 19 · Algebra I: Exponents, Polynomials and Quadratics</option>
-<option value="mth-u20.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 20 · Geometry: Reasoning, Congruence and Triangles</option>
-<option value="mth-u21.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 21 · Geometry: Similarity, Trigonometry and Circles</option>
-<option value="mth-u22.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 22 · Statistics in Algebra I</option>
 <option value="m38-alg1-linear-equations-inequalities.html">Algebra I: linear equations and inequalities</option>
 <option value="m39-alg1-functions-linear-models.html">Algebra I: functions and linear models</option>
 <option value="m40-alg1-systems.html">Algebra I: systems</option>
@@ -598,12 +544,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="m45-geo-circles-area-volume.html">Geometry: circles, area and volume</option>
 </optgroup>
 <optgroup label="Math · Grades 11–12">
-<option value="math-course.html">Math · Course contents</option>
-<option value="mth-u23.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 23 · Algebra II: Polynomial, Rational and Radical Functions</option>
-<option value="mth-u24.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 24 · Algebra II: Exponential, Logarithmic and Trigonometric Functions</option>
-<option value="mth-u25.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 25 · Sequences, Series and Modeling</option>
-<option value="mth-u26.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 26 · Statistics: From a Sample to a Claim</option>
-<option value="mth-u27.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 27 · Financial Math and Capstone</option>
 <option value="m46-alg2-polynomial-rational.html">Algebra II: polynomial and rational functions</option>
 <option value="m47-alg2-exponential-logarithmic.html">Algebra II: exponential and logarithmic functions</option>
 <option value="m48-trigonometric-functions.html">Trigonometric functions</option>
@@ -692,52 +632,24 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="b43-capstone-evidence.html">Capstone: Argue From Evidence</option>
 </optgroup>
 <optgroup label="Economics · Grades K–2">
-<option value="economics-course.html">Economics · Course contents</option>
-<option value="eco-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Wants, Needs and Choices</option>
-<option value="eco-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Money, Saving and Spending</option>
-<option value="eco-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Workers, Makers and Markets</option>
 </optgroup>
 <optgroup label="Economics · Grades 3–5">
-<option value="economics-course.html">Economics · Course contents</option>
-<option value="eco-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Scarcity and the Choices People Make</option>
-<option value="eco-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Markets, Prices and Money</option>
-<option value="eco-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Trade, Government and the Community</option>
 </optgroup>
 <optgroup label="Economics · Grades 6–8">
-<option value="economics-course.html">Economics · Course contents</option>
-<option value="eco-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · The Economic Way of Thinking</option>
-<option value="eco-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Markets in Action</option>
-<option value="eco-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Personal Finance</option>
-<option value="eco-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The Nation and the World</option>
 </optgroup>
 <optgroup label="Economics · Grades 9–10">
-<option value="economics-course.html">Economics · Course contents</option>
-<option value="eco-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Scarcity, Choice and Opportunity Cost</option>
-<option value="eco-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Supply, Demand and the Market</option>
-<option value="eco-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Prices, Controls and Market Failure</option>
-<option value="eco-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Competition, Firms and Market Structure</option>
 <option value="ec1-scarcity-and-choice.html">Scarcity, Choice and Opportunity Cost</option>
 <option value="ec2-supply-and-demand.html">Supply, Demand and the Market</option>
 <option value="ec3-prices-and-market-failure.html">Prices, Controls and Market Failure</option>
 <option value="ec4-competition-and-firms.html">Competition, Firms and Market Structure</option>
 </optgroup>
 <optgroup label="Economics · Grades 11–12">
-<option value="economics-course.html">Economics · Course contents</option>
-<option value="eco-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Measuring the Economy</option>
-<option value="eco-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · The Business Cycle and Fiscal Policy</option>
-<option value="eco-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Money, Banking and the Federal Reserve</option>
-<option value="eco-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Trade, Taxes and the World Economy</option>
 <option value="ec5-measuring-the-economy.html">Measuring the Economy</option>
 <option value="ec6-business-cycle-and-fiscal.html">The Business Cycle and Fiscal Policy</option>
 <option value="ec7-money-banking-and-the-fed.html">Money, Banking and the Federal Reserve</option>
 <option value="ec8-trade-taxes-and-the-world.html">Trade, Taxes and the World Economy</option>
 </optgroup>
 <optgroup label="English · Grades K–2">
-<option value="english-course.html">English · Course contents</option>
-<option value="ela-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Sounds and Letters</option>
-<option value="ela-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Words and Sentences</option>
-<option value="ela-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Stories and True Books</option>
-<option value="ela-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Writing and Telling</option>
 <option value="e1-sounds-and-letters.html">Sounds and Letters</option>
 <option value="e2-sight-words.html">Words You Know by Sight</option>
 <option value="e3-a-whole-thought.html">A Sentence Is a Whole Thought</option>
@@ -746,12 +658,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="e6-true-books-story-books.html">True Books and Story Books</option>
 </optgroup>
 <optgroup label="English · Grades 3–5">
-<option value="english-course.html">English · Course contents</option>
-<option value="ela-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Word Power</option>
-<option value="ela-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Reading Stories</option>
-<option value="ela-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Reading to Learn</option>
-<option value="ela-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Writing</option>
-<option value="ela-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Grammar, Speaking and Listening</option>
 <option value="e7-word-parts.html">Word Parts: Prefixes, Suffixes, Roots</option>
 <option value="e8-context-clues.html">Context Clues</option>
 <option value="e9-main-idea.html">Main Idea and Details</option>
@@ -760,22 +666,10 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="e12-the-paragraph.html">The Paragraph: a Claim and Reasons</option>
 </optgroup>
 <optgroup label="English · Grades 6–8">
-<option value="english-course.html">English · Course contents</option>
-<option value="ela-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The Novel</option>
-<option value="ela-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Nonfiction and Argument</option>
-<option value="ela-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Words: Stems and Meaning</option>
-<option value="ela-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Grammar and Style</option>
-<option value="ela-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Writing Across Forms</option>
 <option value="n1-the-outsiders.html">The Outsiders (novel study)</option>
 <option value="b11-grammar.html">Grammar · 16 Modules</option>
 </optgroup>
 <optgroup label="English · Grades 9–10">
-<option value="english-course.html">English · Course contents</option>
-<option value="ela-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Literature: Close Reading</option>
-<option value="ela-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · The Language of Persuasion</option>
-<option value="ela-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Words and Structure</option>
-<option value="ela-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Grammar for Writers</option>
-<option value="ela-u19.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 19 · Research and Writing</option>
 <option value="e13-clues-and-word-parts.html">Context Clues and Word Parts</option>
 <option value="e14-figurative-language.html">Figurative Language</option>
 <option value="e15-tone-and-voice.html">Tone and Voice</option>
@@ -784,12 +678,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="e18-clauses-parallel-usage.html">Clauses, Parallel Structure and Usage</option>
 </optgroup>
 <optgroup label="English · Grades 11–12">
-<option value="english-course.html">English · Course contents</option>
-<option value="ela-u20.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 20 · Literary Devices and American Voices</option>
-<option value="ela-u21.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 21 · Diction, Syntax and Style</option>
-<option value="ela-u22.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 22 · Reasoning and Argument</option>
-<option value="ela-u23.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 23 · Advanced Grammar and Usage</option>
-<option value="ela-u24.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 24 · Capstone: Research, Cite, Defend</option>
 <option value="e19-literary-devices.html">Literary Devices</option>
 <option value="e20-diction-and-syntax.html">Diction and Syntax</option>
 <option value="e21-reasoning-and-fallacies.html">Reasoning and Fallacies</option>
@@ -798,144 +686,72 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="e24-capstone.html">Capstone — Research, Cite, Defend</option>
 </optgroup>
 <optgroup label="Spanish · Grades K–2">
-<option value="spanish-course.html">Spanish · Course contents</option>
-<option value="spa-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Sounds of Spanish</option>
-<option value="spa-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Colors and Numbers</option>
-<option value="spa-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · El and La: Naming Things</option>
-<option value="spa-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · One and Many, Big and Little</option>
 <option value="sp13-five-vowels.html">Five Vowels That Never Change</option>
 <option value="sp14-colors-numbers.html">Colors and Counting to Twenty</option>
 <option value="sp15-el-and-la.html">El and La — Naming What Is Here</option>
 <option value="sp16-one-and-many.html">One and Many, Big and Little</option>
 </optgroup>
 <optgroup label="Spanish · Grades 3–5">
-<option value="spanish-course.html">Spanish · Course contents</option>
-<option value="spa-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · A Whole Thought in Spanish</option>
-<option value="spa-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Soy and Estoy</option>
-<option value="spa-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Who, Where, When, Why</option>
-<option value="spa-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · First, Then, Last: Telling a Day</option>
 <option value="sp17-whole-thought.html">A Whole Thought in Spanish</option>
 <option value="sp18-soy-estoy.html">Soy and Estoy — Who I Am, How I Am</option>
 <option value="sp19-who-where-when.html">Who, Where, When, Why</option>
 <option value="sp20-first-then-last.html">First, Then, Last — Telling a Day</option>
 </optgroup>
 <optgroup label="Spanish · Grades 6–8">
-<option value="spanish-course.html">Spanish · Course contents</option>
-<option value="spa-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Greetings and Introductions</option>
-<option value="spa-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Numbers, Time and Dates</option>
-<option value="spa-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · The Classroom: Nouns and Articles</option>
-<option value="spa-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Ser, Estar and Describing People</option>
 <option value="sp1-greetings.html">Greetings and Introductions</option>
 <option value="sp2-numbers-time.html">Numbers, Time and Dates</option>
 <option value="sp3-classroom-nouns.html">The Classroom — Nouns and Articles</option>
 <option value="sp4-ser-estar.html">Ser, Estar and Describing People</option>
 </optgroup>
 <optgroup label="Spanish · Grades 9–10">
-<option value="spanish-course.html">Spanish · Course contents</option>
-<option value="spa-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · The Present Tense</option>
-<option value="spa-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Tener, Gustar and Stem Changes</option>
-<option value="spa-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · The Preterite: What Happened</option>
-<option value="spa-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · The Imperfect and Telling a Story</option>
 <option value="sp5-present-tense.html">The Present Tense</option>
 <option value="sp6-tener-gustar.html">Tener, Gustar and Stem Changes</option>
 <option value="sp7-preterite.html">The Preterite</option>
 <option value="sp8-imperfect.html">The Imperfect and Telling a Story</option>
 </optgroup>
 <optgroup label="Spanish · Grades 11–12">
-<option value="spanish-course.html">Spanish · Course contents</option>
-<option value="spa-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Pronouns, Reflexives and Commands</option>
-<option value="spa-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · The Subjunctive</option>
-<option value="spa-u19.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 19 · The Spanish-Speaking World and Register</option>
-<option value="spa-u20.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 20 · Capstone: Present and Defend</option>
 <option value="sp9-pronouns-commands.html">Pronouns, Reflexives and Commands</option>
 <option value="sp10-subjunctive.html">The Subjunctive</option>
 <option value="sp11-world-register.html">The Spanish-Speaking World and Register</option>
 <option value="sp12-capstone.html">Capstone — Present and Defend</option>
 </optgroup>
 <optgroup label="Family &amp; Consumer Sciences · Grades K–2">
-<option value="facs-course.html">FACS · Course contents</option>
-<option value="fcs-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Clean Hands</option>
-<option value="fcs-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Hot, Cold and Sharp</option>
-<option value="fcs-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Everyday Food and Sometimes Food</option>
-<option value="fcs-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · A Job Done to the End</option>
 <option value="fc13-clean-hands.html">Clean Hands</option>
 <option value="fc14-hot-cold-sharp.html">Hot, Cold and Sharp</option>
 <option value="fc15-everyday-sometimes.html">Everyday Food and Sometimes Food</option>
 <option value="fc16-job-to-the-end.html">A Job Done to the End</option>
 </optgroup>
 <optgroup label="Family &amp; Consumer Sciences · Grades 3–5">
-<option value="facs-course.html">FACS · Course contents</option>
-<option value="fcs-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Measure It Right</option>
-<option value="fcs-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · The Needle and the Button</option>
-<option value="fcs-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Money and Choices</option>
-<option value="fcs-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Plan It, Cook It, Clean It Up</option>
 <option value="fc17-measure-it-right.html">Measure It Right</option>
 <option value="fc18-needle-and-button.html">The Needle and the Button</option>
 <option value="fc19-money-and-choices.html">Money and Choices</option>
 <option value="fc20-plan-cook-clean.html">Plan It, Cook It, Clean It Up</option>
 </optgroup>
 <optgroup label="Family &amp; Consumer Sciences · Grades 6–8">
-<option value="facs-course.html">FACS · Course contents</option>
-<option value="fcs-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Kitchen Safety and Sanitation</option>
-<option value="fcs-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Knife Skills</option>
-<option value="fcs-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Measuring and Reading a Recipe</option>
-<option value="fcs-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Hand Sewing</option>
 <option value="fc1-kitchen-safety.html">Kitchen Safety and Sanitation</option>
 <option value="fc2-knife-skills.html">Knife Skills</option>
 <option value="fc3-measuring-recipes.html">Measuring and Reading a Recipe</option>
 <option value="fc4-hand-sewing.html">Hand Sewing</option>
 </optgroup>
 <optgroup label="Family &amp; Consumer Sciences · Grades 9–10">
-<option value="facs-course.html">FACS · Course contents</option>
-<option value="fcs-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · The Sewing Machine</option>
-<option value="fcs-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Fabric, Fibers and Patterns</option>
-<option value="fcs-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Cooking Methods and Heat</option>
-<option value="fcs-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Nutrition and Meal Planning</option>
 <option value="fc5-sewing-machine.html">The Sewing Machine</option>
 <option value="fc6-fabric-patterns.html">Fabric, Fibers and Patterns</option>
 <option value="fc7-cooking-methods.html">Cooking Methods and Heat</option>
 <option value="fc8-nutrition.html">Nutrition and Meal Planning</option>
 </optgroup>
 <optgroup label="Family &amp; Consumer Sciences · Grades 11–12">
-<option value="facs-course.html">FACS · Course contents</option>
-<option value="fcs-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Food Science: What Happens When You Cook</option>
-<option value="fcs-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Child Development and Care</option>
-<option value="fcs-u19.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 19 · Independent Living and Money</option>
-<option value="fcs-u20.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 20 · Capstone: Plan, Cost, Produce</option>
 <option value="fc9-food-science.html">Food Science</option>
 <option value="fc10-child-development.html">Child Development and Care</option>
 <option value="fc11-independent-living.html">Independent Living and Money</option>
 <option value="fc12-capstone.html">Capstone — Plan, Cost, Produce</option>
 </optgroup>
 <optgroup label="World Religions · Grades K–2">
-<option value="religions-course.html">World Religions · Course contents</option>
-<option value="rel-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Families and Their Special Days</option>
-<option value="rel-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Stories People Keep</option>
-<option value="rel-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Being Kind, Being Fair</option>
 </optgroup>
 <optgroup label="World Religions · Grades 3–5">
-<option value="religions-course.html">World Religions · Course contents</option>
-<option value="rel-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · What Is a Religion?</option>
-<option value="rel-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Judaism, Christianity and Islam</option>
-<option value="rel-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Traditions of India and East Asia</option>
-<option value="rel-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Religion in Our Community</option>
 </optgroup>
 <optgroup label="World Religions · Grades 6–8">
-<option value="religions-course.html">World Religions · Course contents</option>
-<option value="rel-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Studying Religion Like a Historian</option>
-<option value="rel-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Judaism and Christianity in History</option>
-<option value="rel-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Islam in History</option>
-<option value="rel-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · South and East Asian Traditions</option>
-<option value="rel-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Traditions Without One Book, and Religion Today</option>
 </optgroup>
 <optgroup label="World Religions · Grades 9–10">
-<option value="religions-course.html">World Religions · Course contents</option>
-<option value="rel-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · How to Read a Sacred Text</option>
-<option value="rel-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · The Biblical Lens I: The Hebrew Bible</option>
-<option value="rel-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · The Biblical Lens II: The New Testament</option>
-<option value="rel-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Judaism: Torah, Talmud and a People</option>
-<option value="rel-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Islam: The Qur'an and the Five Pillars</option>
-<option value="rel-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Hinduism: Dharma, Karma and the Gita</option>
 <option value="r1-reading-sacred-texts.html">How to Read a Sacred Text</option>
 <option value="r2-hebrew-bible.html">The Hebrew Bible</option>
 <option value="r3-new-testament.html">The New Testament</option>
@@ -944,13 +760,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="r6-hinduism.html">Hinduism</option>
 </optgroup>
 <optgroup label="World Religions · Grades 11–12">
-<option value="religions-course.html">World Religions · Course contents</option>
-<option value="rel-u19.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 19 · Buddhism: The Four Noble Truths</option>
-<option value="rel-u20.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 20 · Confucianism and Daoism</option>
-<option value="rel-u21.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 21 · Sikhism, Jainism, and the Traditions of Africa and the Americas</option>
-<option value="rel-u22.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 22 · Religion and the World</option>
-<option value="rel-u23.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 23 · One Question, Many Lenses</option>
-<option value="rel-u24.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 24 · Capstone: The Sources Speak</option>
 <option value="r7-buddhism.html">Buddhism</option>
 <option value="r8-confucianism-daoism.html">Confucianism and Daoism</option>
 <option value="r9-sikhism-jainism-africa-americas.html">Sikhism, Jainism, Africa and the Americas</option>
@@ -959,464 +768,172 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="r12-capstone.html">Capstone</option>
 </optgroup>
 <optgroup label="The Bible · Grades K–2">
-<option value="bible-course.html">The Bible · Course contents</option>
-<option value="bib-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Beginnings</option>
-<option value="bib-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Abraham's Family</option>
-<option value="bib-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Moses and the Way Out</option>
-<option value="bib-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Kings, Prophets and a Teacher</option>
 </optgroup>
 <optgroup label="The Bible · Grades 3–5">
-<option value="bible-course.html">The Bible · Course contents</option>
-<option value="bib-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · What the Bible Is</option>
-<option value="bib-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · The Land, the Judges and the Kings</option>
-<option value="bib-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Prophets, Exile and Return</option>
-<option value="bib-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · The New Testament Story</option>
 </optgroup>
 <optgroup label="The Bible · Grades 6–8">
-<option value="bible-course.html">The Bible · Course contents</option>
-<option value="bib-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Genres and How to Read Them</option>
-<option value="bib-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The Pentateuch as Literature and History</option>
-<option value="bib-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · The History Books and the Ancient Near East</option>
-<option value="bib-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Poetry and Wisdom</option>
-<option value="bib-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · The New Testament in Its World</option>
 </optgroup>
 <optgroup label="The Bible · Grades 9–10">
-<option value="bible-course.html">The Bible · Course contents</option>
-<option value="bib-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Close Reading the Torah</option>
-<option value="bib-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Prophets and Poets Close Up</option>
-<option value="bib-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Reading the Gospels Closely</option>
 </optgroup>
 <optgroup label="The Bible · Grades 11–12">
-<option value="bible-course.html">The Bible · Course contents</option>
-<option value="bib-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Paul, Interpretation and the Making of the Canon</option>
-<option value="bib-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · The Bible in Culture and Capstone</option>
 </optgroup>
 <optgroup label="The Hebrew Bible · Grades K–2">
-<option value="hebrew-bible-course.html">The Hebrew Bible · Course contents</option>
-<option value="heb-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · In the Beginning</option>
-<option value="heb-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Abraham, Sarah and Their Family</option>
-<option value="heb-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Moses and the Torah</option>
 </optgroup>
 <optgroup label="The Hebrew Bible · Grades 3–5">
-<option value="hebrew-bible-course.html">The Hebrew Bible · Course contents</option>
-<option value="heb-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · What the Tanakh Is</option>
-<option value="heb-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Into the Land</option>
-<option value="heb-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Kings and Prophets</option>
-<option value="heb-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Songs, Sayings and Scrolls</option>
 </optgroup>
 <optgroup label="The Hebrew Bible · Grades 6–8">
-<option value="hebrew-bible-course.html">The Hebrew Bible · Course contents</option>
-<option value="heb-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · The Shape of the Tanakh</option>
-<option value="heb-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Torah: Genesis and Exodus</option>
-<option value="heb-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Torah: Leviticus to Deuteronomy, and the Former Prophets</option>
-<option value="heb-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · The Latter Prophets and the Writings</option>
 </optgroup>
 <optgroup label="The Hebrew Bible · Grades 9–10">
-<option value="hebrew-bible-course.html">The Hebrew Bible · Course contents</option>
-<option value="heb-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Close Reading Genesis</option>
-<option value="heb-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Law, Covenant and the Prophetic Voice</option>
-<option value="heb-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Poetry, Wisdom and the Scroll of Esther</option>
 </optgroup>
 <optgroup label="The Hebrew Bible · Grades 11–12">
-<option value="hebrew-bible-course.html">The Hebrew Bible · Course contents</option>
-<option value="heb-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Text, Transmission and Translation</option>
-<option value="heb-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Interpretation Across the Centuries</option>
-<option value="heb-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · The Tanakh in Jewish Life and Capstone</option>
 </optgroup>
 <optgroup label="The Qur’an · Grades K–2">
-<option value="quran-course.html">The Qur’an · Course contents</option>
-<option value="qur-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · A Book Called the Qur'an</option>
-<option value="qur-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Muhammad and the First Words</option>
-<option value="qur-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Words Muslims Say Every Day</option>
 </optgroup>
 <optgroup label="The Qur’an · Grades 3–5">
-<option value="quran-course.html">The Qur’an · Course contents</option>
-<option value="qur-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · The Shape of the Qur'an</option>
-<option value="qur-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · The Life of the Prophet as Context</option>
-<option value="qur-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Prophets in the Qur'an</option>
-<option value="qur-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · What the Qur'an Teaches</option>
 </optgroup>
 <optgroup label="The Qur’an · Grades 6–8">
-<option value="quran-course.html">The Qur’an · Course contents</option>
-<option value="qur-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Structure, Style and Recitation</option>
-<option value="qur-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Seerah: Mecca, Medina and the Occasions of Revelation</option>
-<option value="qur-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Major Themes</option>
-<option value="qur-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Reading with the Tradition</option>
 </optgroup>
 <optgroup label="The Qur’an · Grades 9–10">
-<option value="quran-course.html">The Qur’an · Course contents</option>
-<option value="qur-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Close Reading Meccan Surahs</option>
-<option value="qur-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Close Reading Medinan Surahs</option>
-<option value="qur-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · The Qur'an and the Bible</option>
 </optgroup>
 <optgroup label="The Qur’an · Grades 11–12">
-<option value="quran-course.html">The Qur’an · Course contents</option>
-<option value="qur-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Interpretation: Classical and Modern</option>
-<option value="qur-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Law, Ethics and Society</option>
-<option value="qur-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Recitation as Art, and Capstone</option>
 </optgroup>
 <optgroup label="The Talmud · Grades K–2">
-<option value="talmud-course.html">The Talmud · Course contents</option>
-<option value="tal-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · A Very Big Book of Questions</option>
-<option value="tal-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Rabbis Who Told Stories</option>
-<option value="tal-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Learning Together</option>
 </optgroup>
 <optgroup label="The Talmud · Grades 3–5">
-<option value="talmud-course.html">The Talmud · Course contents</option>
-<option value="tal-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · From Sinai to the Mishnah</option>
-<option value="tal-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · The Gemara and the Two Talmuds</option>
-<option value="tal-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Famous Stories from the Talmud</option>
-<option value="tal-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Fair and Kind: Talmud in Everyday Life</option>
 </optgroup>
 <optgroup label="The Talmud · Grades 6–8">
-<option value="talmud-course.html">The Talmud · Course contents</option>
-<option value="tal-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · How a Page Is Read</option>
-<option value="tal-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · The Rabbis and Their World</option>
-<option value="tal-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Sugyot in Paraphrase I: Time and Damages</option>
-<option value="tal-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Sugyot in Paraphrase II: Argument and Mercy</option>
 </optgroup>
 <optgroup label="The Talmud · Grades 9–10">
-<option value="talmud-course.html">The Talmud · Course contents</option>
-<option value="tal-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Reading Real Passages: Berakhot and Shabbat</option>
-<option value="tal-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Reading Real Passages: Bava Metzia and Sanhedrin</option>
-<option value="tal-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Law and Story Together</option>
 </optgroup>
 <optgroup label="The Talmud · Grades 11–12">
-<option value="talmud-course.html">The Talmud · Course contents</option>
-<option value="tal-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Talmudic Reasoning and Halakhah</option>
-<option value="tal-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · The Talmud in History</option>
-<option value="tal-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Great Debates and Capstone</option>
 </optgroup>
 <optgroup label="Chinese Classics · Grades K–2">
-<option value="chinese-classics-course.html">Chinese Classics · Course contents</option>
-<option value="chn-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Stories of Confucius</option>
-<option value="chn-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Stories of Laozi and Zhuangzi</option>
-<option value="chn-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Family, Friends and Harmony</option>
 </optgroup>
 <optgroup label="Chinese Classics · Grades 3–5">
-<option value="chinese-classics-course.html">Chinese Classics · Course contents</option>
-<option value="chn-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · What the Classics Are</option>
-<option value="chn-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Key Teachings of Confucius</option>
-<option value="chn-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Key Teachings of the Dao</option>
-<option value="chn-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Festivals and Everyday Life</option>
 </optgroup>
 <optgroup label="Chinese Classics · Grades 6–8">
-<option value="chinese-classics-course.html">Chinese Classics · Course contents</option>
-<option value="chn-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · The Age of Philosophers</option>
-<option value="chn-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · The Confucian Classics</option>
-<option value="chn-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The Daoist Texts</option>
-<option value="chn-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · The Classics Through History</option>
 </optgroup>
 <optgroup label="Chinese Classics · Grades 9–10">
-<option value="chinese-classics-course.html">Chinese Classics · Course contents</option>
-<option value="chn-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Close Reading the Analects</option>
-<option value="chn-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Close Reading the Daodejing</option>
-<option value="chn-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Mencius and Zhuangzi Close Up</option>
 </optgroup>
 <optgroup label="Chinese Classics · Grades 11–12">
-<option value="chinese-classics-course.html">Chinese Classics · Course contents</option>
-<option value="chn-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Interpreters Across the Centuries</option>
-<option value="chn-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Comparison and Debate</option>
-<option value="chn-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · The Classics Today, and Capstone</option>
 </optgroup>
 <optgroup label="Hindu Texts · Grades K–2">
-<option value="hindu-texts-course.html">Hindu Texts · Course contents</option>
-<option value="hin-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Rama, Sita and Hanuman</option>
-<option value="hin-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Krishna, Ganesha and the Stories Families Tell</option>
-<option value="hin-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Lights, Colors and Kindness</option>
 </optgroup>
 <optgroup label="Hindu Texts · Grades 3–5">
-<option value="hindu-texts-course.html">Hindu Texts · Course contents</option>
-<option value="hin-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · What the Hindu Texts Are</option>
-<option value="hin-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · The Ramayana</option>
-<option value="hin-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · The Mahabharata and the Gita</option>
-<option value="hin-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Key Teachings and Festivals</option>
 </optgroup>
 <optgroup label="Hindu Texts · Grades 6–8">
-<option value="hindu-texts-course.html">Hindu Texts · Course contents</option>
-<option value="hin-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · The Vedas</option>
-<option value="hin-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · The Upanishads</option>
-<option value="hin-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Epics, Puranas and Poets</option>
-<option value="hin-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Hindu Texts in History</option>
 </optgroup>
 <optgroup label="Hindu Texts · Grades 9–10">
-<option value="hindu-texts-course.html">Hindu Texts · Course contents</option>
-<option value="hin-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Close Reading the Bhagavad Gita</option>
-<option value="hin-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Devotion, Vision and the Upanishads</option>
-<option value="hin-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Hymns and Hard Cases</option>
 </optgroup>
 <optgroup label="Hindu Texts · Grades 11–12">
-<option value="hindu-texts-course.html">Hindu Texts · Course contents</option>
-<option value="hin-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Interpreters Across the Centuries</option>
-<option value="hin-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Comparison and Critique</option>
-<option value="hin-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · The Texts in Life, and Capstone</option>
 </optgroup>
 <optgroup label="Buddhist Texts · Grades K–2">
-<option value="buddhist-texts-course.html">Buddhist Texts · Course contents</option>
-<option value="bud-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · The Prince Who Asked Why</option>
-<option value="bud-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Jataka Tales</option>
-<option value="bud-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Calm and Kindness</option>
 </optgroup>
 <optgroup label="Buddhist Texts · Grades 3–5">
-<option value="buddhist-texts-course.html">Buddhist Texts · Course contents</option>
-<option value="bud-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · What the Buddhist Texts Are</option>
-<option value="bud-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · The Buddha's Life as the Texts Tell It</option>
-<option value="bud-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Key Teachings</option>
-<option value="bud-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Festivals and Communities</option>
 </optgroup>
 <optgroup label="Buddhist Texts · Grades 6–8">
-<option value="buddhist-texts-course.html">Buddhist Texts · Course contents</option>
-<option value="bud-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · From India Across Asia</option>
-<option value="bud-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Genres of the Pali Canon</option>
-<option value="bud-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Mahayana Sutras, Zen and Tibet</option>
-<option value="bud-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Buddhist Texts Come to America</option>
 </optgroup>
 <optgroup label="Buddhist Texts · Grades 9–10">
-<option value="buddhist-texts-course.html">Buddhist Texts · Course contents</option>
-<option value="bud-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Close Reading the Suttas</option>
-<option value="bud-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Close Reading the Dhammapada</option>
-<option value="bud-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Jatakas and Hard Questions</option>
 </optgroup>
 <optgroup label="Buddhist Texts · Grades 11–12">
-<option value="buddhist-texts-course.html">Buddhist Texts · Course contents</option>
-<option value="bud-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Interpreters Across the Centuries</option>
-<option value="bud-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Comparison</option>
-<option value="bud-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · The Texts in Life, and Capstone</option>
 </optgroup>
 <optgroup label="World Cultures · Grades K–2">
-<option value="world-cultures-course.html">World Cultures · Course contents</option>
-<option value="wcs-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Families and Homes Around the World</option>
-<option value="wcs-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Food, Clothes, Words and Holidays</option>
-<option value="wcs-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Rules, Fairness and Leaders</option>
 </optgroup>
 <optgroup label="World Cultures · Grades 3–5">
-<option value="world-cultures-course.html">World Cultures · Course contents</option>
-<option value="wcs-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Continents and Cultures</option>
-<option value="wcs-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Rich and Poor, Then and Now</option>
-<option value="wcs-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · How Countries Are Governed</option>
-<option value="wcs-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Festivals, Arts and Everyday Life</option>
 </optgroup>
 <optgroup label="World Cultures · Grades 6–8">
-<option value="world-cultures-course.html">World Cultures · Course contents</option>
-<option value="wcs-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Social Class in Europe</option>
-<option value="wcs-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Social Order in Asia</option>
-<option value="wcs-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Societies of the Americas</option>
-<option value="wcs-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Left, Right and the Kinds of Government</option>
 </optgroup>
 <optgroup label="World Cultures · Grades 9–10">
-<option value="world-cultures-course.html">World Cultures · Course contents</option>
-<option value="wcs-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · The Political Spectrum in Depth</option>
-<option value="wcs-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · The Extremes: Communism and Fascism</option>
-<option value="wcs-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Class and Culture Today</option>
 </optgroup>
 <optgroup label="World Cultures · Grades 11–12">
-<option value="world-cultures-course.html">World Cultures · Course contents</option>
-<option value="wcs-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Comparing Systems</option>
-<option value="wcs-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Propaganda, Extremism and Civic Life</option>
-<option value="wcs-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · World Cultures Today, and Capstone</option>
 </optgroup>
 <optgroup label="Medicine and Health · Grades K–2">
-<option value="medicine-health-course.html">Medicine and Health · Course contents</option>
-<option value="med-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · My Healthy Body</option>
-<option value="med-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Helpers Who Keep Us Well</option>
-<option value="med-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Healthy Ways Around the World</option>
 </optgroup>
 <optgroup label="Medicine and Health · Grades 3–5">
-<option value="medicine-health-course.html">Medicine and Health · Course contents</option>
-<option value="med-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · How the Body Works</option>
-<option value="med-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Germs, Vaccines and First Aid</option>
-<option value="med-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Medicine East and West</option>
-<option value="med-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Mind and Body</option>
 </optgroup>
 <optgroup label="Medicine and Health · Grades 6–8">
-<option value="medicine-health-course.html">Medicine and Health · Course contents</option>
-<option value="med-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Ancient Medicine</option>
-<option value="med-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · From the Islamic Golden Age to the Renaissance</option>
-<option value="med-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The Germ Revolution</option>
-<option value="med-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Your Body's Defenses and Choices</option>
 </optgroup>
 <optgroup label="Medicine and Health · Grades 9–10">
-<option value="medicine-health-course.html">Medicine and Health · Course contents</option>
-<option value="med-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · How Medicine Knows</option>
-<option value="med-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Traditional Medicine and the Evidence</option>
-<option value="med-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Global Health</option>
 </optgroup>
 <optgroup label="Medicine and Health · Grades 11–12">
-<option value="medicine-health-course.html">Medicine and Health · Course contents</option>
-<option value="med-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Health Systems Around the World</option>
-<option value="med-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Ethics and the Mind</option>
-<option value="med-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · The Future of Medicine, and Capstone</option>
 </optgroup>
 <optgroup label="Sports History · Grades K–2">
-<option value="sports-course.html">Sports History · Course contents</option>
-<option value="spt-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Play Has Kinds</option>
-<option value="spt-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Our Field</option>
-<option value="spt-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Many Games, One Book</option>
 </optgroup>
 <optgroup label="Sports History · Grades 3–5">
-<option value="sports-course.html">Sports History · Course contents</option>
-<option value="spt-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · How a Diamond Got Lines</option>
-<option value="spt-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · An Indoor Winter Game</option>
-<option value="spt-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · School Fields and World Pitches</option>
-<option value="spt-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Time, Water, a Line</option>
 </optgroup>
 <optgroup label="Sports History · Grades 6–8">
-<option value="sports-course.html">Sports History · Course contents</option>
-<option value="spt-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Who Was Written Out</option>
-<option value="spt-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · City Rooms and Civic Nights</option>
-<option value="spt-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Nations and New Rosters</option>
-<option value="spt-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Other Institutions, Same State</option>
 </optgroup>
 <optgroup label="Sports History · Grades 9–10">
-<option value="sports-course.html">Sports History · Course contents</option>
-<option value="spt-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · School, Work, and the Clip</option>
-<option value="spt-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Numbers and Squares</option>
-<option value="spt-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Field as Square</option>
 </optgroup>
 <optgroup label="Sports History · Grades 11–12">
-<option value="sports-course.html">Sports History · Course contents</option>
-<option value="spt-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · What a League Is</option>
-<option value="spt-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Bodies, Data, and the State</option>
-<option value="spt-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Capstone</option>
 </optgroup>
 <optgroup label="The Measured Step · Grades K–2">
-<option value="martial-arts-course.html">The Measured Step · Course contents</option>
-<option value="mar-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · The Circle on the Floor</option>
-<option value="mar-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Jacket and Belt</option>
-<option value="mar-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Fair Start</option>
 </optgroup>
 <optgroup label="The Measured Step · Grades 3–5">
-<option value="martial-arts-course.html">The Measured Step · Course contents</option>
-<option value="mar-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Wrestling Older Than the League</option>
-<option value="mar-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · A School with a Rulebook</option>
-<option value="mar-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Okinawa and Korea</option>
-<option value="mar-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Circle and Ring</option>
 </optgroup>
 <optgroup label="The Measured Step · Grades 6–8">
-<option value="martial-arts-course.html">The Measured Step · Course contents</option>
-<option value="mar-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · China Is Not One Kung Fu</option>
-<option value="mar-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Southeast Asia and Travel</option>
-<option value="mar-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Who May Stand on the Mat</option>
-<option value="mar-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Illinois Storefronts</option>
 </optgroup>
 <optgroup label="The Measured Step · Grades 9–10">
-<option value="martial-arts-course.html">The Measured Step · Course contents</option>
-<option value="mar-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Who Hangs the Sign</option>
-<option value="mar-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Film and the New League</option>
-<option value="mar-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · What PE Flattens</option>
 </optgroup>
 <optgroup label="The Measured Step · Grades 11–12">
-<option value="martial-arts-course.html">The Measured Step · Course contents</option>
-<option value="mar-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Ownership</option>
-<option value="mar-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Compare Without Ranking</option>
-<option value="mar-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Object and Plan</option>
 </optgroup>
 <optgroup label="The Unseen Realm · Grades K–2">
-<option value="unseen-realm-course.html">The Unseen Realm · Course contents</option>
-<option value="unr-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · God's Family in Heaven</option>
-<option value="unr-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Big Choices Go Wrong</option>
-<option value="unr-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Everyone Invited Home</option>
 </optgroup>
 <optgroup label="The Unseen Realm · Grades 3–5">
-<option value="unseen-realm-course.html">The Unseen Realm · Course contents</option>
-<option value="unr-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Old Books and God's Council</option>
-<option value="unr-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Three Rebellions</option>
-<option value="unr-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Babel and the Nations</option>
-<option value="unr-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Angels and the Angel of the LORD</option>
 </optgroup>
 <optgroup label="The Unseen Realm · Grades 6–8">
-<option value="unseen-realm-course.html">The Unseen Realm · Course contents</option>
-<option value="unr-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Enoch and the Watchers</option>
-<option value="unr-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Giants in the Land</option>
-<option value="unr-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The Gods of the Nations</option>
-<option value="unr-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · The Satan, Demons and Dark Powers</option>
 </optgroup>
 <optgroup label="The Unseen Realm · Grades 9–10">
-<option value="unseen-realm-course.html">The Unseen Realm · Course contents</option>
-<option value="unr-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Reversing Hermon: The Forgotten Mission</option>
-<option value="unr-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Enoch in the New Testament</option>
-<option value="unr-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Angels Up Close</option>
 </optgroup>
 <optgroup label="The Unseen Realm · Grades 11–12">
-<option value="unseen-realm-course.html">The Unseen Realm · Course contents</option>
-<option value="unr-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · The Primary Documents and the Scholars</option>
-<option value="unr-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Destiny: God's Family and the Nations Restored</option>
-<option value="unr-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · How the Story Was Received, and Capstone</option>
 </optgroup>
 <optgroup label="Secret Societies · Grades K–2">
-<option value="secret-societies-course.html">Secret Societies · Course contents</option>
-<option value="sec-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Clubs, Secrets and Staying Safe</option>
-<option value="sec-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Signs, Symbols and Secret Codes</option>
-<option value="sec-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Builders and Helpers</option>
 </optgroup>
 <optgroup label="Secret Societies · Grades 3–5">
-<option value="secret-societies-course.html">Secret Societies · Course contents</option>
-<option value="sec-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Mystery Rites of the Ancient World</option>
-<option value="sec-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · The Knights Templar</option>
-<option value="sec-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Lodges and Orders in America</option>
-<option value="sec-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Codebreakers</option>
 </optgroup>
 <optgroup label="Secret Societies · Grades 6–8">
-<option value="secret-societies-course.html">Secret Societies · Course contents</option>
-<option value="sec-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · From Stonemasons to Freemasons</option>
-<option value="sec-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Orders Around the World</option>
-<option value="sec-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · America Fears the Secret Societies</option>
-<option value="sec-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · The Black Hand and the Chicago Outfit</option>
 </optgroup>
 <optgroup label="Secret Societies · Grades 9–10">
-<option value="secret-societies-course.html">Secret Societies · Course contents</option>
-<option value="sec-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · The Real Illuminati and the Legend After</option>
-<option value="sec-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · The Klan and the People Who Fought It</option>
-<option value="sec-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · The Mafia on Trial</option>
 </optgroup>
 <optgroup label="Secret Societies · Grades 11–12">
-<option value="secret-societies-course.html">Secret Societies · Course contents</option>
-<option value="sec-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Forgeries and Fakes</option>
-<option value="sec-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Real Government Secrets</option>
-<option value="sec-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Bill Cooper and the Conspiracy Age, and Capstone</option>
 </optgroup>
 <optgroup label="Skateboarding · Grades K–2">
-<option value="skateboarding-course.html">Skateboarding · Course contents</option>
-<option value="skt-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · A Board With Wheels</option>
-<option value="skt-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Safe and Steady</option>
-<option value="skt-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Push, Roll, Stop</option>
 </optgroup>
 <optgroup label="Skateboarding · Grades 3–5">
-<option value="skateboarding-course.html">Skateboarding · Course contents</option>
-<option value="skt-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · From Clay Wheels to Urethane</option>
-<option value="skt-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Forces on Four Wheels</option>
-<option value="skt-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · First Tricks</option>
 </optgroup>
 <optgroup label="Skateboarding · Grades 6–8">
-<option value="skateboarding-course.html">Skateboarding · Course contents</option>
-<option value="skt-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Pools, Parks and the Ollie</option>
-<option value="skt-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · The Physics of the Ollie</option>
-<option value="skt-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Ollies and Flip Tricks</option>
 </optgroup>
 <optgroup label="Skateboarding · Grades 9–10">
-<option value="skateboarding-course.html">Skateboarding · Course contents</option>
-<option value="skt-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Street, Video and the World Stage</option>
-<option value="skt-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Grinds and Slides</option>
-<option value="skt-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Balance, Turning and Spin</option>
 </optgroup>
 <optgroup label="Skateboarding · Grades 11–12">
-<option value="skateboarding-course.html">Skateboarding · Course contents</option>
-<option value="skt-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Skateboarding, the City and the World</option>
-<option value="skt-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Engineering the Board and the Ramp</option>
-<option value="skt-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Advanced Tricks and How Skill Is Built</option>
 </optgroup>
 <optgroup label="Skateboarding · Adult">
-<option value="skateboarding-course.html">Skateboarding · Course contents</option>
-<option value="skt-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Culture, Art and Who Skates</option>
-<option value="skt-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Starting or Returning as an Adult</option>
-<option value="skt-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Capstone: Science and Community</option>
 </optgroup>
 </select></label></div>
 <nav class="rail no-print" aria-label="Units"><div class="in"><span class="k"><span data-en="Unit" data-es="Unidad">Unit</span></span><a href="sci-u16.html" title="Biology: Cells and Energy">16</a><a href="sci-u17.html" aria-current="page" title="Biology: Genetics and Inheritance">17</a><a href="sci-u18.html" title="Biology: Ecosystems and Human Impact">18</a><a href="sci-u19.html" title="Physical Science: Matter and Reactions">19</a><a href="sci-u20.html" title="Physical Science: Forces, Energy and Waves">20</a><a href="sci-u21.html" title="Earth and Space">21</a><span class="sp"></span><button type="button" class="drawerbtn" id="drawerBtn" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="3.5" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="3.5" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg><span data-en="Contents" data-es="Contenido">Contents</span></button></div></nav>
 
 <section class="spread" aria-labelledby="ut">
-  <div class="scene" aria-hidden="true" data-aog-render="sci-u17" data-aog-style="pencil"><picture style="display:block;width:100%;height:100%"><source type="image/webp" srcset="img/banners/sci-u17-pencil-900.webp 900w, img/banners/sci-u17-pencil-1600.webp 1600w" sizes="(max-width: 720px) 860px, min(100vw, 1200px)"><img src="img/banners/sci-u17-pencil-900.jpg" srcset="img/banners/sci-u17-pencil-900.jpg 900w" sizes="(max-width: 720px) 860px, min(100vw, 1200px)" width="1600" height="560" alt="A pencil drawing of a DNA double-helix model on a round stand, beside a stack of two books" decoding="async" fetchpriority="high" style="display:block;width:100%;height:100%;object-fit:cover;object-position:85%% 45%%"></picture><span class="pencil-veil" aria-hidden="true"></span></div>
-  <div class="credit">Pencil drawing, not a photograph: a DNA double-helix model on a round stand, beside a stack of two books</div>
+  <div class="scene" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawn scene: a DNA double helix rising like a spiral staircase from a fossil cliff of rock strata holding a fish with legs, under a faint X-ray diffraction ring pattern" focusable="false"><defs><linearGradient id="sb17-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E2A38"/><stop offset="0.5" stop-color="#3A4C5E"/><stop offset="1" stop-color="#6A7A88"/></linearGradient><linearGradient id="sb17-cliff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5C4A3A"/><stop offset="0.3" stop-color="#8A6A40"/><stop offset="0.55" stop-color="#4E4A4A"/><stop offset="0.8" stop-color="#7A5C3A"/><stop offset="1" stop-color="#2E2A2C"/></linearGradient><linearGradient id="sb17-ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E3A44"/><stop offset="1" stop-color="#141C24"/></linearGradient><linearGradient id="sb17-s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0B040"/><stop offset="1" stop-color="#C07A20"/></linearGradient><linearGradient id="sb17-s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4FD0C0"/><stop offset="1" stop-color="#1E8A88"/></linearGradient><radialGradient id="sb17-glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#D8C8A0" stop-opacity="0.35"/><stop offset="0.6" stop-color="#D8C8A0" stop-opacity="0.06"/><stop offset="1" stop-color="#D8C8A0" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="420" fill="url(#sb17-sky)"/>
+<circle cx="960" cy="110" r="190" fill="url(#sb17-glow)"/>
+<g fill="none" stroke="#DCE6F0" stroke-width="1.5" opacity=".45"><circle cx="960" cy="110" r="40" stroke-dasharray="10 20"/><circle cx="960" cy="110" r="64" stroke-dasharray="12 24"/><circle cx="960" cy="110" r="92" stroke-dasharray="15 29"/><circle cx="960" cy="110" r="124" stroke-dasharray="18 34"/><circle cx="960" cy="110" r="160" stroke-dasharray="22 40"/></g>
+<g stroke="#DCE6F0" stroke-width="2.5" stroke-linecap="round" opacity=".55"><path d="M900 50 l12 12 M880 30 l10 10 M1020 50 l-12 12 M1040 30 l-10 10 M900 170 l12 -12 M880 190 l10 -10 M1020 170 l-12 -12 M1040 190 l-10 -10 M930 70 l6 6 M990 70 l-6 6 M930 150 l6 -6 M990 150 l-6 -6"/></g>
+<circle cx="960" cy="110" r="6" fill="#DCE6F0" opacity=".6"/>
+<g fill="#3A4C5E" opacity=".6"><ellipse cx="760" cy="60" rx="150" ry="8"/><ellipse cx="1100" cy="210" rx="120" ry="6"/></g>
+<path d="M0 100 L60 92 L120 108 L200 96 L300 104 L400 98 L470 110 L480 330 H0z" fill="url(#sb17-cliff)"/>
+<g stroke="#2E2A2C" stroke-width="1.5" fill="none" opacity=".55"><path d="M0 120 Q130 114 260 122 T480 117" /><path d="M0 142 Q130 140 260 144 T480 139" /><path d="M0 164 Q130 166 260 166 T480 161" /><path d="M0 186 Q130 180 260 188 T480 183" /><path d="M0 208 Q130 206 260 210 T480 205" /><path d="M0 230 Q130 232 260 232 T480 227" /><path d="M0 252 Q130 246 260 254 T480 249" /><path d="M0 274 Q130 272 260 276 T480 271" /><path d="M0 296 Q130 298 260 298 T480 293" /><path d="M0 318 Q130 312 260 320 T480 315" /></g>
+<path d="M470 110 L480 330 L520 330 L500 116z" fill="#2E2A2C" opacity=".7"/>
+<g fill="#1E1A1C" transform="translate(150 224)"><path d="M-90 0 q20 -18 50 -16 q40 -2 80 6 q30 4 58 18 l-12 4 l14 8 l-30 -4 q-40 12 -84 6 q-40 -2 -62 -12 l-20 8 l6 -12 l-24 -6z"/><path d="M-30 6 l-10 22 l6 0 l8 -16 M20 8 l-6 24 l6 0 l6 -18 M60 6 l-4 22 l6 0 l4 -18" stroke="#1E1A1C" stroke-width="3" fill="none"/><path d="M-70 -10 q-14 -22 -30 -20 q6 12 20 22z"/><circle cx="70" cy="-2" r="3" fill="#8A6A40"/></g>
+<g fill="none" stroke="#8A6A40" stroke-width="1.5" opacity=".8"><path d="M80 300 q10 -14 22 -12 q-6 10 -22 12z M300 296 q12 -10 24 -6 q-10 8 -24 6z"/></g>
+<path d="M0 330 H1200 V420 H0z" fill="url(#sb17-ground)"/>
+<path d="M480 330 Q700 322 900 328 T1200 326 V420 H480z" fill="#1A2430"/>
+<g stroke="#8AB0B8"><path d="M688 330 L532 330" stroke-width="6.0" opacity="0.95"/><path d="M665 314 L555 314" stroke-width="5.1" opacity="0.77"/><path d="M610 298 L610 298" stroke-width="3.0" opacity="0.35"/><path d="M555 282 L665 282" stroke-width="5.1" opacity="0.77"/><path d="M532 266 L688 266" stroke-width="6.0" opacity="0.95"/><path d="M555 250 L665 250" stroke-width="5.1" opacity="0.77"/><path d="M610 234 L610 234" stroke-width="3.0" opacity="0.35"/><path d="M665 218 L555 218" stroke-width="5.1" opacity="0.77"/><path d="M688 202 L532 202" stroke-width="6.0" opacity="0.95"/><path d="M665 186 L555 186" stroke-width="5.1" opacity="0.77"/><path d="M610 170 L610 170" stroke-width="3.0" opacity="0.35"/><path d="M555 154 L665 154" stroke-width="5.1" opacity="0.77"/><path d="M532 138 L688 138" stroke-width="6.0" opacity="0.95"/><path d="M555 122 L665 122" stroke-width="5.1" opacity="0.77"/><path d="M610 106 L610 106" stroke-width="3.0" opacity="0.35"/><path d="M665 90 L555 90" stroke-width="5.1" opacity="0.77"/><path d="M688 74 L532 74" stroke-width="6.0" opacity="0.95"/><path d="M665 58 L555 58" stroke-width="5.1" opacity="0.77"/><path d="M610 42 L610 42" stroke-width="3.0" opacity="0.35"/><path d="M555 26 L665 26" stroke-width="5.1" opacity="0.77"/><path d="M532 10 L688 10" stroke-width="6.0" opacity="0.95"/></g>
+<path d="M688 330 L685 325 L678 319 L665 314 L649 309 L630 303 L610 298 L590 293 L571 287 L555 282 L542 277 L535 271 L532 266 L535 261 L542 255 L555 250 L571 245 L590 239 L610 234 L630 229 L649 223 L665 218 L678 213 L685 207 L688 202 L685 197 L678 191 L665 186 L649 181 L630 175 L610 170 L590 165 L571 159 L555 154 L542 149 L535 143 L532 138 L535 133 L542 127 L555 122 L571 117 L590 111 L610 106 L630 101 L649 95 L665 90 L678 85 L685 79 L688 74 L685 69 L678 63 L665 58 L649 53 L630 47 L610 42 L590 37 L571 31 L555 26 L542 21 L535 15 L532 10" fill="none" stroke="url(#sb17-s1)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M532 330 L535 325 L542 319 L555 314 L571 309 L590 303 L610 298 L630 293 L649 287 L665 282 L678 277 L685 271 L688 266 L685 261 L678 255 L665 250 L649 245 L630 239 L610 234 L590 229 L571 223 L555 218 L542 213 L535 207 L532 202 L535 197 L542 191 L555 186 L571 181 L590 175 L610 170 L630 165 L649 159 L665 154 L678 149 L685 143 L688 138 L685 133 L678 127 L665 122 L649 117 L630 111 L610 106 L590 101 L571 95 L555 90 L542 85 L535 79 L532 74 L535 69 L542 63 L555 58 L571 53 L590 47 L610 42 L630 37 L649 31 L665 26 L678 21 L685 15 L688 10" fill="none" stroke="url(#sb17-s2)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#DCE6F0" opacity=".5"><circle cx="300" cy="40" r="1.4"/><circle cx="640" cy="24" r="1.2"/><circle cx="780" cy="20" r="1.5"/><circle cx="1140" cy="60" r="1.4"/><circle cx="1080" cy="30" r="1.1"/></g>
+<g fill="#0F161C"><path d="M40 344 q-8 -20 0 -34 q8 14 0 34z M66 348 q-7 -16 0 -28 q7 12 0 28z M1120 342 q-9 -22 0 -36 q9 14 0 36z M1150 346 q-7 -16 0 -28 q7 12 0 28z"/></g>
+</svg></div>
+  <div class="credit">Drawn scene: a DNA double helix rising like a spiral staircase from a fossil cliff of rock strata holding a fish with legs, under a faint X-ray diffraction ring pattern</div>
   <div class="txt">
     <div class="unum"><b>17</b><span data-en="Unit" data-es="Unidad">Unit</span></div>
     <h2 class="ut" id="ut">Biology: Genetics and Inheritance</h2>
@@ -1459,6 +976,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look data"><div class="k"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="15" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg><span data-en="Read the numbers" data-es="Lee los números">Read the numbers</span></div><h5>What Photo 51 Measured</h5><svg class="chart" viewBox="0 0 520 240" role="img" aria-label="What Photo 51 Measured"><line class="ax" x1="44" y1="206.0" x2="512" y2="206.0"/><rect class="bar" x="44.0" y="102.5" width="148.0" height="103.5" rx="3"/><text class="val" x="118.0" y="97.5" text-anchor="middle">2</text><text x="118.0" y="222" text-anchor="middle">Width of the helix</text><rect class="bar" x="202.0" y="188.4" width="148.0" height="17.6" rx="3"/><text class="val" x="276.0" y="183.4" text-anchor="middle">0.34</text><text x="276.0" y="222" text-anchor="middle">Rise per base pair</text><rect class="bar" x="360.0" y="30.0" width="148.0" height="176.0" rx="3"/><text class="val" x="434.0" y="25.0" text-anchor="middle">3.4</text><text x="434.0" y="222" text-anchor="middle">Length of one full turn</text><text x="44" y="236" text-anchor="start" font-size="10">nanometers (rounded)</text></svg><p class="cite">standard reference values from X-ray studies of DNA, 1950s</p><p class="prompt">How many base pairs fit in one full turn of the helix? Show how the numbers tell you.</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>DNA</dt><dd>deoxyribonucleic acid, the molecule that stores a cell&#x27;s instructions</dd><dt>double helix</dt><dd>the twisted-ladder shape of DNA, with two strands winding around each other</dd><dt>base</dt><dd>one of four small molecules (A, T, G, C) whose order along DNA spells the instructions</dd><dt>base-pairing</dt><dd>the rule that A always pairs with T and G always pairs with C</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> One strand of DNA reads GATTC. What does the matching strand read, and which rule did you use?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> A pairs with T, and G pairs with C.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>CTAAG. G pairs with C, A with T, and each T with A.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Photo 51&#x27;s numbers, rounded, are a helix 2.0 nanometers wide, a rise of 0.34 nanometers per base pair, and 3.4 nanometers for one full turn. How many base pairs fit in one turn?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Divide the length of one turn by the rise per base pair.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>10 base pairs. 3.4 divided by 0.34 is 10.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A student says A can pair with G because both are bases. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Think about the width of the rung.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A and G together would be too wide for the rails. A pairs with T using two hydrogen bonds, and G pairs with C using three, so the ladder stays even.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Human DNA holds about 3 billion base pairs, and one cell&#x27;s DNA would stretch about 2 meters if laid out straight. Where is the information stored in that thread?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The rails are sugar and phosphate. The rungs are the message.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The information is in the order of the bases along a strand. ATTGCA is not the same message as ATTGCC.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> A short strand reads AATGCC. Write the matching strand.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>TTACGG. Each A is matched with T, each T with A, each G with C, and each C with G.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> The DNA thread is about 2 nanometers wide. Why can about 2 meters of it fit in a nucleus you need a microscope to see?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>It is an extremely thin thread, coiled and folded again and again, so the long molecule packs into a tiny space.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A student pairs C with T and says the rung is fine because both letters are in the code. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>C and T together would be too narrow. The helix stays an even ladder only when A pairs with T and G pairs with C.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> G and C are held by three hydrogen bonds, and A and T by two. Which pair is harder to pull apart, and why does that still follow the same pairing rule?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>G and C are harder to pull apart because they share three hydrogen bonds. The rule is still G with C and A with T. The extra bond does not let G pair with A.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> Two students write different base orders, ATTGCA and ATTGCC, on otherwise identical backbones. Why are those different instructions?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The order of the bases is the information. Changing the last base changes the message even though the sugar-phosphate rails are the same.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> If you know one rail of the ladder, why can you write the other rail without looking?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Base-pairing is fixed. Every A is across from T, and every G is across from C, so one strand determines the other.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> A model builder makes a rung from two adenines. What is wrong with that model of the helix?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A does not pair with A. The rung would not fit the pairing rule, and the ladder would not stay even.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student says the genetic information sits in the sugar-phosphate rails because those rails are longer than the bases. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The rails are a repeated backbone. Different messages are different orders of A, T, G, and C along that backbone.</p></details></li></ol></div>
     <div class="checks" data-lesson="l38-1">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l38-1-c0" data-a="0"><p class="qq"><span class="qn">1.</span> One strand of DNA reads GATTC. What does the matching strand read?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>CTAAG</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>GATTC</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>CATTG</span></button></li><li><button type="button" class="opt" data-i="3"><span class="l">D</span><span>TCAAT</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> G pairs with C, A with T, T with A. So GATTC pairs with CTAAG.</div></div><div class="q" data-q="l38-1-c1" data-a="1"><p class="qq"><span class="qn">2.</span> Why can A not pair with G?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>They are both found only in RNA</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>The pair would be too wide to fit between the rails</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>They carry the same electric charge</span></button></li><li><button type="button" class="opt" data-i="3"><span class="l">D</span><span>G is only found in bacteria</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A and G are both the larger kind of base. Two large bases together would push the rails apart.</div></div><div class="q" data-q="l38-1-c2" data-a="2"><p class="qq"><span class="qn">3.</span> Where is the information in DNA stored?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>In the sugar and phosphate rails</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>In the twist of the helix</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>In the order of the bases</span></button></li><li><button type="button" class="opt" data-i="3"><span class="l">D</span><span>In the number of hydrogen bonds</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> The rails are the same everywhere. What changes from gene to gene is the sequence of bases.</div></div>
@@ -1479,6 +997,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look source"><div class="k"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 7h4v6H8.5A2.5 2.5 0 0 0 6 15.5V17H4v-1.5A5.5 5.5 0 0 1 7 10.6V7zm9 0h4v6h-2.5a2.5 2.5 0 0 0-2.5 2.5V17h-2v-1.5a5.5 5.5 0 0 1 3-4.9V7z"/></svg><span data-en="From the source" data-es="De la fuente">From the source</span></div><h5>A Sentence at the End of a Short Paper</h5><blockquote>Near the end of their 1953 paper, Watson and Crick noted, almost in passing, that the specific base pairing they proposed immediately suggested a way for the genetic material to be copied.</blockquote><cite>Watson and Crick, Nature, April 1953 (paraphrased) (paraphrased)</cite><p class="prompt">Why does the pairing rule &#x27;suggest&#x27; a way of copying? Explain the idea in your own words.</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>replication</dt><dd>the process of copying DNA before a cell divides</dd><dt>DNA polymerase</dt><dd>the enzyme that builds a new DNA strand by matching bases to a template strand</dd><dt>semiconservative</dt><dd>describes copying in which each new DNA molecule keeps one old strand and gets one new strand</dd><dt>mutation</dt><dd>a change in the sequence of bases in DNA</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> After one round of replication, what does each new DNA molecule contain?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Meselson and Stahl&#x27;s result has a name: semiconservative.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>One old strand and one new strand. Each old strand was the template for a new partner.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> What does helicase do, and what does DNA polymerase do next?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> One enzyme opens the ladder. The other builds.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Helicase unzips the helix by breaking the hydrogen bonds between bases. DNA polymerase then matches free bases to each exposed strand, A with T and G with C.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A student says both strands of a new DNA molecule are built from scratch, and the old molecule stays untouched. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Half of each new molecule is conserved.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The old molecule is unzipped and used as two templates. Each daughter helix keeps one old strand and gets one new strand.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> DNA polymerase usually fixes a wrong base, but about one error remains for every billion bases copied. What is that leftover error called?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The reading says these rare changes are the raw material of later change.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A mutation, a change in the sequence of bases.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> A template strand reads GATC. What bases does DNA polymerase place on the new strand?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>CTAG. It follows base-pairing: C opposite G, T opposite A, A opposite T, and G opposite C.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> In 1958 Meselson and Stahl grew bacteria in heavy nitrogen, then switched them to light nitrogen. What pattern of old and new strands were they trying to prove?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Semiconservative copying: after replication, each DNA molecule has one old strand and one newly built strand.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A skin cell is about to divide and must copy about 3 billion base pairs. Why does the double helix make that copy possible?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Each strand is the mirror of the other, so each can serve as a template for a new partner strand.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Watson and Crick wrote that specific base pairing suggested a way for the genetic material to be copied. What was the suggestion?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>If A always marks where T must go, and G always marks where C must go, each separated strand is a pattern for building its partner.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> A student says helicase is the enzyme that checks and corrects wrong bases. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Helicase only separates the strands. DNA polymerase builds the new strand and usually backs up to fix a mismatched base.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> If DNA polymerase lost its proofreading, what would you expect in the new DNA?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>More mutations. Wrong bases would stay in the copies instead of being replaced.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> Two double helices are produced from one. How many of the four strands were already present in the original molecule?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Two. Each new helix keeps one of the two original strands and pairs it with a new strand.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student says mutations never happen because polymerase checks its work. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Proofreading catches most mistakes, but not all. About one error per billion bases still gets through, and that change is a mutation.</p></details></li></ol></div>
     <div class="checks" data-lesson="l38-2">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l38-2-c0" data-a="3"><p class="qq"><span class="qn">1.</span> After one round of replication, what does each new DNA molecule contain?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Half of an old strand</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Two brand-new strands</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Two old strands</span></button></li><li><button type="button" class="opt" data-i="3"><span class="l">D</span><span>One old strand and one new strand</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Each old strand serves as a template. The result is one old plus one new strand, which is semiconservative.</div></div><div class="q" data-q="l38-2-c1" data-a="0"><p class="qq"><span class="qn">2.</span> What does helicase do?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Separates the two strands</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Fixes copying mistakes</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Twists the helix tighter</span></button></li><li><button type="button" class="opt" data-i="3"><span class="l">D</span><span>Adds new bases</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Helicase breaks the hydrogen bonds and unzips the double helix so each strand can be copied.</div></div><div class="q" data-q="l38-2-c2" data-a="1"><p class="qq"><span class="qn">3.</span> If DNA polymerase lost its ability to check its work, what would you expect?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>DNA would stop being copied</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>More mutations in the new DNA</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>The helix would unwind by itself</span></button></li><li><button type="button" class="opt" data-i="3"><span class="l">D</span><span>Faster cell growth with no side effects</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Proofreading catches most wrong bases. Without it, more errors would remain in the copy.</div></div>
@@ -1499,6 +1018,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>Same Book, Different Pages</h5><p class="sc">A muscle cell and a nerve cell in the same person carry exactly the same DNA. Yet the muscle cell is packed with proteins that contract, and the nerve cell is packed with proteins that pass electrical signals. Neither has lost any genes.</p><p class="prompt">If both cells have the same instructions, what must be different between them? Where in the gene-to-protein path does that difference show up?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>gene</dt><dd>a stretch of DNA that carries the instructions for one protein</dd><dt>RNA</dt><dd>a single-stranded molecule like DNA that uses uracil in place of thymine</dd><dt>transcription</dt><dd>copying a gene from DNA into a strand of RNA</dd><dt>messenger RNA</dt><dd>the edited RNA copy of a gene that carries its message to a ribosome</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> A DNA strand reads TACGGA. What does its RNA transcript read?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> RNA uses uracil where DNA would use thymine, and it pairs A with U.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>AUGCCU. A in DNA is copied as U, T as A, and G and C trade places.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Why does the cell send mRNA out of the nucleus instead of sending the DNA?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Think about safety and about fitting through a pore.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>DNA stays protected in the nucleus. A single edited RNA copy can slip through a nuclear pore and carry the instructions to a ribosome.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> What is cut out of the first RNA copy before it leaves the nucleus?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The pieces that remain are joined to make messenger RNA.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Introns are cut out. The remaining pieces are joined into mRNA.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A muscle cell and a nerve cell in one person have the same DNA. A student says they must transcribe every gene equally. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> A closed recipe book is still on the shelf.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Each cell turns on a different set of genes. A gene that is not transcribed is present but not in use, so the cells build different proteins.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> A gene&#x27;s DNA template reads AAACGT. Write the RNA transcript.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>UUUGCA. Each DNA A is transcribed as U, each T as A, each C as G, and each G as C.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> RNA polymerase unzips just one gene and builds a single strand beside it. How is that different from copying the whole helix before division?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Transcription copies one gene into RNA, using U instead of T, and the DNA stays in the nucleus. Replication copies the whole DNA into two helices.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> An eye cell and a liver cell share one genome. Where in the path from gene to protein do they become different?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>At transcription. Each cell reads a different set of genes, so different mRNA molecules reach the ribosomes and different proteins are built.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says RNA uses thymine, just like DNA, because the message must be identical. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>RNA uses uracil in place of thymine. Where DNA has A, the RNA transcript has U, not T.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> The first RNA copy of a gene still contains introns. What has to happen before that strand is messenger RNA in the cytoplasm?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Introns are removed, the remaining pieces are joined, and the finished mRNA leaves through a nuclear pore.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> A gene that is never transcribed is compared with a recipe in a closed book. What does the cell still have, and what does it not make?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>It still has the DNA instructions. It does not make the mRNA or the protein from that gene.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> Name the enzyme that builds the RNA strand, and name the machine in the cytoplasm that will read the finished message.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>RNA polymerase builds the RNA. A ribosome reads the mRNA and builds the protein.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student says transcription edits the DNA by throwing the introns out of the chromosome. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Introns are cut from the RNA copy, not from the DNA. The gene in the nucleus stays intact.</p></details></li></ol></div>
     <div class="checks" data-lesson="l38-3">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l38-3-c0" data-a="2"><p class="qq"><span class="qn">1.</span> A DNA strand reads TACGGA. What does its RNA transcript read?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>TACGGA</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>ATGCCT</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>AUGCCU</span></button></li><li><button type="button" class="opt" data-i="3"><span class="l">D</span><span>UACGGA</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> RNA pairs A with U, T with A, G with C, C with G. TACGGA becomes AUGCCU.</div></div><div class="q" data-q="l38-3-c1" data-a="3"><p class="qq"><span class="qn">2.</span> Why does the cell make mRNA instead of sending DNA out of the nucleus?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>mRNA holds more information than DNA</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>DNA would dissolve in the cytoplasm</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Ribosomes cannot read any molecule with thymine</span></button></li><li><button type="button" class="opt" data-i="3"><span class="l">D</span><span>DNA cannot fit through the membrane and is safer staying put</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> The DNA stays protected in the nucleus. A short, disposable RNA copy carries just the gene that is needed.</div></div><div class="q" data-q="l38-3-c2" data-a="0"><p class="qq"><span class="qn">3.</span> What is removed from RNA before it leaves the nucleus?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Introns</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Phosphates</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Uracil bases</span></button></li><li><button type="button" class="opt" data-i="3"><span class="l">D</span><span>The ribosome</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Introns are stretches cut out of the first RNA copy. The remaining pieces are joined to form mRNA.</div></div>
@@ -1519,6 +1039,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look data"><div class="k"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="15" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg><span data-en="Read the numbers" data-es="Lee los números">Read the numbers</span></div><h5>The Genetic Code by the Numbers</h5><svg class="chart" viewBox="0 0 520 240" role="img" aria-label="The Genetic Code by the Numbers"><line class="ax" x1="44" y1="206.0" x2="512" y2="206.0"/><rect class="bar" x="44.0" y="195.0" width="84.8" height="11.0" rx="3"/><text class="val" x="86.4" y="190.0" text-anchor="middle">4</text><text x="86.4" y="222" text-anchor="middle">Kinds of bases in RNA</text><rect class="bar" x="138.8" y="30.0" width="84.8" height="176.0" rx="3"/><text class="val" x="181.2" y="25.0" text-anchor="middle">64</text><text x="181.2" y="222" text-anchor="middle">Possible three-base codons</text><rect class="bar" x="233.6" y="151.0" width="84.8" height="55.0" rx="3"/><text class="val" x="276.0" y="146.0" text-anchor="middle">20</text><text x="276.0" y="222" text-anchor="middle">Kinds of amino acids</text><rect class="bar" x="328.4" y="197.8" width="84.8" height="8.2" rx="3"/><text class="val" x="370.8" y="192.8" text-anchor="middle">3</text><text x="370.8" y="222" text-anchor="middle">Stop codons</text><rect class="bar" x="423.2" y="203.2" width="84.8" height="2.8" rx="3"/><text class="val" x="465.6" y="198.2" text-anchor="middle">1</text><text x="465.6" y="222" text-anchor="middle">Start codons</text><text x="44" y="236" text-anchor="start" font-size="10">count</text></svg><p class="cite">standard reference values</p><p class="prompt">There are 64 codons but only 20 amino acids. What does that tell you about how many codons some amino acids must have?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>amino acid</dt><dd>one of 20 building blocks that link in a chain to form a protein</dd><dt>translation</dt><dd>building a protein by reading the codons of an mRNA</dd><dt>codon</dt><dd>a group of three bases in mRNA that stands for one amino acid or a stop signal</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> An mRNA has 300 bases between the start and stop codons. About how many amino acids will the protein have?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The ribosome reads three bases at a time.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>About 100. Three hundred divided by 3 is 100 codons, and each codon adds one amino acid.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> There are 4 bases and 64 possible codons, but only 20 amino acids. What does that tell you about some amino acids?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> 64 is more than 20. The panel also lists 3 stop codons and 1 start codon.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Most amino acids have more than one codon. Several different three-base words can name the same amino acid.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Which codon means start, and which amino acid does it also stand for?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Three other codons, UAA, UAG, and UGA, mean stop.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>AUG means start, and it also stands for methionine.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says the ribosome reads the DNA bases directly, one base per amino acid. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Name the small molecule that carries the amino acid.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The ribosome reads mRNA, three bases at a time. A tRNA matches each codon and delivers the amino acid. One base would not be a codon.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> An mRNA coding stretch is 90 bases long, not counting the stop. How many amino acids does that message specify?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>30. Each codon is 3 bases, and 90 divided by 3 is 30.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> What does one tRNA do at the ribosome?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>One end matches a codon with three bases, and the other end carries the amino acid for that codon. It docks and adds that amino acid to the chain.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> The same genetic code works in bacteria, oak trees, and people. Why can bacteria make human insulin from a human gene?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A codon names the same amino acid in both. Bacteria can read the human mRNA and link the correct amino acids.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says every amino acid has exactly one codon because there are 20 amino acids. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>There are 64 codons and only 20 amino acids, so most amino acids have several codons. Three codons mean stop rather than an amino acid.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> A stop codon, UAA, arrives on the mRNA. What does the ribosome do?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>It releases the finished protein. The chain stops growing and the protein folds and goes to work.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> Calculate 4 times 4 times 4. Why is that the number of possible codons?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>It is 64. Each of the three positions in a codon can be any of the four bases.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> A virus can copy RNA back into DNA. A student says that breaks the path used by your own genes. What is still true for your cells?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>For the genes in your own cells, the path runs from DNA to RNA to protein. The viral exception does not change that usual route.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> AUG appears at the beginning of a coding message and methionine is the first amino acid. A student treats AUG as only a stop sign. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>AUG is the start codon, and it codes for methionine. The stop codons are UAA, UAG, and UGA.</p></details></li></ol></div>
     <div class="checks" data-lesson="l38-4">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l38-4-c0" data-a="1"><p class="qq"><span class="qn">1.</span> An mRNA has 300 bases between the start and stop codons. About how many amino acids will its protein have?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>900</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>100</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>60</span></button></li><li><button type="button" class="opt" data-i="3"><span class="l">D</span><span>300</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Each codon is three bases and codes one amino acid. 300 ÷ 3 = 100.</div></div><div class="q" data-q="l38-4-c1" data-a="2"><p class="qq"><span class="qn">2.</span> What does a tRNA molecule do?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Copies a gene into mRNA</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Unzips DNA</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Carries an amino acid to the codon that matches it</span></button></li><li><button type="button" class="opt" data-i="3"><span class="l">D</span><span>Cuts introns out of RNA</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Each tRNA matches one codon and delivers one specific amino acid to the ribosome.</div></div><div class="q" data-q="l38-4-c2" data-a="3"><p class="qq"><span class="qn">3.</span> Which codon tells the ribosome where to start?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>UAA</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>UGA</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>UAG</span></button></li><li><button type="button" class="opt" data-i="3"><span class="l">D</span><span>AUG</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> AUG means start and codes for methionine; UAA, UAG and UGA mean stop.</div></div>
@@ -1539,6 +1060,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>One Letter in a Sentence</h5><p class="sc">Read this sentence three letters at a time: THE BIG CAT ATE THE RAT. Now delete the first T: HEB IGC ATA TET HER AT. Now instead swap the B for an F: THE FIG CAT ATE THE RAT.</p><p class="prompt">Which change is a frameshift, and which is a substitution? Which one did more damage to the meaning, and why?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>substitution</dt><dd>a mutation that swaps one base for another</dd><dt>insertion</dt><dd>a mutation that adds one or more bases to a DNA sequence</dd><dt>deletion</dt><dd>a mutation that removes one or more bases from a DNA sequence</dd><dt>frameshift</dt><dd>a mutation that shifts how codons are read, changing every amino acid after it</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Sickle cell disease traces to one base swap, A changed to T, in a hemoglobin gene. What kind of mutation is that, and what did it change in the protein?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Pauling&#x27;s team found the protein itself was different.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>It is a substitution. It changed one codon, which changed one amino acid, which changed the shape of hemoglobin so red cells can bend when oxygen is low.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> The sentence THE BIG CAT ATE THE RAT is read three letters at a time. Delete the first T and the words become HEB IGC ATA TET HER AT. Which mutation is that, and why is the damage so large?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Compare it with swapping one letter inside a word.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Deleting one letter is a frameshift. Every codon after the deletion is read wrong, so the meaning of the rest of the sentence is wrecked.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Why can a substitution sometimes leave the protein unchanged?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Most amino acids have more than one codon.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The new codon may name the same amino acid. That silent substitution does not change the protein.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says a sunlight mutation in a skin cell will be passed to that person&#x27;s children. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Only one kind of cell bridges generations.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A skin-cell mutation affects that cell and its body descendants only. A mutation is passed to a child only if it is in a sperm or egg cell.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> A codon changes from one three-base word for leucine to another three-base word that also means leucine. What happens to the protein?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Nothing. The substitution is silent because the new codon names the same amino acid.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> One base is inserted in the middle of a gene, and the number added is not a multiple of three. What happens to every codon after the insertion?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The reading frame shifts. Every codon after the insertion is grouped differently, so the amino acids after that point usually change and the protein is wrecked.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A substitution creates a stop codon in the middle of a gene. How is the protein different from the normal one?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The ribosome stops early, so the protein is cut short.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Ultraviolet light and chemicals in tobacco smoke can change bases. A student says every such hit becomes a mutation that ruins a protein. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The cell repairs most damage. Many mutations that remain land in DNA that does not code for a protein and have no effect. Only some change a protein, and few of those are helpful.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> Deleting three bases removes one whole codon. Why is that less disruptive than deleting a single base?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Three bases are one codon, so the reading frame after the deletion can stay the same. One missing amino acid may matter, but every later codon is not rewritten the way a frameshift rewrites them.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> In the sentence model, swapping B for F gives THE FIG CAT ATE THE RAT. Which kind of mutation is that, and how much of the sentence survived?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>It is a substitution. Only one word changed. The rest of the three-letter groups stayed intact.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> A mutation in an egg cell is inherited by a child. Which cells of that child carry it?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Every cell. The egg&#x27;s DNA was copied into the child&#x27;s whole body, so the mutation is not limited to one tissue.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student says an insertion of one base is harmless because the protein only loses one amino acid. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>One added base shifts the frame. Codons after the insertion are all read wrong, so the change is usually far larger than a single amino acid.</p></details></li></ol></div>
     <div class="checks" data-lesson="l38-5">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l38-5-c0" data-a="0"><p class="qq"><span class="qn">1.</span> Why can a substitution sometimes have no effect on a protein?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>The new codon may name the same amino acid</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>The cell always deletes substituted bases</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Proteins do not depend on amino acid order</span></button></li><li><button type="button" class="opt" data-i="3"><span class="l">D</span><span>Substitutions never reach the ribosome</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Most amino acids have several codons. A change that keeps the same amino acid is silent.</div></div><div class="q" data-q="l38-5-c1" data-a="1"><p class="qq"><span class="qn">2.</span> Which mutation is most likely to change every amino acid after it?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>A silent substitution</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Deleting one base</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Swapping an A for a G</span></button></li><li><button type="button" class="opt" data-i="3"><span class="l">D</span><span>Deleting three bases</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Removing one base shifts the reading frame. Removing three keeps the frame and loses one amino acid.</div></div><div class="q" data-q="l38-5-c2" data-a="2"><p class="qq"><span class="qn">3.</span> A mutation in a cell of your arm caused by sunlight will:</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Be inherited by your children</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Change your DNA in every cell</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Affect only that cell and its descendants</span></button></li><li><button type="button" class="opt" data-i="3"><span class="l">D</span><span>Always cause cancer</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Only mutations in sperm or egg cells are passed on. A skin-cell mutation stays in that cell line.</div></div>
@@ -1559,6 +1081,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look data"><div class="k"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="15" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg><span data-en="Read the numbers" data-es="Lee los números">Read the numbers</span></div><h5>Chromosome Counts</h5><svg class="chart" viewBox="0 0 520 240" role="img" aria-label="Chromosome Counts"><line class="ax" x1="44" y1="206.0" x2="512" y2="206.0"/><rect class="bar" x="44.0" y="187.9" width="57.7" height="18.1" rx="3"/><text class="val" x="72.9" y="182.9" text-anchor="middle">8</text><text x="72.9" y="222" text-anchor="middle">Fruit fly</text><rect class="bar" x="111.7" y="160.9" width="57.7" height="45.1" rx="3"/><text class="val" x="140.6" y="155.9" text-anchor="middle">20</text><text x="140.6" y="222" text-anchor="middle">Corn</text><rect class="bar" x="179.4" y="120.3" width="57.7" height="85.7" rx="3"/><text class="val" x="208.3" y="115.3" text-anchor="middle">38</text><text x="208.3" y="222" text-anchor="middle">Cat</text><rect class="bar" x="247.1" y="115.7" width="57.7" height="90.3" rx="3"/><text class="val" x="276.0" y="110.7" text-anchor="middle">40</text><text x="276.0" y="222" text-anchor="middle">Mouse</text><rect class="bar" x="314.9" y="102.2" width="57.7" height="103.8" rx="3"/><text class="val" x="343.7" y="97.2" text-anchor="middle">46</text><text x="343.7" y="222" text-anchor="middle">Human</text><rect class="bar" x="382.6" y="97.7" width="57.7" height="108.3" rx="3"/><text class="val" x="411.4" y="92.7" text-anchor="middle">48</text><text x="411.4" y="222" text-anchor="middle">Chimpanzee</text><rect class="bar" x="450.3" y="30.0" width="57.7" height="176.0" rx="3"/><text class="val" x="479.1" y="25.0" text-anchor="middle">78</text><text x="479.1" y="222" text-anchor="middle">Dog</text><text x="44" y="236" text-anchor="start" font-size="10">chromosomes per body cell</text></svg><p class="cite">standard reference values</p><p class="prompt">Does a higher chromosome count mean a more complex organism? What does the table say?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>chromosome</dt><dd>a long, coiled molecule of DNA that carries many genes</dd><dt>meiosis</dt><dd>the two-step cell division that makes sex cells with half the usual number of chromosomes</dd><dt>crossing over</dt><dd>the swapping of pieces between paired chromosomes during meiosis</dd><dt>independent assortment</dt><dd>the random way each pair of chromosomes separates, independent of the other pairs</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> A human body cell has 46 chromosomes. How many does an egg cell carry, and why?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Sperm and egg each bring one member of every pair.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>23. Meiosis gives the egg one chromosome from each of the 23 pairs, so fertilization can restore 46.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> With 23 pairs, independent assortment gives more than 8 million combinations from one parent. What is being counted?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The reading says 2 to the 23rd power.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>2 to the 23rd power, the ways the pairs can be sorted when each pair independently sends one chromosome left or right.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> What does crossing over do while paired chromosomes lie side by side?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> A chromosome that started as one parent&#x27;s copy does not stay pure.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Paired chromosomes swap pieces, so a chromosome can leave meiosis with stretches from both the mother&#x27;s and the father&#x27;s copy.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says brothers who are not twins must have the same genes because they have the same parents. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Identical twins are the exception named in the reading.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Meiosis shuffles chromosomes differently in each sex cell, and one sperm meets one egg by chance. Only identical twins, from one fertilized egg that split, share the same combination.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> The chromosome table lists fruit flies with 8, humans with 46, and dogs with 78. Does a higher count mean a more complex organism?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No. A dog has more chromosomes than a human, and corn has 20 while a fruit fly has 8. Chromosome count is not a complexity score.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Meiosis copies the DNA once, then divides twice. How many cells result from one starting cell, and how many chromosomes does each human sex cell have?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Four cells, each with 23 chromosomes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A chromosome that began as a copy of the father&#x27;s comes out of meiosis with a middle section from the mother&#x27;s chromosome. Which event did that?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Crossing over. The paired chromosomes swapped pieces while they lay side by side.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says meiosis is just mitosis with a different name, so sex cells still have 46 chromosomes. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Meiosis divides twice after one copying step and halves the count. Human sex cells have 23 chromosomes, not 46.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> Independent assortment treats each chromosome pair separately. Why does that matter more in humans, with 23 pairs, than it would in an organism with 2 pairs?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Each added pair doubles the combinations. Twenty-three pairs give more than 8 million sorts from one parent, far more than 2 to the 2nd power.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> Two siblings are a boy and a girl, not twins. Name two meiosis events that can make their genomes differ.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Crossing over mixes pieces inside chromosome pairs, and independent assortment sorts the pairs differently in each sperm and egg.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> Identical twins share a genome. A student says that proves parents produce only one possible combination of chromosomes. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Identical twins come from one fertilized egg that split, so they inherited one combination twice. Other siblings come from different shuffles of sperm and egg.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A cat body cell has 38 chromosomes, from the table. How many chromosomes should a cat egg carry if cats use the same meiosis rule as humans?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>19. Meiosis puts one chromosome from each pair into the egg, half of 38.</p></details></li></ol></div>
     <div class="checks" data-lesson="l38-6">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l38-6-c0" data-a="3"><p class="qq"><span class="qn">1.</span> A human egg cell carries how many chromosomes?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>8</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>92</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>46</span></button></li><li><button type="button" class="opt" data-i="3"><span class="l">D</span><span>23</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Meiosis halves the number. Egg and sperm each carry 23, and together make 46.</div></div><div class="q" data-q="l38-6-c1" data-a="0"><p class="qq"><span class="qn">2.</span> What does crossing over do?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Swaps pieces between paired chromosomes</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Sorts chromosomes by size</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Removes damaged genes</span></button></li><li><button type="button" class="opt" data-i="3"><span class="l">D</span><span>Doubles the DNA</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Paired chromosomes exchange segments, so each ends up with a mix of both parents&#x27; versions.</div></div><div class="q" data-q="l38-6-c2" data-a="1"><p class="qq"><span class="qn">3.</span> Why are two siblings (not identical twins) genetically different?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>They have different parents</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Meiosis shuffles chromosomes differently each time</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Each child gets only the father&#x27;s DNA</span></button></li><li><button type="button" class="opt" data-i="3"><span class="l">D</span><span>Mutation changes all genes each generation</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Crossing over and independent assortment give every sperm and egg a different mix.</div></div>
@@ -1579,6 +1102,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look data"><div class="k"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="15" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg><span data-en="Read the numbers" data-es="Lee los números">Read the numbers</span></div><h5>Mendel&#x27;s Counts in the Second Generation</h5><svg class="chart" viewBox="0 0 520 240" role="img" aria-label="Mendel&#x27;s Counts in the Second Generation"><line class="ax" x1="44" y1="206.0" x2="512" y2="206.0"/><rect class="bar" x="44.0" y="46.0" width="69.0" height="160.0" rx="3"/><text class="val" x="78.5" y="41.0" text-anchor="middle">5474</text><text x="78.5" y="222" text-anchor="middle">Round seeds</text><rect class="bar" x="123.0" y="151.9" width="69.0" height="54.1" rx="3"/><text class="val" x="157.5" y="146.9" text-anchor="middle">1850</text><text x="157.5" y="222" text-anchor="middle">Wrinkled seeds</text><rect class="bar" x="202.0" y="30.0" width="69.0" height="176.0" rx="3"/><text class="val" x="236.5" y="25.0" text-anchor="middle">6022</text><text x="236.5" y="222" text-anchor="middle">Yellow seeds</text><rect class="bar" x="281.0" y="147.5" width="69.0" height="58.5" rx="3"/><text class="val" x="315.5" y="142.5" text-anchor="middle">2001</text><text x="315.5" y="222" text-anchor="middle">Green seeds</text><rect class="bar" x="360.0" y="183.0" width="69.0" height="23.0" rx="3"/><text class="val" x="394.5" y="178.0" text-anchor="middle">787</text><text x="394.5" y="222" text-anchor="middle">Tall plants</text><rect class="bar" x="439.0" y="197.9" width="69.0" height="8.1" rx="3"/><text class="val" x="473.5" y="192.9" text-anchor="middle">277</text><text x="473.5" y="222" text-anchor="middle">Short plants</text><text x="44" y="236" text-anchor="start" font-size="10">plants or seeds counted</text></svg><p class="cite">Gregor Mendel, Experiments on Plant Hybrids, 1866</p><p class="prompt">Divide each dominant count by its recessive count. What number keeps showing up, and why is it not exactly 3?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>trait</dt><dd>a feature of an organism, like seed shape or eye color</dd><dt>allele</dt><dd>one version of a gene; each organism carries two alleles for each gene</dd><dt>dominant</dt><dd>an allele whose trait shows even when only one copy is present</dd><dt>recessive</dt><dd>an allele whose trait shows only when both copies are present</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Mendel counted 5,474 round seeds and 1,850 wrinkled seeds in the second generation. About what ratio is 5,474 to 1,850?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Divide 5,474 by 1,850.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>About 3 to 1. 5,474 divided by 1,850 is about 2.96, close to 3.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Two pea plants, each Rr, are crossed. What fraction of the offspring are expected to have wrinkled seeds?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Wrinkled shows only in rr. Use the four boxes RR, Rr, Rr, and rr.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>One quarter. Only the rr box has two recessive alleles. The other three have at least one dominant R and are round.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A plant has round seeds. Which allele pairs could it have?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Round is dominant.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>RR or Rr. Either pair includes at least one dominant round allele.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says the wrinkled trait was destroyed in the first generation because every offspring was round. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> It returned in about one plant in four.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The wrinkled allele was hidden by the dominant round allele, not lost. When two carriers self-pollinated, rr offspring appeared again.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Yellow seeds in Mendel&#x27;s table number 6,022 and green seeds number 2,001. Is that close to 3 to 1?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes. 6,022 divided by 2,001 is about 3.01, the same dominant-to-recessive pattern he found for seed shape.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> A pea plant is rr and has wrinkled seeds. A student says it might still carry a hidden round allele. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Wrinkled is recessive, so it shows only when both alleles are r. An R would have made the seeds round.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Two parents are both Rr for seed shape. List the four equally likely allele pairs in the offspring and say which pairs look round.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>RR, Rr, Rr, and rr. RR and both Rr plants have round seeds. Only rr is wrinkled.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Mendel never saw a chromosome, but his claim that the two alleles separate into different sex cells matches a later process. Which process?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Meiosis. Paired chromosomes, and the alleles on them, separate so each sex cell gets one allele.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> Tall plants in the table number 787 and short plants number 277. Why is the ratio near 3 to 1 but not exactly 3?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Each fertilization is a chance event. A large count lands close to 3 to 1, here about 2.84, without hitting 3 exactly.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> A round-seeded plant is crossed with a wrinkled rr plant, and about half the offspring are wrinkled. What alleles must the round parent have had?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Rr. If it had been RR, every offspring would get an R and be round. Half wrinkled means the round parent donated r about half the time.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> Between 1856 and 1863 Mendel counted thousands of peas and published in 1866. A student says his ratios were accepted at once and ended the debate. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Almost no one noticed until 1900. The 3 to 1 pattern was in the paper, but it sat unread for decades.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> Why did Mendel choose pea plants with clear either-or traits and control which plant pollinated which?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Clear traits such as round or wrinkled could be counted, and controlled pollination let him know both parents of every cross.</p></details></li></ol></div>
     <div class="checks" data-lesson="l38-7">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l38-7-c0" data-a="2"><p class="qq"><span class="qn">1.</span> Two pea plants with the alleles Rr are crossed. What fraction of offspring will have wrinkled seeds?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Three quarters</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>None</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>One quarter</span></button></li><li><button type="button" class="opt" data-i="3"><span class="l">D</span><span>One half</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> The Punnett square gives RR, Rr, Rr, rr. Only rr is wrinkled: one in four.</div></div><div class="q" data-q="l38-7-c1" data-a="3"><p class="qq"><span class="qn">2.</span> A plant has round seeds. Which allele pairs could it have?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Only RR</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Only rr</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Rr or rr</span></button></li><li><button type="button" class="opt" data-i="3"><span class="l">D</span><span>RR or Rr</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Round is dominant, so one R is enough. Both RR and Rr give round seeds.</div></div><div class="q" data-q="l38-7-c2" data-a="0"><p class="qq"><span class="qn">3.</span> Why did the wrinkled trait &#x27;disappear&#x27; in the first generation and return in the second?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>The wrinkled allele was hidden by the dominant allele, not lost</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Wrinkled seeds need a cold winter</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Mendel counted wrong the first time</span></button></li><li><button type="button" class="opt" data-i="3"><span class="l">D</span><span>The plants mutated back</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Every first-generation plant was Rr. The r was still there and reappeared as rr in the next generation.</div></div>
@@ -1599,6 +1123,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>A Mother Who Sees Every Color</h5><p class="sc">A boy is red-green colorblind. His mother can tell red from green with no trouble. So can his father. His maternal grandfather, though, has always mixed up red and green traffic lights.</p><p class="prompt">Trace the allele. Which chromosome carried it, who passed it to whom, and why does the mother see colors normally?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>incomplete dominance</dt><dd>a pattern in which offspring with two different alleles show a blend of both traits</dd><dt>codominance</dt><dd>a pattern in which both alleles show fully at the same time</dd><dt>sex-linked</dt><dd>describes a gene carried on the X or Y chromosome</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Two pink snapdragons are crossed. What color ratio do you expect, and why does pink not mean the alleles fused into a new allele?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Red and white both come back.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>About 1 red to 2 pink to 1 white. The pink plants still carry one red allele and one white allele. The alleles share the work. They were not blended into one.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> A person is blood type AB. What does that show about the A and B alleles?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> This pattern is not incomplete dominance.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Both alleles are expressed fully at the same time. A and B are codominant, so both markers sit on the red blood cells.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Why is red-green color blindness far more common in men, about 1 in 12, than in women, about 1 in 200?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The gene is on the X chromosome.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Men have one X. A single recessive allele on that X shows. Women have two X chromosomes, so the other X usually masks the allele.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A colorblind boy has a mother and father who both see red and green normally, and a maternal grandfather who is colorblind. A student says the boy must have received the allele from his father. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Sons get a Y from their father.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A father passes his Y to a son, not his X. The boy received his X, and the colorblind allele, from his mother, who carried it without showing it. She had received that X from her colorblind father.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> One red allele in a snapdragon makes about half as much red pigment as two red alleles. What is the flower color of a plant with one red allele and one white allele?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Pink. That is incomplete dominance: the heterozygote is a blend, not a full red.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> A person with blood type O has two O alleles. Why does A or B hide O, while A does not hide B?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>O puts no marker on the cell and is recessive to both A and B. A and B each put on their own marker, so together they are type AB, not a blend and not a hiding of one by the other.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A colorblind man and a woman with two normal alleles have children. Why will none of their sons be colorblind because of the father&#x27;s allele?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Sons receive the father&#x27;s Y chromosome, not his X. The colorblind allele is on his X, which goes to daughters, who also receive a normal X from the mother and become carriers.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student uses a single Punnett square to predict a child&#x27;s adult height. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Height depends on many genes plus conditions such as food, not on one dominant and one recessive allele. A simple square cannot predict it.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> Cross a red snapdragon with a white one. What color are the offspring, and what allele pair do they carry?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>They are pink, and each carries one red allele and one white allele.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> A woman carries one colorblind allele on one X and a normal allele on the other. Why can she tell red from green?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The trait is recessive and sex-linked. Her second X masks the colorblind allele, so she does not show it.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> Two pink snapdragons produce a white offspring. A student says that is impossible because pink parents should have only pink children. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Each pink parent can donate the white allele. About one quarter of the offspring of two pink plants are white, one quarter red, and half pink.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> Skin color in a family does not sort into two neat types the way Mendel&#x27;s seeds did. What does the reading say those tangled traits depend on?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Many genes at once, plus conditions such as food and sunlight. Children are not simple averages of their parents.</p></details></li></ol></div>
     <div class="checks" data-lesson="l38-8">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l38-8-c0" data-a="1"><p class="qq"><span class="qn">1.</span> Two pink snapdragons are crossed. What ratio of colors do you expect in the offspring?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>3 pink : 1 white</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>1 red : 2 pink : 1 white</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>1 red : 1 white</span></button></li><li><button type="button" class="opt" data-i="3"><span class="l">D</span><span>All pink</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Each pink plant is RW. The square gives RR (red), RW, RW (pink) and WW (white).</div></div><div class="q" data-q="l38-8-c1" data-a="2"><p class="qq"><span class="qn">2.</span> A person is blood type AB. What does that show about the A and B alleles?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>A is dominant over B</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>B is dominant over A</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Both are expressed at once</span></button></li><li><button type="button" class="opt" data-i="3"><span class="l">D</span><span>The person also has an O allele</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Type AB cells carry both markers. Neither allele hides the other, which is codominance.</div></div><div class="q" data-q="l38-8-c2" data-a="3"><p class="qq"><span class="qn">3.</span> Why is red-green color blindness far more common in men than in women?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>The allele is on the Y chromosome</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Women cannot carry the allele</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Men have more genes for vision</span></button></li><li><button type="button" class="opt" data-i="3"><span class="l">D</span><span>Men have only one X, so a single recessive allele shows</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A woman needs the allele on both X chromosomes. A man needs it on his only X.</div></div>
@@ -1619,6 +1144,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>Three Generations</h5><p class="sc">A grandfather has a rare trait. None of his four children have it. Two of his grandsons, born to two different daughters, have it. No granddaughter does.</p><p class="prompt">Is this trait most likely dominant, recessive on a regular chromosome, or recessive on the X chromosome? Give two clues from the pattern.</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>pedigree</dt><dd>a chart that tracks a trait through the generations of a family</dd><dt>carrier</dt><dd>a person who has one copy of a recessive allele and does not show the trait</dd><dt>hemophilia</dt><dd>an inherited condition in which blood does not clot properly</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Two parents do not show a trait, but one of their children does. What must be true of the parents?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> A dominant trait would have shown in a parent.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Both parents are carriers of a recessive allele. The child inherited the recessive allele from each of them.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> In a pedigree, what does a shaded circle mean?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Squares and circles encode sex. Shading encodes the trait.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A female who shows the trait. Circles are females, and shading means the trait is present.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Queen Victoria had no hemophilia, but a son did, and two daughters were carriers. Why could she pass it on without showing it?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The allele sits on the X chromosome.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>She carried the recessive allele on one X, and her other X masked it. A son who received the affected X had no second X, so he had hemophilia.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A grandfather has a rare trait. None of his four children have it, but two grandsons, born to two different daughters, do. No granddaughter does. A student says the trait is dominant. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> A dominant trait should not skip a whole generation of children.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The children who do not show it still passed it on, so it skipped a generation. Affected grandsons through unaffected daughters, and no affected granddaughters, fit a recessive allele on the X chromosome, not a dominant trait.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> A pedigree shows a shaded square whose parents are both unshaded. Why is the trait unlikely to be dominant?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A dominant trait appears in every affected child&#x27;s parent. Two unaffected parents producing an affected child points to a recessive allele both parents carry.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> A counselor tells a couple that one quarter of children from parents like them would inherit a recessive condition. A student says that means their next child is guaranteed to be healthy if the first was affected. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The pedigree and the fraction describe the chance for each child, not a schedule. One affected child does not use up the chance. The chart cannot say what one particular child will inherit.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Hemophilia from Queen Victoria reached royal families in Spain, Germany, and Russia through marriages. Why did the pattern keep showing affected sons and carrier daughters?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>It is a recessive allele on the X. Carrier mothers often look healthy. Sons with the affected X show the disease because they have no second X. Daughters can receive the allele and carry it.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> What do a horizontal line and a vertical line mean on a pedigree?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A horizontal line joins parents. A vertical line leads down to their children.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> A trait appears in a grandfather, his daughter, and her son, in every generation, and every affected person has an affected parent. Is that pattern more like dominant or like recessive?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>More like dominant. Recessive traits can hide in carriers and skip generations. This one does not skip.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> Half-shading or a dot on a pedigree can mark a carrier. Why is that mark useful for a recessive trait?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A carrier has one recessive allele and does not show the trait, but can pass the allele to a child. The mark shows who can transmit it.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> A rare trait shows mostly in males and passes through unaffected mothers. Which chromosome is the allele probably on?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The X chromosome, as a recessive allele. Men show it with one copy. Women can carry it on one X without showing it.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student shades every male square because squares mean the trait. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A square means male, not affected. Shading, not the shape, means the person shows the trait. An unshaded square is a male without the trait.</p></details></li></ol></div>
     <div class="checks" data-lesson="l38-9">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l38-9-c0" data-a="0"><p class="qq"><span class="qn">1.</span> Two parents without a trait have a child with it. What must be true?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Both parents carry a recessive allele</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>The child had a new mutation for certain</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>The trait is on the Y chromosome</span></button></li><li><button type="button" class="opt" data-i="3"><span class="l">D</span><span>The trait is dominant</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> An unseen trait appearing in a child is the mark of a recessive allele carried by both parents.</div></div><div class="q" data-q="l38-9-c1" data-a="1"><p class="qq"><span class="qn">2.</span> In a pedigree, what does a shaded circle mean?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>A male with the trait</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>A female with the trait</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>A carrier of any sex</span></button></li><li><button type="button" class="opt" data-i="3"><span class="l">D</span><span>A person who died</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Circles are female; shading means the person shows the trait.</div></div><div class="q" data-q="l38-9-c2" data-a="2"><p class="qq"><span class="qn">3.</span> Queen Victoria had no hemophilia but passed it to a son. Why?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>She had two affected X chromosomes</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>The allele was on her Y chromosome</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>She carried the recessive allele on one X, masked by her other X</span></button></li><li><button type="button" class="opt" data-i="3"><span class="l">D</span><span>Hemophilia skips every other generation by rule</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> As a carrier she had one normal X. Her son received the affected X and had no second X to mask it.</div></div>
@@ -1639,6 +1165,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look source"><div class="k"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 7h4v6H8.5A2.5 2.5 0 0 0 6 15.5V17H4v-1.5A5.5 5.5 0 0 1 7 10.6V7zm9 0h4v6h-2.5a2.5 2.5 0 0 0-2.5 2.5V17h-2v-1.5a5.5 5.5 0 0 1 3-4.9V7z"/></svg><span data-en="From the source" data-es="De la fuente">From the source</span></div><h5>What the Project Found</h5><blockquote>The National Human Genome Research Institute reports that the Human Genome Project was declared complete in April 2003, that it produced a reference sequence of the roughly 3 billion base pairs of human DNA, and that the number of human genes turned out to be far smaller than many scientists had expected.</blockquote><cite>National Human Genome Research Institute, NIH (paraphrased) (paraphrased)</cite><p class="prompt">Why might scientists have expected many more genes than they found? What does the smaller number suggest about how genes are used?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>genome</dt><dd>the complete set of DNA in an organism</dd><dt>sequence</dt><dd>to read the exact order of bases in a stretch of DNA</dd><dt>Human Genome Project</dt><dd>the international effort, finished in 2003, that read the full human DNA sequence</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> About what fraction of the human genome codes for protein?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The count of protein-coding genes was about 20,000, not 100,000.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>About 1 to 2 percent. Much of the rest helps control when and where genes are turned on.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Two unrelated people compare their genomes. How alike are they, according to the reading?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> All human variety fits in a small leftover share.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>About 99.9 percent identical. The remaining 0.1 percent holds human genetic variety.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> The Human Genome Project finished in April 2003 after 13 years and about 3 billion dollars. A student says a genome still costs billions and takes a decade. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The reading contrasts the project with a test today.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>That cost and time were for the first reference sequence. Today a person&#x27;s genome can be sequenced in a day or two for a few hundred dollars.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Name one medical use of sequencing given in the reading, and one limit a 2008 U.S. law puts on genetic information.</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The law mentions insurers and employers.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Doctors can test for alleles linked to diseases such as cystic fibrosis, sickle cell disease, and many cancers. The 2008 law bars health insurers and most employers from using genetic information to discriminate.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Scientists guessed humans had about 100,000 genes. The count came in near 20,000, similar to a mouse. What does the smaller number suggest about how genes are used?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Fewer genes can still build a complex body if much of the genome controls when and where those genes turn on, rather than each trait needing its own huge pile of new genes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Only about 1 to 2 percent of the genome codes for protein. A student says the other 98 percent is useless leftover. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Much of the noncoding DNA controls when and where genes are turned on. It is not all useless.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A patient&#x27;s genome test finds the alleles that cause cystic fibrosis. How is that a use of sequencing rather than a use of a pedigree alone?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Sequencing reads the actual bases and can confirm the disease alleles. A pedigree can only show who shows or carries a trait in the family pattern.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Any two people are about 99.9 percent identical in DNA. Where does the reading say all human variety fits?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>In the other 0.1 percent.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> A company stores customers&#x27; DNA. The 2008 law blocks health insurers and most employers from genetic discrimination. A student says that law also solves every privacy question about company databases. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The reading says privacy of DNA stored in company databases remains an open issue. The 2008 law does not close that question.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> Some drugs are now matched to a patient&#x27;s genes. Why does that require knowing sequence information?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The useful drug can depend on which alleles the patient carries, and sequencing is how those alleles are read.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> The project produced a reference sequence of roughly 3 billion base pairs. How many protein-coding genes were in that human count, about?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>About 20,000.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student says humans must have far more genes than a mouse because humans are more complex. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The human count is about 20,000 protein-coding genes, similar to a mouse, and fewer than some plants. Complexity is not a simple gene count.</p></details></li></ol></div>
     <div class="checks" data-lesson="l38-10">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l38-10-c0" data-a="3"><p class="qq"><span class="qn">1.</span> About what fraction of the human genome codes for proteins?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>About half</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>About 25 percent</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Nearly all of it</span></button></li><li><button type="button" class="opt" data-i="3"><span class="l">D</span><span>About 1 to 2 percent</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Only a small fraction is protein-coding. Much of the rest regulates genes or has no known function.</div></div><div class="q" data-q="l38-10-c1" data-a="0"><p class="qq"><span class="qn">2.</span> Two unrelated people compare their genomes. How alike are they?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>About 99.9 percent identical</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Completely identical</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>About 50 percent identical</span></button></li><li><button type="button" class="opt" data-i="3"><span class="l">D</span><span>About 90 percent identical</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Human genomes differ by roughly one base in a thousand.</div></div><div class="q" data-q="l38-10-c2" data-a="1"><p class="qq"><span class="qn">3.</span> Which is a use of genome sequencing in medicine?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Curing every disease by reading DNA</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Testing for alleles linked to inherited disease</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Replacing all a patient&#x27;s chromosomes</span></button></li><li><button type="button" class="opt" data-i="3"><span class="l">D</span><span>Making DNA out of protein</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Sequencing reveals which alleles a person carries, which helps diagnose and sometimes guide treatment.</div></div>
@@ -1659,6 +1186,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>Two Kinds of Edit</h5><p class="sc">Patient A, age 20, has sickle cell disease. Doctors remove some of her blood-forming cells, edit them, and put them back. Only her body is changed. Embryo B has the same allele. A lab could edit it before implanting it, so the child and all the child&#x27;s descendants would be free of the disease.</p><p class="prompt">What is the strongest argument for each edit? What is the strongest argument against the second? Who should get to decide?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>CRISPR</dt><dd>a bacterial defense system that scientists adapted to cut DNA at a chosen spot</dd><dt>gene editing</dt><dd>deliberately changing the sequence of DNA in a living cell</dd><dt>Cas9</dt><dd>the protein in the CRISPR system that cuts DNA where a guide RNA directs it</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> What tells Cas9 where to cut, and where did that system originally come from?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Bacteria store pieces of viral DNA in a region with a name.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A guide RNA that matches the target sequence directs Cas9. CRISPR began as a bacterial defense that cuts virus DNA.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> In 2012 Doudna and Charpentier showed Cas9 could be aimed at a chosen sequence. What can scientists supply so the cell&#x27;s repair inserts a new message?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> They shared a Nobel Prize in Chemistry in 2020.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A new piece of DNA to use as a patch. The cell repairs the cut and can copy that supplied sequence into the gap.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A student says editing an embryo and editing a patient&#x27;s blood cells raise the same consent problem because both change DNA. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> One change stops with one body. The other can reach descendants.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Blood-cell edits change one person who can consent. Embryo edits can enter every cell of a person not yet born and be passed to their children, who cannot consent.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> In December 2023 the U.S. Food and Drug Administration approved a sickle cell treatment that edits a patient&#x27;s own blood-forming cells. Why does that fit a one-base disease?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Sickle cell was traced earlier to a single substitution.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Sickle cell comes from one changed base in hemoglobin. Editing the patient&#x27;s blood-forming cells can correct that sequence in the cells that make new blood, without editing an embryo.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> A guide RNA is written to match a drought-tolerance target in a crop gene. What will Cas9 do at that spot?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>It will cut the DNA where the guide RNA matches. Researchers can then use the cell&#x27;s repair, and a supplied patch, to change that sequence.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Illinois plants genetically engineered varieties on more than 90 percent of its corn acres. How is that use of changed DNA different from CRISPR editing of a person&#x27;s embryo?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The corn change is in a crop, for traits such as pest resistance or the drought and disease work the reading mentions. Embryo editing would change a future person and that person&#x27;s descendants.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> In 2018 a scientist in China announced he had edited twin girls before birth. What was the scientific community&#x27;s response, as the reading reports it?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Scientists worldwide condemned the experiment, he was sent to prison, and most countries now ban editing embryos that will be carried to birth.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says CRISPR was invented from nothing in 2012 as a human medicine. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>CRISPR is a bacterial defense against viruses. Doudna and Charpentier showed in 2012 that the bacterial Cas9 system could be aimed at a chosen DNA sequence.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> Patient A has her blood-forming cells edited and returned. Embryo B with the same sickle cell allele could be edited before implantation. Give one strong reason the reading treats these edits differently.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Patient A&#x27;s edit stays in her body. Embryo B&#x27;s edit would be in every cell and could be inherited by children who never consented.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> Who should decide which conditions are diseases worth editing is left open. Why does the reading say the science alone cannot answer it?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The questions include consent, cost, and what counts as a disease rather than a difference. Those are choices about values, not results Cas9 can settle.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> Bacteria store short pieces of viral DNA in the CRISPR region. How does that memory help when the same virus returns?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The bacterium makes an RNA copy of the stored piece. That RNA guides Cas9 to the matching viral DNA, and Cas9 cuts it.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student says a guide RNA cuts the DNA by itself, and Cas9 only labels the cell. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The guide RNA finds the matching sequence. Cas9 is the protein that cuts the DNA at that spot.</p></details></li></ol></div>
     <div class="checks" data-lesson="l38-11">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l38-11-c0" data-a="2"><p class="qq"><span class="qn">1.</span> What tells Cas9 where to cut?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>The number of hydrogen bonds</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>The shape of the chromosome</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>A guide RNA that matches the target sequence</span></button></li><li><button type="button" class="opt" data-i="3"><span class="l">D</span><span>The cell&#x27;s ribosome</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Cas9 follows a guide RNA. Change the guide, and it cuts at a different place.</div></div><div class="q" data-q="l38-11-c1" data-a="3"><p class="qq"><span class="qn">2.</span> Where did the CRISPR system originally come from?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Plant cells that fight insects</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>A synthetic molecule built in 2012</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Human immune cells</span></button></li><li><button type="button" class="opt" data-i="3"><span class="l">D</span><span>A defense system in bacteria against viruses</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Bacteria store pieces of viral DNA and use them to guide Cas9 to cut returning viruses.</div></div><div class="q" data-q="l38-11-c2" data-a="0"><p class="qq"><span class="qn">3.</span> Why do many scientists treat editing an embryo differently from editing a patient&#x27;s blood cells?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Embryo edits are passed on to future generations who cannot consent</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Blood cells have no DNA</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Only embryos have the CRISPR system</span></button></li><li><button type="button" class="opt" data-i="3"><span class="l">D</span><span>Embryo edits do not work</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> An edited embryo carries the change in every cell, including future sperm or eggs, so it is inherited.</div></div>

@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><style id="aog-first-paint">/* AOG-ONE-PAINT-V1 (2026-09-27) — Jimmy: moving between units was "very choppy, makes me sick". The page now shows once, fully built: it waits on its paper colour until the shared scripts and fonts are in (aog-sketch.js adds .aog-ready), and never longer than ~1 s even if a script fails. No fade, no motion. */html{background:#F7F2E6}html[data-theme="dark"]{background:#0A1E33}html:not(.aog-ready) body{visibility:hidden;animation:aogOnePaint 0s linear 1.1s forwards}@keyframes aogOnePaint{to{visibility:visible}}@media print{html:not(.aog-ready) body{visibility:visible;animation:none}}</style><script>/* AOG-LIGHT-START-V1 — Jimmy: "All pages should start in light mode." Light unless this site was switched to dark. */(function(){var h=document.documentElement;if(!h.getAttribute("data-theme"))h.setAttribute("data-theme","light");})();</script>
+<meta charset="utf-8">
+<style id="aog-first-paint">/* AOG-ONE-PAINT-V1 (2026-09-27) — Jimmy: moving between units was "very choppy, makes me sick". The page now shows once, fully built: it waits on its paper colour until the shared scripts and fonts are in (aog-sketch.js adds .aog-ready), and never longer than ~1 s even if a script fails. No fade, no motion. */html{background:#F7F2E6}html[data-theme="dark"]{background:#0A1E33}html:not(.aog-ready) body{visibility:hidden;animation:aogOnePaint 0s linear 1.1s forwards}@keyframes aogOnePaint{to{visibility:visible}}@media print{html:not(.aog-ready) body{visibility:visible;animation:none}}</style><script>/* AOG-LIGHT-START-V1 — Jimmy: "All pages should start in light mode." Light unless this site was switched to dark. */(function(){var h=document.documentElement;if(!h.getAttribute("data-theme"))h.setAttribute("data-theme","light");})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* .30eg: begin in light. Dark only when this device chose it - the stored choice, never the OS setting, decides. Same key as every Interior page. */
 (function(){var t="light";try{if(localStorage.getItem("aog.theme.lightstart.v1")==="1"&&localStorage.getItem("aog.interior.ws.v1.theme")==="dark")t="dark";}catch(e){}document.documentElement.setAttribute("data-theme",t);})();</script>
@@ -209,6 +210,7 @@ a{color:var(--navy-2)}
 .lbtn{min-height:44px; padding:8px 14px; border-radius:999px; border:1px solid var(--rule); background:var(--field); cursor:pointer; font-weight:700; font-size:.88rem; display:inline-flex; align-items:center; gap:8px}
 .lbtn svg{width:16px; height:16px}
 .lbtn[aria-pressed="true"]{background:var(--navy); color:var(--on-navy); border-color:var(--navy)}
+.lbtn.try{color:inherit; text-decoration:none}
 :root[data-theme="dark"] .lbtn[aria-pressed="true"]{background:var(--gold); color:#12161C; border-color:var(--gold)}
 
 /* the look panel: a source on parchment, a bar chart, a scenario */
@@ -236,6 +238,16 @@ a{color:var(--navy-2)}
 .chart line.ax{stroke:var(--rule); stroke-width:1}
 
 /* checks */
+.gradual{grid-column:1/-1; margin-top:4px; padding:4px 2px 2px; border-top:1px solid var(--rule-soft)}
+.gradual .k{font:700 .7rem var(--sans); letter-spacing:.18em; text-transform:uppercase; color:var(--navy-2); margin:12px 0 6px}
+.gradual .ido-note{margin:0 0 4px; font-size:.95rem; color:var(--ink-soft)}
+.plist{margin:.2em 0 .4em; padding-left:1.3em}
+.pitem{margin:0 0 .75em}
+.pitem .pq{margin:0}
+.phint{margin:.2em 0 0; font-size:.92rem; color:var(--ink-soft)}
+.pans{margin-top:.2em}
+.pans summary{cursor:pointer; font:700 .82rem var(--sans); color:var(--navy-2)}
+.pans p{margin:.25em 0 0}
 .checks{margin-top:14px; padding:12px 14px 6px; border-top:1px solid var(--rule-soft); grid-column:1/-1}
 .checks .k{font:700 .7rem var(--sans); letter-spacing:.18em; text-transform:uppercase; color:var(--navy-2); margin-bottom:8px; display:flex; justify-content:space-between; gap:8px; align-items:center}
 .checks .score{font:800 .9rem var(--cond); letter-spacing:.06em; color:var(--good); min-width:3ch; text-align:right}
@@ -402,7 +414,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 
 
 </style>
-<style id="aog-pencil-veil">.spread .scene .pencil-veil{position:absolute;inset:0;display:block;pointer-events:none;background:linear-gradient(90deg,rgba(10,30,51,.93) 0%,rgba(10,30,51,.86) 28%,rgba(10,30,51,.6) 42%,rgba(10,30,51,.22) 53%,rgba(10,30,51,0) 61%),linear-gradient(180deg,rgba(10,30,51,0) 42%,rgba(10,30,51,.86) 78%,rgba(10,30,51,.95) 100%)}@media (max-width:720px){.spread .scene .pencil-veil{background:linear-gradient(180deg,rgba(10,30,51,.06) 0%,rgba(10,30,51,.16) 22%,rgba(10,30,51,.76) 35%,rgba(10,30,51,.93) 44%,rgba(10,30,51,.97) 100%)}}</style></head>
+</head>
 <body>
 <script src="/aog-topbar.js"></script>
 <script src="/aog-grace.js" defer></script>
@@ -424,11 +436,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <div class="jump no-print"><label><span data-en="Jump to another unit" data-es="Ir a otra unidad">Jump to another unit</span>
 <select id="jumpSel">
 <optgroup label="Social Studies · Grades K–2">
-<option value="social-studies-course.html">Social Studies · Course contents</option>
-<option value="ssc-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Me, My Family, My School</option>
-<option value="ssc-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Our Community</option>
-<option value="ssc-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Maps and Places</option>
-<option value="ssc-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Then and Now, and Our Country</option>
 <option value="s7-me-family-class.html">Me, My Family, My Class</option>
 <option value="s8-rules-fair-choices.html">Rules and Fair Choices</option>
 <option value="s9-maps-where-things-are.html">Maps: Where Things Are</option>
@@ -437,12 +444,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="s12-symbols-stories.html">Symbols and Stories of Our Country</option>
 </optgroup>
 <optgroup label="Social Studies · Grades 3–5">
-<option value="social-studies-course.html">Social Studies · Course contents</option>
-<option value="ssc-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Illinois: Land and People</option>
-<option value="ssc-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · The First Peoples of North America</option>
-<option value="ssc-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Colonies to a New Nation</option>
-<option value="ssc-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Government: Local, State, National</option>
-<option value="ssc-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Money, Markets and Regions</option>
 <option value="s1-government.html">Government: Local, State, National</option>
 <option value="s2-communities-illinois.html">Communities and Illinois</option>
 <option value="s3-first-peoples.html">The First Peoples</option>
@@ -451,23 +452,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="s6-maps-us-regions.html">Maps and Regions of the United States</option>
 </optgroup>
 <optgroup label="Social Studies · Grades 6–8">
-<option value="social-studies-course.html">Social Studies · Course contents</option>
-<option value="ssc-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The First Civilizations</option>
-<option value="ssc-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Classical Worlds</option>
-<option value="ssc-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Faiths, Empires and Exchange</option>
-<option value="ssc-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Geography of the World</option>
-<option value="ssc-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Citizens of Illinois</option>
-<option value="us-history.html">U.S. History · Course contents</option>
-<option value="ush-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Early Encounters</option>
-<option value="ush-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · English Settlement</option>
-<option value="ush-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · A New Nation</option>
-<option value="ush-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · The Early Republic</option>
-<option value="ush-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Pushing National Boundaries</option>
-<option value="ush-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Civil War and Reconstruction</option>
-<option value="ush-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · America on the Move</option>
-<option value="ush-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Twentieth-Century Crises</option>
-<option value="ush-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Postwar America</option>
-<option value="ush-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · America in a Changing World</option>
 <option value="b9-new-nation.html">A More Perfect Union</option>
 <option value="b9-new-nation.html?mod=founding">&nbsp;&nbsp;&nbsp;&nbsp;The Founding · 1776–1791</option>
 <option value="b9-new-nation.html?mod=branches">&nbsp;&nbsp;&nbsp;&nbsp;Civics · The Three Branches</option>
@@ -478,24 +462,12 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="s15-reconstruction-to-present.html">Reconstruction to the Present</option>
 </optgroup>
 <optgroup label="Social Studies · Grades 9–10">
-<option value="social-studies-course.html">Social Studies · Course contents</option>
-<option value="ssc-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · World History: Empires and Exchange</option>
-<option value="ssc-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Revolutions and the Modern World</option>
-<option value="ssc-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · The Twentieth-Century World</option>
-<option value="ssc-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Human Geography</option>
-<option value="ssc-u19.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 19 · Civics: Rights, Power and Participation</option>
 <option value="s16-empires-and-exchange.html">Empires and Exchange</option>
 <option value="s17-revolutions-modern-world.html">Revolutions and the Modern World</option>
 <option value="s18-human-geography.html">Human Geography</option>
 <option value="s19-civics-rights-power.html">Civics: Rights, Power and Participation</option>
 </optgroup>
 <optgroup label="Social Studies · Grades 11–12">
-<option value="social-studies-course.html">Social Studies · Course contents</option>
-<option value="ssc-u20.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 20 · U.S. History: Industry to the Progressive Era</option>
-<option value="ssc-u21.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 21 · U.S. History: World Wars and the Cold War</option>
-<option value="ssc-u22.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 22 · U.S. History: Civil Rights to Today</option>
-<option value="ssc-u23.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 23 · Government and Economics</option>
-<option value="ssc-u24.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 24 · Capstone: Inquiry from the Sources</option>
 <option value="s20-industry-progressive-era.html">Industry to the Progressive Era</option>
 <option value="s21-world-wars-cold-war.html">The World Wars and the Cold War</option>
 <option value="s22-civil-rights-to-today.html">Civil Rights to Today</option>
@@ -514,12 +486,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="religions-hub.html">All of World Religions — every band</option>
 </optgroup>
 <optgroup label="Math · Grades K–2">
-<option value="math-course.html">Math · Course contents</option>
-<option value="mth-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Counting and Numbers</option>
-<option value="mth-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Adding and Subtracting</option>
-<option value="mth-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Place Value to 1,000</option>
-<option value="mth-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Measuring, Time and Money</option>
-<option value="mth-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Shapes and Equal Shares</option>
 <option value="m15-counting-how-many.html">Counting and how many</option>
 <option value="m16-add-subtract-within-20.html">Adding and subtracting within 20</option>
 <option value="m17-tens-ones-hundreds.html">Tens and ones, then hundreds</option>
@@ -528,13 +494,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="m20-shapes-equal-shares.html">Shapes and equal shares</option>
 </optgroup>
 <optgroup label="Math · Grades 3–5">
-<option value="math-course.html">Math · Course contents</option>
-<option value="mth-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Multiplication and Division</option>
-<option value="mth-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Place Value and Multi-Digit Arithmetic</option>
-<option value="mth-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Fractions</option>
-<option value="mth-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Decimals</option>
-<option value="mth-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Measurement and Data</option>
-<option value="mth-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Geometry and the Coordinate Plane</option>
 <option value="m21-multiplication-division-meaning.html">Multiplication and division: what they mean</option>
 <option value="m22-multi-digit-multiplication.html">Multi-digit multiplication</option>
 <option value="m23-fractions-add-subtract-multiply.html">Fractions: add, subtract, multiply</option>
@@ -543,13 +502,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="m26-geometry-coordinate-plane.html">Geometry and the coordinate plane</option>
 </optgroup>
 <optgroup label="Math · Grades 6–8">
-<option value="math-course.html">Math · Course contents</option>
-<option value="mth-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Ratios, Rates and Proportions</option>
-<option value="mth-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · The Number System</option>
-<option value="mth-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Expressions, Equations and Inequalities</option>
-<option value="mth-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Functions and Linear Equations</option>
-<option value="mth-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Geometry</option>
-<option value="mth-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Statistics and Probability</option>
 <option value="interior-math.html">The 7th-grade year, month by month</option>
 <option value="concepts-and-data.html">Number Concepts &amp; Data</option>
 <option value="b10-interior-math.html">The Fall Skills</option>
@@ -582,12 +534,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="m37-pythagorean-theorem.html">The Pythagorean theorem</option>
 </optgroup>
 <optgroup label="Math · Grades 9–10">
-<option value="math-course.html">Math · Course contents</option>
-<option value="mth-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Algebra I: Linear Equations, Functions and Systems</option>
-<option value="mth-u19.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 19 · Algebra I: Exponents, Polynomials and Quadratics</option>
-<option value="mth-u20.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 20 · Geometry: Reasoning, Congruence and Triangles</option>
-<option value="mth-u21.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 21 · Geometry: Similarity, Trigonometry and Circles</option>
-<option value="mth-u22.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 22 · Statistics in Algebra I</option>
 <option value="m38-alg1-linear-equations-inequalities.html">Algebra I: linear equations and inequalities</option>
 <option value="m39-alg1-functions-linear-models.html">Algebra I: functions and linear models</option>
 <option value="m40-alg1-systems.html">Algebra I: systems</option>
@@ -598,12 +544,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="m45-geo-circles-area-volume.html">Geometry: circles, area and volume</option>
 </optgroup>
 <optgroup label="Math · Grades 11–12">
-<option value="math-course.html">Math · Course contents</option>
-<option value="mth-u23.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 23 · Algebra II: Polynomial, Rational and Radical Functions</option>
-<option value="mth-u24.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 24 · Algebra II: Exponential, Logarithmic and Trigonometric Functions</option>
-<option value="mth-u25.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 25 · Sequences, Series and Modeling</option>
-<option value="mth-u26.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 26 · Statistics: From a Sample to a Claim</option>
-<option value="mth-u27.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 27 · Financial Math and Capstone</option>
 <option value="m46-alg2-polynomial-rational.html">Algebra II: polynomial and rational functions</option>
 <option value="m47-alg2-exponential-logarithmic.html">Algebra II: exponential and logarithmic functions</option>
 <option value="m48-trigonometric-functions.html">Trigonometric functions</option>
@@ -692,52 +632,24 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="b43-capstone-evidence.html">Capstone: Argue From Evidence</option>
 </optgroup>
 <optgroup label="Economics · Grades K–2">
-<option value="economics-course.html">Economics · Course contents</option>
-<option value="eco-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Wants, Needs and Choices</option>
-<option value="eco-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Money, Saving and Spending</option>
-<option value="eco-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Workers, Makers and Markets</option>
 </optgroup>
 <optgroup label="Economics · Grades 3–5">
-<option value="economics-course.html">Economics · Course contents</option>
-<option value="eco-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Scarcity and the Choices People Make</option>
-<option value="eco-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Markets, Prices and Money</option>
-<option value="eco-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Trade, Government and the Community</option>
 </optgroup>
 <optgroup label="Economics · Grades 6–8">
-<option value="economics-course.html">Economics · Course contents</option>
-<option value="eco-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · The Economic Way of Thinking</option>
-<option value="eco-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Markets in Action</option>
-<option value="eco-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Personal Finance</option>
-<option value="eco-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The Nation and the World</option>
 </optgroup>
 <optgroup label="Economics · Grades 9–10">
-<option value="economics-course.html">Economics · Course contents</option>
-<option value="eco-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Scarcity, Choice and Opportunity Cost</option>
-<option value="eco-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Supply, Demand and the Market</option>
-<option value="eco-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Prices, Controls and Market Failure</option>
-<option value="eco-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Competition, Firms and Market Structure</option>
 <option value="ec1-scarcity-and-choice.html">Scarcity, Choice and Opportunity Cost</option>
 <option value="ec2-supply-and-demand.html">Supply, Demand and the Market</option>
 <option value="ec3-prices-and-market-failure.html">Prices, Controls and Market Failure</option>
 <option value="ec4-competition-and-firms.html">Competition, Firms and Market Structure</option>
 </optgroup>
 <optgroup label="Economics · Grades 11–12">
-<option value="economics-course.html">Economics · Course contents</option>
-<option value="eco-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Measuring the Economy</option>
-<option value="eco-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · The Business Cycle and Fiscal Policy</option>
-<option value="eco-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Money, Banking and the Federal Reserve</option>
-<option value="eco-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Trade, Taxes and the World Economy</option>
 <option value="ec5-measuring-the-economy.html">Measuring the Economy</option>
 <option value="ec6-business-cycle-and-fiscal.html">The Business Cycle and Fiscal Policy</option>
 <option value="ec7-money-banking-and-the-fed.html">Money, Banking and the Federal Reserve</option>
 <option value="ec8-trade-taxes-and-the-world.html">Trade, Taxes and the World Economy</option>
 </optgroup>
 <optgroup label="English · Grades K–2">
-<option value="english-course.html">English · Course contents</option>
-<option value="ela-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Sounds and Letters</option>
-<option value="ela-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Words and Sentences</option>
-<option value="ela-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Stories and True Books</option>
-<option value="ela-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Writing and Telling</option>
 <option value="e1-sounds-and-letters.html">Sounds and Letters</option>
 <option value="e2-sight-words.html">Words You Know by Sight</option>
 <option value="e3-a-whole-thought.html">A Sentence Is a Whole Thought</option>
@@ -746,12 +658,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="e6-true-books-story-books.html">True Books and Story Books</option>
 </optgroup>
 <optgroup label="English · Grades 3–5">
-<option value="english-course.html">English · Course contents</option>
-<option value="ela-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Word Power</option>
-<option value="ela-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Reading Stories</option>
-<option value="ela-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Reading to Learn</option>
-<option value="ela-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Writing</option>
-<option value="ela-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Grammar, Speaking and Listening</option>
 <option value="e7-word-parts.html">Word Parts: Prefixes, Suffixes, Roots</option>
 <option value="e8-context-clues.html">Context Clues</option>
 <option value="e9-main-idea.html">Main Idea and Details</option>
@@ -760,22 +666,10 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="e12-the-paragraph.html">The Paragraph: a Claim and Reasons</option>
 </optgroup>
 <optgroup label="English · Grades 6–8">
-<option value="english-course.html">English · Course contents</option>
-<option value="ela-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The Novel</option>
-<option value="ela-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Nonfiction and Argument</option>
-<option value="ela-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Words: Stems and Meaning</option>
-<option value="ela-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Grammar and Style</option>
-<option value="ela-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Writing Across Forms</option>
 <option value="n1-the-outsiders.html">The Outsiders (novel study)</option>
 <option value="b11-grammar.html">Grammar · 16 Modules</option>
 </optgroup>
 <optgroup label="English · Grades 9–10">
-<option value="english-course.html">English · Course contents</option>
-<option value="ela-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Literature: Close Reading</option>
-<option value="ela-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · The Language of Persuasion</option>
-<option value="ela-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Words and Structure</option>
-<option value="ela-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Grammar for Writers</option>
-<option value="ela-u19.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 19 · Research and Writing</option>
 <option value="e13-clues-and-word-parts.html">Context Clues and Word Parts</option>
 <option value="e14-figurative-language.html">Figurative Language</option>
 <option value="e15-tone-and-voice.html">Tone and Voice</option>
@@ -784,12 +678,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="e18-clauses-parallel-usage.html">Clauses, Parallel Structure and Usage</option>
 </optgroup>
 <optgroup label="English · Grades 11–12">
-<option value="english-course.html">English · Course contents</option>
-<option value="ela-u20.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 20 · Literary Devices and American Voices</option>
-<option value="ela-u21.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 21 · Diction, Syntax and Style</option>
-<option value="ela-u22.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 22 · Reasoning and Argument</option>
-<option value="ela-u23.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 23 · Advanced Grammar and Usage</option>
-<option value="ela-u24.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 24 · Capstone: Research, Cite, Defend</option>
 <option value="e19-literary-devices.html">Literary Devices</option>
 <option value="e20-diction-and-syntax.html">Diction and Syntax</option>
 <option value="e21-reasoning-and-fallacies.html">Reasoning and Fallacies</option>
@@ -798,144 +686,72 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="e24-capstone.html">Capstone — Research, Cite, Defend</option>
 </optgroup>
 <optgroup label="Spanish · Grades K–2">
-<option value="spanish-course.html">Spanish · Course contents</option>
-<option value="spa-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Sounds of Spanish</option>
-<option value="spa-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Colors and Numbers</option>
-<option value="spa-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · El and La: Naming Things</option>
-<option value="spa-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · One and Many, Big and Little</option>
 <option value="sp13-five-vowels.html">Five Vowels That Never Change</option>
 <option value="sp14-colors-numbers.html">Colors and Counting to Twenty</option>
 <option value="sp15-el-and-la.html">El and La — Naming What Is Here</option>
 <option value="sp16-one-and-many.html">One and Many, Big and Little</option>
 </optgroup>
 <optgroup label="Spanish · Grades 3–5">
-<option value="spanish-course.html">Spanish · Course contents</option>
-<option value="spa-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · A Whole Thought in Spanish</option>
-<option value="spa-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Soy and Estoy</option>
-<option value="spa-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Who, Where, When, Why</option>
-<option value="spa-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · First, Then, Last: Telling a Day</option>
 <option value="sp17-whole-thought.html">A Whole Thought in Spanish</option>
 <option value="sp18-soy-estoy.html">Soy and Estoy — Who I Am, How I Am</option>
 <option value="sp19-who-where-when.html">Who, Where, When, Why</option>
 <option value="sp20-first-then-last.html">First, Then, Last — Telling a Day</option>
 </optgroup>
 <optgroup label="Spanish · Grades 6–8">
-<option value="spanish-course.html">Spanish · Course contents</option>
-<option value="spa-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Greetings and Introductions</option>
-<option value="spa-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Numbers, Time and Dates</option>
-<option value="spa-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · The Classroom: Nouns and Articles</option>
-<option value="spa-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Ser, Estar and Describing People</option>
 <option value="sp1-greetings.html">Greetings and Introductions</option>
 <option value="sp2-numbers-time.html">Numbers, Time and Dates</option>
 <option value="sp3-classroom-nouns.html">The Classroom — Nouns and Articles</option>
 <option value="sp4-ser-estar.html">Ser, Estar and Describing People</option>
 </optgroup>
 <optgroup label="Spanish · Grades 9–10">
-<option value="spanish-course.html">Spanish · Course contents</option>
-<option value="spa-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · The Present Tense</option>
-<option value="spa-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Tener, Gustar and Stem Changes</option>
-<option value="spa-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · The Preterite: What Happened</option>
-<option value="spa-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · The Imperfect and Telling a Story</option>
 <option value="sp5-present-tense.html">The Present Tense</option>
 <option value="sp6-tener-gustar.html">Tener, Gustar and Stem Changes</option>
 <option value="sp7-preterite.html">The Preterite</option>
 <option value="sp8-imperfect.html">The Imperfect and Telling a Story</option>
 </optgroup>
 <optgroup label="Spanish · Grades 11–12">
-<option value="spanish-course.html">Spanish · Course contents</option>
-<option value="spa-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Pronouns, Reflexives and Commands</option>
-<option value="spa-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · The Subjunctive</option>
-<option value="spa-u19.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 19 · The Spanish-Speaking World and Register</option>
-<option value="spa-u20.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 20 · Capstone: Present and Defend</option>
 <option value="sp9-pronouns-commands.html">Pronouns, Reflexives and Commands</option>
 <option value="sp10-subjunctive.html">The Subjunctive</option>
 <option value="sp11-world-register.html">The Spanish-Speaking World and Register</option>
 <option value="sp12-capstone.html">Capstone — Present and Defend</option>
 </optgroup>
 <optgroup label="Family &amp; Consumer Sciences · Grades K–2">
-<option value="facs-course.html">FACS · Course contents</option>
-<option value="fcs-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Clean Hands</option>
-<option value="fcs-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Hot, Cold and Sharp</option>
-<option value="fcs-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Everyday Food and Sometimes Food</option>
-<option value="fcs-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · A Job Done to the End</option>
 <option value="fc13-clean-hands.html">Clean Hands</option>
 <option value="fc14-hot-cold-sharp.html">Hot, Cold and Sharp</option>
 <option value="fc15-everyday-sometimes.html">Everyday Food and Sometimes Food</option>
 <option value="fc16-job-to-the-end.html">A Job Done to the End</option>
 </optgroup>
 <optgroup label="Family &amp; Consumer Sciences · Grades 3–5">
-<option value="facs-course.html">FACS · Course contents</option>
-<option value="fcs-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Measure It Right</option>
-<option value="fcs-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · The Needle and the Button</option>
-<option value="fcs-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Money and Choices</option>
-<option value="fcs-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Plan It, Cook It, Clean It Up</option>
 <option value="fc17-measure-it-right.html">Measure It Right</option>
 <option value="fc18-needle-and-button.html">The Needle and the Button</option>
 <option value="fc19-money-and-choices.html">Money and Choices</option>
 <option value="fc20-plan-cook-clean.html">Plan It, Cook It, Clean It Up</option>
 </optgroup>
 <optgroup label="Family &amp; Consumer Sciences · Grades 6–8">
-<option value="facs-course.html">FACS · Course contents</option>
-<option value="fcs-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Kitchen Safety and Sanitation</option>
-<option value="fcs-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Knife Skills</option>
-<option value="fcs-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Measuring and Reading a Recipe</option>
-<option value="fcs-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Hand Sewing</option>
 <option value="fc1-kitchen-safety.html">Kitchen Safety and Sanitation</option>
 <option value="fc2-knife-skills.html">Knife Skills</option>
 <option value="fc3-measuring-recipes.html">Measuring and Reading a Recipe</option>
 <option value="fc4-hand-sewing.html">Hand Sewing</option>
 </optgroup>
 <optgroup label="Family &amp; Consumer Sciences · Grades 9–10">
-<option value="facs-course.html">FACS · Course contents</option>
-<option value="fcs-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · The Sewing Machine</option>
-<option value="fcs-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Fabric, Fibers and Patterns</option>
-<option value="fcs-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Cooking Methods and Heat</option>
-<option value="fcs-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Nutrition and Meal Planning</option>
 <option value="fc5-sewing-machine.html">The Sewing Machine</option>
 <option value="fc6-fabric-patterns.html">Fabric, Fibers and Patterns</option>
 <option value="fc7-cooking-methods.html">Cooking Methods and Heat</option>
 <option value="fc8-nutrition.html">Nutrition and Meal Planning</option>
 </optgroup>
 <optgroup label="Family &amp; Consumer Sciences · Grades 11–12">
-<option value="facs-course.html">FACS · Course contents</option>
-<option value="fcs-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Food Science: What Happens When You Cook</option>
-<option value="fcs-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Child Development and Care</option>
-<option value="fcs-u19.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 19 · Independent Living and Money</option>
-<option value="fcs-u20.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 20 · Capstone: Plan, Cost, Produce</option>
 <option value="fc9-food-science.html">Food Science</option>
 <option value="fc10-child-development.html">Child Development and Care</option>
 <option value="fc11-independent-living.html">Independent Living and Money</option>
 <option value="fc12-capstone.html">Capstone — Plan, Cost, Produce</option>
 </optgroup>
 <optgroup label="World Religions · Grades K–2">
-<option value="religions-course.html">World Religions · Course contents</option>
-<option value="rel-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Families and Their Special Days</option>
-<option value="rel-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Stories People Keep</option>
-<option value="rel-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Being Kind, Being Fair</option>
 </optgroup>
 <optgroup label="World Religions · Grades 3–5">
-<option value="religions-course.html">World Religions · Course contents</option>
-<option value="rel-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · What Is a Religion?</option>
-<option value="rel-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Judaism, Christianity and Islam</option>
-<option value="rel-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Traditions of India and East Asia</option>
-<option value="rel-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Religion in Our Community</option>
 </optgroup>
 <optgroup label="World Religions · Grades 6–8">
-<option value="religions-course.html">World Religions · Course contents</option>
-<option value="rel-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Studying Religion Like a Historian</option>
-<option value="rel-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Judaism and Christianity in History</option>
-<option value="rel-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Islam in History</option>
-<option value="rel-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · South and East Asian Traditions</option>
-<option value="rel-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Traditions Without One Book, and Religion Today</option>
 </optgroup>
 <optgroup label="World Religions · Grades 9–10">
-<option value="religions-course.html">World Religions · Course contents</option>
-<option value="rel-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · How to Read a Sacred Text</option>
-<option value="rel-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · The Biblical Lens I: The Hebrew Bible</option>
-<option value="rel-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · The Biblical Lens II: The New Testament</option>
-<option value="rel-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Judaism: Torah, Talmud and a People</option>
-<option value="rel-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Islam: The Qur'an and the Five Pillars</option>
-<option value="rel-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Hinduism: Dharma, Karma and the Gita</option>
 <option value="r1-reading-sacred-texts.html">How to Read a Sacred Text</option>
 <option value="r2-hebrew-bible.html">The Hebrew Bible</option>
 <option value="r3-new-testament.html">The New Testament</option>
@@ -944,13 +760,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="r6-hinduism.html">Hinduism</option>
 </optgroup>
 <optgroup label="World Religions · Grades 11–12">
-<option value="religions-course.html">World Religions · Course contents</option>
-<option value="rel-u19.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 19 · Buddhism: The Four Noble Truths</option>
-<option value="rel-u20.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 20 · Confucianism and Daoism</option>
-<option value="rel-u21.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 21 · Sikhism, Jainism, and the Traditions of Africa and the Americas</option>
-<option value="rel-u22.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 22 · Religion and the World</option>
-<option value="rel-u23.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 23 · One Question, Many Lenses</option>
-<option value="rel-u24.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 24 · Capstone: The Sources Speak</option>
 <option value="r7-buddhism.html">Buddhism</option>
 <option value="r8-confucianism-daoism.html">Confucianism and Daoism</option>
 <option value="r9-sikhism-jainism-africa-americas.html">Sikhism, Jainism, Africa and the Americas</option>
@@ -959,464 +768,178 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="r12-capstone.html">Capstone</option>
 </optgroup>
 <optgroup label="The Bible · Grades K–2">
-<option value="bible-course.html">The Bible · Course contents</option>
-<option value="bib-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Beginnings</option>
-<option value="bib-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Abraham's Family</option>
-<option value="bib-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Moses and the Way Out</option>
-<option value="bib-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Kings, Prophets and a Teacher</option>
 </optgroup>
 <optgroup label="The Bible · Grades 3–5">
-<option value="bible-course.html">The Bible · Course contents</option>
-<option value="bib-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · What the Bible Is</option>
-<option value="bib-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · The Land, the Judges and the Kings</option>
-<option value="bib-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Prophets, Exile and Return</option>
-<option value="bib-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · The New Testament Story</option>
 </optgroup>
 <optgroup label="The Bible · Grades 6–8">
-<option value="bible-course.html">The Bible · Course contents</option>
-<option value="bib-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Genres and How to Read Them</option>
-<option value="bib-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The Pentateuch as Literature and History</option>
-<option value="bib-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · The History Books and the Ancient Near East</option>
-<option value="bib-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Poetry and Wisdom</option>
-<option value="bib-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · The New Testament in Its World</option>
 </optgroup>
 <optgroup label="The Bible · Grades 9–10">
-<option value="bible-course.html">The Bible · Course contents</option>
-<option value="bib-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Close Reading the Torah</option>
-<option value="bib-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Prophets and Poets Close Up</option>
-<option value="bib-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Reading the Gospels Closely</option>
 </optgroup>
 <optgroup label="The Bible · Grades 11–12">
-<option value="bible-course.html">The Bible · Course contents</option>
-<option value="bib-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Paul, Interpretation and the Making of the Canon</option>
-<option value="bib-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · The Bible in Culture and Capstone</option>
 </optgroup>
 <optgroup label="The Hebrew Bible · Grades K–2">
-<option value="hebrew-bible-course.html">The Hebrew Bible · Course contents</option>
-<option value="heb-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · In the Beginning</option>
-<option value="heb-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Abraham, Sarah and Their Family</option>
-<option value="heb-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Moses and the Torah</option>
 </optgroup>
 <optgroup label="The Hebrew Bible · Grades 3–5">
-<option value="hebrew-bible-course.html">The Hebrew Bible · Course contents</option>
-<option value="heb-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · What the Tanakh Is</option>
-<option value="heb-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Into the Land</option>
-<option value="heb-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Kings and Prophets</option>
-<option value="heb-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Songs, Sayings and Scrolls</option>
 </optgroup>
 <optgroup label="The Hebrew Bible · Grades 6–8">
-<option value="hebrew-bible-course.html">The Hebrew Bible · Course contents</option>
-<option value="heb-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · The Shape of the Tanakh</option>
-<option value="heb-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Torah: Genesis and Exodus</option>
-<option value="heb-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Torah: Leviticus to Deuteronomy, and the Former Prophets</option>
-<option value="heb-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · The Latter Prophets and the Writings</option>
 </optgroup>
 <optgroup label="The Hebrew Bible · Grades 9–10">
-<option value="hebrew-bible-course.html">The Hebrew Bible · Course contents</option>
-<option value="heb-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Close Reading Genesis</option>
-<option value="heb-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Law, Covenant and the Prophetic Voice</option>
-<option value="heb-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Poetry, Wisdom and the Scroll of Esther</option>
 </optgroup>
 <optgroup label="The Hebrew Bible · Grades 11–12">
-<option value="hebrew-bible-course.html">The Hebrew Bible · Course contents</option>
-<option value="heb-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Text, Transmission and Translation</option>
-<option value="heb-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Interpretation Across the Centuries</option>
-<option value="heb-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · The Tanakh in Jewish Life and Capstone</option>
 </optgroup>
 <optgroup label="The Qur’an · Grades K–2">
-<option value="quran-course.html">The Qur’an · Course contents</option>
-<option value="qur-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · A Book Called the Qur'an</option>
-<option value="qur-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Muhammad and the First Words</option>
-<option value="qur-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Words Muslims Say Every Day</option>
 </optgroup>
 <optgroup label="The Qur’an · Grades 3–5">
-<option value="quran-course.html">The Qur’an · Course contents</option>
-<option value="qur-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · The Shape of the Qur'an</option>
-<option value="qur-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · The Life of the Prophet as Context</option>
-<option value="qur-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Prophets in the Qur'an</option>
-<option value="qur-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · What the Qur'an Teaches</option>
 </optgroup>
 <optgroup label="The Qur’an · Grades 6–8">
-<option value="quran-course.html">The Qur’an · Course contents</option>
-<option value="qur-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Structure, Style and Recitation</option>
-<option value="qur-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Seerah: Mecca, Medina and the Occasions of Revelation</option>
-<option value="qur-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Major Themes</option>
-<option value="qur-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Reading with the Tradition</option>
 </optgroup>
 <optgroup label="The Qur’an · Grades 9–10">
-<option value="quran-course.html">The Qur’an · Course contents</option>
-<option value="qur-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Close Reading Meccan Surahs</option>
-<option value="qur-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Close Reading Medinan Surahs</option>
-<option value="qur-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · The Qur'an and the Bible</option>
 </optgroup>
 <optgroup label="The Qur’an · Grades 11–12">
-<option value="quran-course.html">The Qur’an · Course contents</option>
-<option value="qur-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Interpretation: Classical and Modern</option>
-<option value="qur-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Law, Ethics and Society</option>
-<option value="qur-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Recitation as Art, and Capstone</option>
 </optgroup>
 <optgroup label="The Talmud · Grades K–2">
-<option value="talmud-course.html">The Talmud · Course contents</option>
-<option value="tal-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · A Very Big Book of Questions</option>
-<option value="tal-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Rabbis Who Told Stories</option>
-<option value="tal-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Learning Together</option>
 </optgroup>
 <optgroup label="The Talmud · Grades 3–5">
-<option value="talmud-course.html">The Talmud · Course contents</option>
-<option value="tal-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · From Sinai to the Mishnah</option>
-<option value="tal-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · The Gemara and the Two Talmuds</option>
-<option value="tal-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Famous Stories from the Talmud</option>
-<option value="tal-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Fair and Kind: Talmud in Everyday Life</option>
 </optgroup>
 <optgroup label="The Talmud · Grades 6–8">
-<option value="talmud-course.html">The Talmud · Course contents</option>
-<option value="tal-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · How a Page Is Read</option>
-<option value="tal-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · The Rabbis and Their World</option>
-<option value="tal-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Sugyot in Paraphrase I: Time and Damages</option>
-<option value="tal-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Sugyot in Paraphrase II: Argument and Mercy</option>
 </optgroup>
 <optgroup label="The Talmud · Grades 9–10">
-<option value="talmud-course.html">The Talmud · Course contents</option>
-<option value="tal-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Reading Real Passages: Berakhot and Shabbat</option>
-<option value="tal-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Reading Real Passages: Bava Metzia and Sanhedrin</option>
-<option value="tal-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Law and Story Together</option>
 </optgroup>
 <optgroup label="The Talmud · Grades 11–12">
-<option value="talmud-course.html">The Talmud · Course contents</option>
-<option value="tal-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Talmudic Reasoning and Halakhah</option>
-<option value="tal-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · The Talmud in History</option>
-<option value="tal-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Great Debates and Capstone</option>
 </optgroup>
 <optgroup label="Chinese Classics · Grades K–2">
-<option value="chinese-classics-course.html">Chinese Classics · Course contents</option>
-<option value="chn-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Stories of Confucius</option>
-<option value="chn-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Stories of Laozi and Zhuangzi</option>
-<option value="chn-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Family, Friends and Harmony</option>
 </optgroup>
 <optgroup label="Chinese Classics · Grades 3–5">
-<option value="chinese-classics-course.html">Chinese Classics · Course contents</option>
-<option value="chn-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · What the Classics Are</option>
-<option value="chn-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Key Teachings of Confucius</option>
-<option value="chn-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Key Teachings of the Dao</option>
-<option value="chn-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Festivals and Everyday Life</option>
 </optgroup>
 <optgroup label="Chinese Classics · Grades 6–8">
-<option value="chinese-classics-course.html">Chinese Classics · Course contents</option>
-<option value="chn-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · The Age of Philosophers</option>
-<option value="chn-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · The Confucian Classics</option>
-<option value="chn-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The Daoist Texts</option>
-<option value="chn-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · The Classics Through History</option>
 </optgroup>
 <optgroup label="Chinese Classics · Grades 9–10">
-<option value="chinese-classics-course.html">Chinese Classics · Course contents</option>
-<option value="chn-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Close Reading the Analects</option>
-<option value="chn-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Close Reading the Daodejing</option>
-<option value="chn-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Mencius and Zhuangzi Close Up</option>
 </optgroup>
 <optgroup label="Chinese Classics · Grades 11–12">
-<option value="chinese-classics-course.html">Chinese Classics · Course contents</option>
-<option value="chn-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Interpreters Across the Centuries</option>
-<option value="chn-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Comparison and Debate</option>
-<option value="chn-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · The Classics Today, and Capstone</option>
 </optgroup>
 <optgroup label="Hindu Texts · Grades K–2">
-<option value="hindu-texts-course.html">Hindu Texts · Course contents</option>
-<option value="hin-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Rama, Sita and Hanuman</option>
-<option value="hin-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Krishna, Ganesha and the Stories Families Tell</option>
-<option value="hin-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Lights, Colors and Kindness</option>
 </optgroup>
 <optgroup label="Hindu Texts · Grades 3–5">
-<option value="hindu-texts-course.html">Hindu Texts · Course contents</option>
-<option value="hin-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · What the Hindu Texts Are</option>
-<option value="hin-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · The Ramayana</option>
-<option value="hin-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · The Mahabharata and the Gita</option>
-<option value="hin-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Key Teachings and Festivals</option>
 </optgroup>
 <optgroup label="Hindu Texts · Grades 6–8">
-<option value="hindu-texts-course.html">Hindu Texts · Course contents</option>
-<option value="hin-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · The Vedas</option>
-<option value="hin-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · The Upanishads</option>
-<option value="hin-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Epics, Puranas and Poets</option>
-<option value="hin-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Hindu Texts in History</option>
 </optgroup>
 <optgroup label="Hindu Texts · Grades 9–10">
-<option value="hindu-texts-course.html">Hindu Texts · Course contents</option>
-<option value="hin-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Close Reading the Bhagavad Gita</option>
-<option value="hin-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Devotion, Vision and the Upanishads</option>
-<option value="hin-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Hymns and Hard Cases</option>
 </optgroup>
 <optgroup label="Hindu Texts · Grades 11–12">
-<option value="hindu-texts-course.html">Hindu Texts · Course contents</option>
-<option value="hin-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Interpreters Across the Centuries</option>
-<option value="hin-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Comparison and Critique</option>
-<option value="hin-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · The Texts in Life, and Capstone</option>
 </optgroup>
 <optgroup label="Buddhist Texts · Grades K–2">
-<option value="buddhist-texts-course.html">Buddhist Texts · Course contents</option>
-<option value="bud-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · The Prince Who Asked Why</option>
-<option value="bud-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Jataka Tales</option>
-<option value="bud-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Calm and Kindness</option>
 </optgroup>
 <optgroup label="Buddhist Texts · Grades 3–5">
-<option value="buddhist-texts-course.html">Buddhist Texts · Course contents</option>
-<option value="bud-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · What the Buddhist Texts Are</option>
-<option value="bud-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · The Buddha's Life as the Texts Tell It</option>
-<option value="bud-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Key Teachings</option>
-<option value="bud-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Festivals and Communities</option>
 </optgroup>
 <optgroup label="Buddhist Texts · Grades 6–8">
-<option value="buddhist-texts-course.html">Buddhist Texts · Course contents</option>
-<option value="bud-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · From India Across Asia</option>
-<option value="bud-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Genres of the Pali Canon</option>
-<option value="bud-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Mahayana Sutras, Zen and Tibet</option>
-<option value="bud-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Buddhist Texts Come to America</option>
 </optgroup>
 <optgroup label="Buddhist Texts · Grades 9–10">
-<option value="buddhist-texts-course.html">Buddhist Texts · Course contents</option>
-<option value="bud-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Close Reading the Suttas</option>
-<option value="bud-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Close Reading the Dhammapada</option>
-<option value="bud-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Jatakas and Hard Questions</option>
 </optgroup>
 <optgroup label="Buddhist Texts · Grades 11–12">
-<option value="buddhist-texts-course.html">Buddhist Texts · Course contents</option>
-<option value="bud-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Interpreters Across the Centuries</option>
-<option value="bud-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Comparison</option>
-<option value="bud-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · The Texts in Life, and Capstone</option>
 </optgroup>
 <optgroup label="World Cultures · Grades K–2">
-<option value="world-cultures-course.html">World Cultures · Course contents</option>
-<option value="wcs-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Families and Homes Around the World</option>
-<option value="wcs-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Food, Clothes, Words and Holidays</option>
-<option value="wcs-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Rules, Fairness and Leaders</option>
 </optgroup>
 <optgroup label="World Cultures · Grades 3–5">
-<option value="world-cultures-course.html">World Cultures · Course contents</option>
-<option value="wcs-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Continents and Cultures</option>
-<option value="wcs-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Rich and Poor, Then and Now</option>
-<option value="wcs-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · How Countries Are Governed</option>
-<option value="wcs-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Festivals, Arts and Everyday Life</option>
 </optgroup>
 <optgroup label="World Cultures · Grades 6–8">
-<option value="world-cultures-course.html">World Cultures · Course contents</option>
-<option value="wcs-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Social Class in Europe</option>
-<option value="wcs-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Social Order in Asia</option>
-<option value="wcs-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Societies of the Americas</option>
-<option value="wcs-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Left, Right and the Kinds of Government</option>
 </optgroup>
 <optgroup label="World Cultures · Grades 9–10">
-<option value="world-cultures-course.html">World Cultures · Course contents</option>
-<option value="wcs-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · The Political Spectrum in Depth</option>
-<option value="wcs-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · The Extremes: Communism and Fascism</option>
-<option value="wcs-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Class and Culture Today</option>
 </optgroup>
 <optgroup label="World Cultures · Grades 11–12">
-<option value="world-cultures-course.html">World Cultures · Course contents</option>
-<option value="wcs-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Comparing Systems</option>
-<option value="wcs-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Propaganda, Extremism and Civic Life</option>
-<option value="wcs-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · World Cultures Today, and Capstone</option>
 </optgroup>
 <optgroup label="Medicine and Health · Grades K–2">
-<option value="medicine-health-course.html">Medicine and Health · Course contents</option>
-<option value="med-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · My Healthy Body</option>
-<option value="med-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Helpers Who Keep Us Well</option>
-<option value="med-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Healthy Ways Around the World</option>
 </optgroup>
 <optgroup label="Medicine and Health · Grades 3–5">
-<option value="medicine-health-course.html">Medicine and Health · Course contents</option>
-<option value="med-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · How the Body Works</option>
-<option value="med-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Germs, Vaccines and First Aid</option>
-<option value="med-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Medicine East and West</option>
-<option value="med-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Mind and Body</option>
 </optgroup>
 <optgroup label="Medicine and Health · Grades 6–8">
-<option value="medicine-health-course.html">Medicine and Health · Course contents</option>
-<option value="med-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Ancient Medicine</option>
-<option value="med-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · From the Islamic Golden Age to the Renaissance</option>
-<option value="med-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The Germ Revolution</option>
-<option value="med-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Your Body's Defenses and Choices</option>
 </optgroup>
 <optgroup label="Medicine and Health · Grades 9–10">
-<option value="medicine-health-course.html">Medicine and Health · Course contents</option>
-<option value="med-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · How Medicine Knows</option>
-<option value="med-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Traditional Medicine and the Evidence</option>
-<option value="med-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Global Health</option>
 </optgroup>
 <optgroup label="Medicine and Health · Grades 11–12">
-<option value="medicine-health-course.html">Medicine and Health · Course contents</option>
-<option value="med-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Health Systems Around the World</option>
-<option value="med-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Ethics and the Mind</option>
-<option value="med-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · The Future of Medicine, and Capstone</option>
 </optgroup>
 <optgroup label="Sports History · Grades K–2">
-<option value="sports-course.html">Sports History · Course contents</option>
-<option value="spt-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Play Has Kinds</option>
-<option value="spt-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Our Field</option>
-<option value="spt-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Many Games, One Book</option>
 </optgroup>
 <optgroup label="Sports History · Grades 3–5">
-<option value="sports-course.html">Sports History · Course contents</option>
-<option value="spt-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · How a Diamond Got Lines</option>
-<option value="spt-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · An Indoor Winter Game</option>
-<option value="spt-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · School Fields and World Pitches</option>
-<option value="spt-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Time, Water, a Line</option>
 </optgroup>
 <optgroup label="Sports History · Grades 6–8">
-<option value="sports-course.html">Sports History · Course contents</option>
-<option value="spt-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Who Was Written Out</option>
-<option value="spt-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · City Rooms and Civic Nights</option>
-<option value="spt-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Nations and New Rosters</option>
-<option value="spt-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Other Institutions, Same State</option>
 </optgroup>
 <optgroup label="Sports History · Grades 9–10">
-<option value="sports-course.html">Sports History · Course contents</option>
-<option value="spt-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · School, Work, and the Clip</option>
-<option value="spt-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Numbers and Squares</option>
-<option value="spt-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Field as Square</option>
 </optgroup>
 <optgroup label="Sports History · Grades 11–12">
-<option value="sports-course.html">Sports History · Course contents</option>
-<option value="spt-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · What a League Is</option>
-<option value="spt-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Bodies, Data, and the State</option>
-<option value="spt-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Capstone</option>
 </optgroup>
 <optgroup label="The Measured Step · Grades K–2">
-<option value="martial-arts-course.html">The Measured Step · Course contents</option>
-<option value="mar-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · The Circle on the Floor</option>
-<option value="mar-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Jacket and Belt</option>
-<option value="mar-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Fair Start</option>
 </optgroup>
 <optgroup label="The Measured Step · Grades 3–5">
-<option value="martial-arts-course.html">The Measured Step · Course contents</option>
-<option value="mar-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Wrestling Older Than the League</option>
-<option value="mar-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · A School with a Rulebook</option>
-<option value="mar-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Okinawa and Korea</option>
-<option value="mar-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Circle and Ring</option>
 </optgroup>
 <optgroup label="The Measured Step · Grades 6–8">
-<option value="martial-arts-course.html">The Measured Step · Course contents</option>
-<option value="mar-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · China Is Not One Kung Fu</option>
-<option value="mar-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Southeast Asia and Travel</option>
-<option value="mar-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Who May Stand on the Mat</option>
-<option value="mar-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Illinois Storefronts</option>
 </optgroup>
 <optgroup label="The Measured Step · Grades 9–10">
-<option value="martial-arts-course.html">The Measured Step · Course contents</option>
-<option value="mar-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Who Hangs the Sign</option>
-<option value="mar-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Film and the New League</option>
-<option value="mar-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · What PE Flattens</option>
 </optgroup>
 <optgroup label="The Measured Step · Grades 11–12">
-<option value="martial-arts-course.html">The Measured Step · Course contents</option>
-<option value="mar-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Ownership</option>
-<option value="mar-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Compare Without Ranking</option>
-<option value="mar-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Object and Plan</option>
 </optgroup>
 <optgroup label="The Unseen Realm · Grades K–2">
-<option value="unseen-realm-course.html">The Unseen Realm · Course contents</option>
-<option value="unr-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · God's Family in Heaven</option>
-<option value="unr-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Big Choices Go Wrong</option>
-<option value="unr-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Everyone Invited Home</option>
 </optgroup>
 <optgroup label="The Unseen Realm · Grades 3–5">
-<option value="unseen-realm-course.html">The Unseen Realm · Course contents</option>
-<option value="unr-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Old Books and God's Council</option>
-<option value="unr-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Three Rebellions</option>
-<option value="unr-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Babel and the Nations</option>
-<option value="unr-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Angels and the Angel of the LORD</option>
 </optgroup>
 <optgroup label="The Unseen Realm · Grades 6–8">
-<option value="unseen-realm-course.html">The Unseen Realm · Course contents</option>
-<option value="unr-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Enoch and the Watchers</option>
-<option value="unr-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Giants in the Land</option>
-<option value="unr-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The Gods of the Nations</option>
-<option value="unr-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · The Satan, Demons and Dark Powers</option>
 </optgroup>
 <optgroup label="The Unseen Realm · Grades 9–10">
-<option value="unseen-realm-course.html">The Unseen Realm · Course contents</option>
-<option value="unr-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Reversing Hermon: The Forgotten Mission</option>
-<option value="unr-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Enoch in the New Testament</option>
-<option value="unr-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Angels Up Close</option>
 </optgroup>
 <optgroup label="The Unseen Realm · Grades 11–12">
-<option value="unseen-realm-course.html">The Unseen Realm · Course contents</option>
-<option value="unr-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · The Primary Documents and the Scholars</option>
-<option value="unr-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Destiny: God's Family and the Nations Restored</option>
-<option value="unr-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · How the Story Was Received, and Capstone</option>
 </optgroup>
 <optgroup label="Secret Societies · Grades K–2">
-<option value="secret-societies-course.html">Secret Societies · Course contents</option>
-<option value="sec-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Clubs, Secrets and Staying Safe</option>
-<option value="sec-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Signs, Symbols and Secret Codes</option>
-<option value="sec-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Builders and Helpers</option>
 </optgroup>
 <optgroup label="Secret Societies · Grades 3–5">
-<option value="secret-societies-course.html">Secret Societies · Course contents</option>
-<option value="sec-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Mystery Rites of the Ancient World</option>
-<option value="sec-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · The Knights Templar</option>
-<option value="sec-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Lodges and Orders in America</option>
-<option value="sec-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Codebreakers</option>
 </optgroup>
 <optgroup label="Secret Societies · Grades 6–8">
-<option value="secret-societies-course.html">Secret Societies · Course contents</option>
-<option value="sec-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · From Stonemasons to Freemasons</option>
-<option value="sec-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Orders Around the World</option>
-<option value="sec-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · America Fears the Secret Societies</option>
-<option value="sec-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · The Black Hand and the Chicago Outfit</option>
 </optgroup>
 <optgroup label="Secret Societies · Grades 9–10">
-<option value="secret-societies-course.html">Secret Societies · Course contents</option>
-<option value="sec-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · The Real Illuminati and the Legend After</option>
-<option value="sec-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · The Klan and the People Who Fought It</option>
-<option value="sec-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · The Mafia on Trial</option>
 </optgroup>
 <optgroup label="Secret Societies · Grades 11–12">
-<option value="secret-societies-course.html">Secret Societies · Course contents</option>
-<option value="sec-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Forgeries and Fakes</option>
-<option value="sec-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Real Government Secrets</option>
-<option value="sec-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Bill Cooper and the Conspiracy Age, and Capstone</option>
 </optgroup>
 <optgroup label="Skateboarding · Grades K–2">
-<option value="skateboarding-course.html">Skateboarding · Course contents</option>
-<option value="skt-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · A Board With Wheels</option>
-<option value="skt-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Safe and Steady</option>
-<option value="skt-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Push, Roll, Stop</option>
 </optgroup>
 <optgroup label="Skateboarding · Grades 3–5">
-<option value="skateboarding-course.html">Skateboarding · Course contents</option>
-<option value="skt-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · From Clay Wheels to Urethane</option>
-<option value="skt-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Forces on Four Wheels</option>
-<option value="skt-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · First Tricks</option>
 </optgroup>
 <optgroup label="Skateboarding · Grades 6–8">
-<option value="skateboarding-course.html">Skateboarding · Course contents</option>
-<option value="skt-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Pools, Parks and the Ollie</option>
-<option value="skt-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · The Physics of the Ollie</option>
-<option value="skt-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Ollies and Flip Tricks</option>
 </optgroup>
 <optgroup label="Skateboarding · Grades 9–10">
-<option value="skateboarding-course.html">Skateboarding · Course contents</option>
-<option value="skt-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Street, Video and the World Stage</option>
-<option value="skt-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Grinds and Slides</option>
-<option value="skt-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Balance, Turning and Spin</option>
 </optgroup>
 <optgroup label="Skateboarding · Grades 11–12">
-<option value="skateboarding-course.html">Skateboarding · Course contents</option>
-<option value="skt-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Skateboarding, the City and the World</option>
-<option value="skt-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Engineering the Board and the Ramp</option>
-<option value="skt-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Advanced Tricks and How Skill Is Built</option>
 </optgroup>
 <optgroup label="Skateboarding · Adult">
-<option value="skateboarding-course.html">Skateboarding · Course contents</option>
-<option value="skt-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Culture, Art and Who Skates</option>
-<option value="skt-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Starting or Returning as an Adult</option>
-<option value="skt-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Capstone: Science and Community</option>
 </optgroup>
 </select></label></div>
 <nav class="rail no-print" aria-label="Units"><div class="in"><span class="k"><span data-en="Unit" data-es="Unidad">Unit</span></span><a href="sci-u1.html" aria-current="page" title="Pushes, Pulls and Stuff">1</a><a href="sci-u2.html" title="Light, Sound and Waves">2</a><a href="sci-u3.html" title="Living Things and Where They Live">3</a><a href="sci-u4.html" title="Earth, Sky and Weather">4</a><span class="sp"></span><button type="button" class="drawerbtn" id="drawerBtn" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="3.5" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="3.5" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg><span data-en="Contents" data-es="Contenido">Contents</span></button></div></nav>
 
 <section class="spread" aria-labelledby="ut">
-  <div class="scene" aria-hidden="true" data-aog-render="sci-u1" data-aog-style="pencil"><picture style="display:block;width:100%;height:100%"><source type="image/webp" srcset="img/banners/sci-u1-pencil-900.webp 900w, img/banners/sci-u1-pencil-1600.webp 1600w" sizes="(max-width: 720px) 860px, min(100vw, 1200px)"><img src="img/banners/sci-u1-pencil-900.jpg" srcset="img/banners/sci-u1-pencil-900.jpg 900w" sizes="(max-width: 720px) 860px, min(100vw, 1200px)" width="1600" height="560" alt="A pencil drawing of a toy wagon with its pull handle raised, a ball beside it and a horseshoe magnet holding two paper clips" decoding="async" fetchpriority="high" style="display:block;width:100%;height:100%;object-fit:cover;object-position:85%% 45%%"></picture><span class="pencil-veil" aria-hidden="true"></span></div>
-  <div class="credit">Pencil drawing, not a photograph: a toy wagon with its pull handle raised, a ball beside it and a horseshoe magnet holding two paper clips</div>
+  <div class="scene" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawn scene: a playground at golden hour with a swing mid-arc, a slide, a wagon being pulled and a ball rolling down a small hill" focusable="false"><defs><linearGradient id="sb1-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E9BD8"/><stop offset="0.45" stop-color="#9CCBEE"/><stop offset="0.75" stop-color="#F6D98C"/><stop offset="1" stop-color="#F7B968"/></linearGradient><radialGradient id="sb1-sun" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFF3C4" stop-opacity="1"/><stop offset="0.3" stop-color="#FFD46A" stop-opacity="0.7"/><stop offset="1" stop-color="#FFD46A" stop-opacity="0"/></radialGradient><linearGradient id="sb1-hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A7CF5E"/><stop offset="1" stop-color="#6E9E3C"/></linearGradient><linearGradient id="sb1-grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8DBD4C"/><stop offset="1" stop-color="#4E7E2C"/></linearGradient><linearGradient id="sb1-fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#365C22"/><stop offset="1" stop-color="#1D3414"/></linearGradient><linearGradient id="sb1-slide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4E1A6"/><stop offset="1" stop-color="#E0B85A"/></linearGradient></defs>
+<rect width="1200" height="420" fill="url(#sb1-sky)"/>
+<circle cx="860" cy="150" r="150" fill="url(#sb1-sun)"/><circle cx="860" cy="150" r="38" fill="#FFF1BF"/>
+<g fill="#FFFFFF" opacity=".55"><ellipse cx="200" cy="80" rx="120" ry="14"/><ellipse cx="260" cy="70" rx="60" ry="18"/><ellipse cx="1000" cy="60" rx="140" ry="12"/><ellipse cx="560" cy="110" rx="90" ry="9"/></g>
+<path d="M0 262 Q80 236 160 250 Q240 214 320 246 Q400 230 480 250 Q560 226 640 248 Q720 236 800 254 Q880 232 960 250 Q1040 226 1120 248 Q1160 240 1200 250 V320 H0z" fill="#79A94A"/>
+<path d="M0 312 H1200 V420 H0z" fill="url(#sb1-grass)"/>
+<path d="M210 312 Q400 170 660 312z" fill="url(#sb1-hill)"/><path d="M210 312 Q400 170 660 312" stroke="#C6E08A" stroke-width="3" fill="none" opacity=".7"/>
+<path d="M300 300 Q400 214 560 292" stroke="#C6E08A" stroke-width="2" fill="none" opacity=".6"/>
+<g fill="none" stroke="#4A2C1C" stroke-width="2" opacity=".5"><path d="M470 232 q-20 -10 -34 -2"/><path d="M462 218 q-24 -10 -40 0"/><path d="M448 206 q-18 -6 -30 2"/></g>
+<circle cx="508" cy="244" r="15" fill="#E4573D"/><path d="M493 244 q15 -12 30 0 q-15 12 -30 0z" fill="#F7EBD0"/><path d="M501 232 q7 12 0 24" stroke="#E4573D" stroke-width="2" fill="none"/>
+<g stroke="#4A2C1C" stroke-width="6" fill="none" stroke-linecap="round"><path d="M612 300 L650 150 L688 300"/><path d="M780 300 L818 150 L856 300"/><path d="M650 150 H818"/></g>
+<g stroke="#4A2C1C" stroke-width="2.5" fill="none"><path d="M690 150 L770 246"/><path d="M702 150 L782 246"/></g>
+<path d="M758 244 l34 4 l-2 7 l-34 -4z" fill="#4A2C1C"/>
+<g fill="#4A2C1C"><circle cx="784" cy="212" r="10"/><path d="M776 220 q10 -4 16 4 l10 22 l-14 6 l-8 -6 l-12 4 l-4 -8 q0 -14 12 -22z"/><path d="M786 246 l24 6 l-2 6 l-24 -6z"/><path d="M798 240 l14 -2 l-4 8z"/></g>
+<g fill="#4A2C1C"><rect x="1040" y="190" width="6" height="122"/><rect x="1074" y="190" width="6" height="122"/><rect x="1032" y="184" width="54" height="8"/><g stroke="#4A2C1C" stroke-width="4"><path d="M1046 200 h28"/><path d="M1046 216 h28"/><path d="M1046 232 h28"/><path d="M1046 248 h28"/><path d="M1046 264 h28"/><path d="M1046 280 h28"/><path d="M1046 296 h28"/></g></g>
+<path d="M1036 190 q-80 40 -140 116 h-24 q60 -84 148 -130z" fill="url(#sb1-slide)"/><path d="M1036 190 q-80 40 -140 116" stroke="#4A2C1C" stroke-width="4" fill="none"/><path d="M1024 184 q-84 46 -150 124" stroke="#4A2C1C" stroke-width="3" fill="none"/>
+<path d="M960 312 l40 -60 l6 3 l-40 60z M900 312 l-14 -20 h6 l12 18z" fill="#4A2C1C"/>
+<g fill="#4A2C1C"><circle cx="1056" cy="164" r="9"/><path d="M1046 174 h20 l4 16 h-28z"/></g>
+<g fill="#C8402F"><path d="M228 280 h84 l-4 24 h-76z"/></g><path d="M228 280 h84 v6 h-84z" fill="#8F2B1F"/>
+<g fill="#4A2C1C"><circle cx="244" cy="308" r="9"/><circle cx="296" cy="308" r="9"/><circle cx="244" cy="308" r="3" fill="#F6D98C"/><circle cx="296" cy="308" r="3" fill="#F6D98C"/></g>
+<path d="M228 288 L178 270" stroke="#4A2C1C" stroke-width="3" fill="none"/>
+<g fill="#4A2C1C"><circle cx="150" cy="236" r="11"/><path d="M142 248 q8 -4 16 0 l6 24 l-4 40 h-8 l-2 -30 l-6 30 h-8 l2 -40z"/><path d="M158 254 l22 14 l-2 5 l-24 -14z"/></g>
+<g fill="#E4573D"><circle cx="270" cy="268" r="9"/></g><path d="M262 272 h16 l4 8 h-24z" fill="#4A6FB5"/>
+<path d="M0 372 Q300 360 600 370 T1200 366 V420 H0z" fill="url(#sb1-fg)"/>
+<g fill="#1A2E12"><path d="M20 380 l3 -12 l3 12z M28 382 l2 -9 l3 9z"/><path d="M84 380 l3 -12 l3 12z M92 382 l2 -9 l3 9z"/><path d="M148 380 l3 -12 l3 12z M156 382 l2 -9 l3 9z"/><path d="M212 380 l3 -12 l3 12z M220 382 l2 -9 l3 9z"/><path d="M276 380 l3 -12 l3 12z M284 382 l2 -9 l3 9z"/><path d="M340 380 l3 -12 l3 12z M348 382 l2 -9 l3 9z"/><path d="M404 380 l3 -12 l3 12z M412 382 l2 -9 l3 9z"/><path d="M468 380 l3 -12 l3 12z M476 382 l2 -9 l3 9z"/><path d="M532 380 l3 -12 l3 12z M540 382 l2 -9 l3 9z"/><path d="M596 380 l3 -12 l3 12z M604 382 l2 -9 l3 9z"/><path d="M660 380 l3 -12 l3 12z M668 382 l2 -9 l3 9z"/><path d="M724 380 l3 -12 l3 12z M732 382 l2 -9 l3 9z"/><path d="M788 380 l3 -12 l3 12z M796 382 l2 -9 l3 9z"/><path d="M852 380 l3 -12 l3 12z M860 382 l2 -9 l3 9z"/><path d="M916 380 l3 -12 l3 12z M924 382 l2 -9 l3 9z"/><path d="M980 380 l3 -12 l3 12z M988 382 l2 -9 l3 9z"/><path d="M1044 380 l3 -12 l3 12z M1052 382 l2 -9 l3 9z"/><path d="M1108 380 l3 -12 l3 12z M1116 382 l2 -9 l3 9z"/><path d="M1172 380 l3 -12 l3 12z M1180 382 l2 -9 l3 9z"/></g>
+</svg></div>
+  <div class="credit">Drawn scene: a playground at golden hour with a swing mid-arc, a slide, a wagon being pulled and a ball rolling down a small hill</div>
   <div class="txt">
     <div class="unum"><b>1</b><span data-en="Unit" data-es="Unidad">Unit</span></div>
     <h2 class="ut" id="ut">Pushes, Pulls and Stuff</h2>
@@ -1459,6 +982,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>The Shopping Cart</h5><p class="sc">Look at the cart in the store. It is empty. It sits still. A girl puts her hands on the handle. She pushes. The cart rolls down the aisle. She pushes more. It goes faster.</p><p class="prompt">What made the cart start to move?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>push</dt><dd>to press on a thing and move it away from you</dd><dt>force</dt><dd>a push or a pull</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> A ball sits still. You press it with your hand. Which way does the ball go?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Watch your hand. Does the ball come back to your body?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Away from you.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> A girl presses the handle of a still shopping cart. What makes the cart start to roll?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Her hands press the handle. What kind of force is that?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Her push.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> You press a closed door and it swings out. Is that a push or a pull?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Pressing sends the door away from you.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A push.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says the ball on the floor rolled all by itself. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The ball was still until a hand touched it.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A hand pushed the ball. It did not start by itself.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> You push a toy truck on the rug. Does it move toward you or away from you?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Away from you.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> You press a toy button with your finger. Is that a push?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Mia kicks a soccer ball and it zooms across the grass. What started the ball?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Her push, the kick.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A cart sits still in the aisle. No one touches it. Does it start to roll?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> You push off the pool wall with your feet. Which way do you go?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Away from the wall.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> Sam presses a door open. Ana tugs a rope. Which one is the push?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Sam pressing the door.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> A book sits on a desk. You press it with your finger. What can the book do?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Slide away from you.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student says tugging a rope is a push. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Tugging a rope is a pull. A push presses a thing away.</p></details></li></ol></div>
     <div class="checks" data-lesson="l1-1">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l1-1-c0" data-a="0"><p class="qq"><span class="qn">1.</span> What made the ball roll?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>A push from a hand</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>The ball rolled by itself</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>The floor pulled it</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> The ball sat still until a hand pushed it. The push made it go.</div></div><div class="q" data-q="l1-1-c1" data-a="1"><p class="qq"><span class="qn">2.</span> Which one is a push?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Dragging a sled behind you</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Pressing a door open</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Tugging a rope</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Pressing the door moves it away from you. That is a push. Dragging and tugging are pulls.</div></div><div class="q" data-q="l1-1-c2" data-a="2"><p class="qq"><span class="qn">3.</span> A push moves a thing which way?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Toward you</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>It does not move</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Away from you</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> When you push, you press on a thing. It moves away from you.</div></div>
@@ -1479,6 +1003,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>Tug of War</h5><p class="sc">Two teams hold one long rope. Each team pulls. The rope moves a little this way. Then a little that way. Then the red team pulls harder. The rope slides toward the red team. The blue team slides too!</p><p class="prompt">Why did the rope move toward the red team?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>pull</dt><dd>to tug on a thing and move it toward you</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> You grab a wagon handle and tug. Which way does the wagon come?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Does the wagon roll along behind you or shoot out in front?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Toward you.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> The red team pulls the rope harder than the blue team. Which way does the rope slide?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The harder tug wins.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Toward the red team.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> You tug a zipper up your coat. Is that a push or a pull?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Your fingers tug the zipper toward you.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A pull.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says a push and a pull both send a thing away. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> One of them brings a thing closer.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A push sends a thing away. A pull brings it closer.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> You pull a dog on a leash. Which way does the dog come?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Toward you.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Leo tugs a wagon full of balls. Is that a push or a pull?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A pull.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> You kick a ball away from your foot. Is that kick a pull?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No. It is a push.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Can a pull start a still wagon moving?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> You tug a book across the table toward your belly. What force is that?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A pull.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> The blue team slides when the red team pulls harder. What moved the blue team?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The pull on the rope.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> You pull a kite string and the kite comes closer. Is that a pull?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student says pressing a button brings the button toward you, so it is a pull. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Pressing a button is a push. A pull tugs a thing toward you.</p></details></li></ol></div>
     <div class="checks" data-lesson="l1-2">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l1-2-c0" data-a="0"><p class="qq"><span class="qn">1.</span> Which one is a pull?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Tugging a wagon handle</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Kicking a ball</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Pressing a button</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Tugging the handle brings the wagon toward you. That is a pull.</div></div><div class="q" data-q="l1-2-c1" data-a="1"><p class="qq"><span class="qn">2.</span> A pull moves a thing which way?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Away from you</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Toward you</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Up in the air</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> When you pull, you tug on a thing. It comes toward you.</div></div><div class="q" data-q="l1-2-c2" data-a="2"><p class="qq"><span class="qn">3.</span> What do a push and a pull both do?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>They both send a thing away</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>They both bring a thing closer</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>They both can start a thing moving</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A push and a pull are both forces. Both can make a still thing start to move.</div></div>
@@ -1499,6 +1024,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>The Rolling Ball</h5><p class="sc">A ball rolls across the gym floor. It goes and goes. Then it rolls onto the thick mat. The mat rubs on it. The ball slows down. It stops. It never rolls far on the mat.</p><p class="prompt">Why did the ball stop on the mat?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>stop</dt><dd>to end moving and hold still</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> A ball rolls into your hands. Your hands push back. What happens to the ball?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> A moving thing needs a force to end the moving.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The ball stops.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> A ball rolls off the gym floor onto a thick mat and stops. Why?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The mat rubs the ball. Rubbing is a push.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The mat pushes on the ball and slows it.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A dog runs until the leash goes tight. What stops the dog?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The tight leash tugs the dog.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The leash pulls the dog.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says the rolling ball stops because it chooses to. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Something has to push or pull a moving thing.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A push or a pull stops it. The ball does not choose.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> You catch a ball in your hands. What do your hands do?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>They push on the ball and stop it.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> A rolling ball hits a wall and stops. What pushed the ball?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The wall.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Thick grass rubs a rolling ball. What happens to the ball?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>It slows and stops.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A dog runs and the leash stays loose. Does the leash stop the dog?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> Can a pull stop a moving thing?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> A toy car rolls into your shoe. Your shoe does not move. What happens to the car?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>It stops.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> A ball rolls far on the gym floor but stops fast on the mat. Where is the rubbing push bigger?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>On the mat.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student says only a wall can stop a ball. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Hands, grass, or a mat can push a ball and stop it too.</p></details></li></ol></div>
     <div class="checks" data-lesson="l1-3">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l1-3-c0" data-a="0"><p class="qq"><span class="qn">1.</span> What stops a rolling ball?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>A push or a pull</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Only the color of the ball</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>A ball cannot be stopped</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A moving thing needs a force to stop. Hands, a wall or grass can push on it.</div></div><div class="q" data-q="l1-3-c1" data-a="1"><p class="qq"><span class="qn">2.</span> The leash goes tight. What happens to the running dog?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>The dog keeps running the same way</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>The dog stops</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>The dog goes faster</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> The tight leash pulls on the dog. The pull stops the dog.</div></div><div class="q" data-q="l1-3-c2" data-a="2"><p class="qq"><span class="qn">3.</span> You catch a ball. What do your hands do?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Pull the ball to go faster</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Nothing at all</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Push on the ball to stop it</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Your hands push back on the ball. That push makes it stop.</div></div>
@@ -1519,6 +1045,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>Two Kicks</h5><p class="sc">Jae kicks a ball softly. It rolls to the cone. Then Jae kicks the same ball hard. It rolls past the cone. It rolls past the tree. It rolls all the way to the fence.</p><p class="prompt">Which kick was bigger? How do you know?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>evidence</dt><dd>what you see or measure that shows an idea is true</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Jae kicks a ball softly and it stops at the cone. He kicks hard and it reaches the fence. Which kick was bigger?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Look at which ball went farther.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The hard kick.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> You tap a toy car and it rolls a little, then stops. What kind of change is that?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The car did not go far.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A small change.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> You pull a wagon gently, then you pull it hard. Which pull makes it jump forward?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> A bigger pull makes a bigger change.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The hard pull.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says a soft push sends the car farther than a hard push. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Compare a small push with a big push.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A hard push makes a bigger change and sends the car farther.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> You want a ball to go all the way to the fence. Do you use a soft push or a hard push?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A hard push.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> A soft kick stops at the cone. What does that show about the kick?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>It was a small push.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> You roll a ball with a soft push and mark the stop. You roll it hard and mark again. Which mark is farther?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The hard-push mark.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> The two stop marks are what you see. What do we call that?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Evidence.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> You pull a wagon hard. Does it creep or jump forward?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>It jumps forward.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> A small push on a toy car makes it go how far?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Only a little.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> You push a swing gently, then you push it hard. Which push makes it go higher?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The hard push.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student says both kicks are the same because it is the same ball. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The kicks are different sizes. The hard kick sends the ball farther.</p></details></li></ol></div>
     <div class="checks" data-lesson="l1-4">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l1-4-c0" data-a="0"><p class="qq"><span class="qn">1.</span> You want the car to go far. What should you do?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Push it hard</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Push it softly</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Do not push it</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A big push makes a big change. The hard push sends the car far.</div></div><div class="q" data-q="l1-4-c1" data-a="1"><p class="qq"><span class="qn">2.</span> A soft push makes what kind of change?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>A big change</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>A small change</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>No change at all</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A small push makes a small change. The car moves only a little.</div></div><div class="q" data-q="l1-4-c2" data-a="2"><p class="qq"><span class="qn">3.</span> Jae&#x27;s ball rolled to the fence. What does that show?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>The ball is heavy</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>The kick was soft</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>The kick was hard</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> The ball went far. A big push makes a big change. So the kick was hard.</div></div>
@@ -1539,6 +1066,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>Ball on the Wall</h5><p class="sc">Look at the ball. It rolls straight at the wall. Bump! It hits the wall. Now it rolls back toward you. The ball did not roll through the wall. The wall pushed it back.</p><p class="prompt">What changed the direction of the ball?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>direction</dt><dd>the way a thing is going</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> A ball rolls to the left. You tap it with your foot and it rolls to the right. What changed?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Direction is the way a thing goes.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Its direction.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> A ball rolls at a wall, bumps, and rolls back toward you. What pushed it a new way?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The ball bounced off something solid. It did not keep going straight.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The wall.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A kite flies straight. You pull the string and the kite swoops to the side. What changed the kite&#x27;s way?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Your hand tugged the string.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The pull.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says direction means how heavy the ball is. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Left and right are ways to go, not weights.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Direction is the way a thing is going, not how heavy it is.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> A ball rolls straight at a fence and bounces back. Did its direction change?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> You tap a rolling marble to the side. What did your tap change?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Its direction.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A pull on a kite string can make the kite do what?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Turn to the side.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A ball keeps rolling the same way. Did a new push change its direction?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> Mia&#x27;s soccer ball hits a wall and comes back a new way. What force turned it?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The wall&#x27;s push.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> You pull a wagon to the left and it turns left. What changed?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Its direction.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> You kick a ball at a wall and it bounces back. Is that a new direction?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student says the wall pulls the ball through the wall. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The wall pushes the ball back. The ball does not go through.</p></details></li></ol></div>
     <div class="checks" data-lesson="l1-5">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l1-5-c0" data-a="0"><p class="qq"><span class="qn">1.</span> What is direction?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>The way a thing is going</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>How heavy a thing is</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>The color of a thing</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Direction is the way a thing goes, like left or right.</div></div><div class="q" data-q="l1-5-c1" data-a="1"><p class="qq"><span class="qn">2.</span> A ball hits a wall and bounces back. What did the wall do?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>It pulled the ball closer</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>It pushed the ball a new way</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>It made the ball stop for good</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> The wall pushed back on the ball. The push sent it a new direction.</div></div><div class="q" data-q="l1-5-c2" data-a="2"><p class="qq"><span class="qn">3.</span> You pull a kite string. What can happen?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>The kite gets heavier</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>The kite disappears</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>The kite changes direction</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A pull can turn a moving thing. The kite swoops to the side.</div></div>
@@ -1559,6 +1087,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>The Bowling Ball</h5><p class="sc">Look at the pins. They stand in a row. A bowling ball rolls down the lane. It hits the first pin. That pin falls into the next pin. That pin falls too. Soon they are all down.</p><p class="prompt">What pushed the last pin? It never touched the ball.</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>touch</dt><dd>to bump into or press on another thing</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> A red ball rolls into a still blue ball. What happens to the blue ball?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The balls touch, so they can push.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The blue ball starts to roll.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> When the red ball bumps the blue ball, what happens to the red ball?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The blue ball pushes back.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The red ball slows down.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A bowling ball hits only the first pin. What knocks down the last pin?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Pins touch the pins next to them.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The pin in front of it pushes it.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says only the rolling ball pushes when two balls bump. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The still ball pushes back too.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Each ball pushes the other. That is why the rolling ball slows down.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> You roll a marble at a block. What can happen to the block?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>It moves.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Two toy cars bump. Do they push each other?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A still ball is never touched. Does it start to roll?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> One pin falls into the next pin. What makes the next pin fall?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The first pin&#x27;s push.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> You aim a marble at a block tower. What can one marble do?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Knock the tower down.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> The red ball slows after the bump. What pushed on the red ball?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The blue ball.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> Blocks that touch can do what to each other?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Push each other.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student says the blue ball starts moving because it wanted to. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The red ball pushed it when they touched.</p></details></li></ol></div>
     <div class="checks" data-lesson="l1-6">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l1-6-c0" data-a="0"><p class="qq"><span class="qn">1.</span> The red ball rolls into the blue ball. What happens?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>The blue ball starts to move</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Nothing happens</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>The blue ball gets bigger</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> The red ball pushes the blue ball when they touch. The push makes it roll.</div></div><div class="q" data-q="l1-6-c1" data-a="1"><p class="qq"><span class="qn">2.</span> When two balls bump, which one pushes?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Only the still ball</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Each one pushes the other</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Neither one pushes</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> When two things bump, each one pushes the other. The red ball slows down too.</div></div><div class="q" data-q="l1-6-c2" data-a="2"><p class="qq"><span class="qn">3.</span> The bowling ball hits one pin. How do the other pins fall?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>They get scared</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>The wind blows them</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Each pin pushes the next one</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Each falling pin touches the next pin and pushes it over.</div></div>
@@ -1579,6 +1108,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>The Moving Truck</h5><p class="sc">A moving truck is parked on a street in Chicago. A long ramp goes from the ground to the truck. Two movers push a couch up the ramp. It rolls on a cart with wheels. Up it goes. No one has to lift the couch.</p><p class="prompt">Why do the movers use a ramp and wheels?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>ramp</dt><dd>a flat slope that goes from low to high</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> A big box is too heavy to lift. You get low and push with your legs. What can the box do?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> A push can slide a thing across the floor.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>It can slide.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Two friends push the same box. Is their push bigger or smaller than one friend&#x27;s push?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Two pushes add together.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Bigger.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Movers push a couch up a ramp on a cart. Why use the ramp?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> A ramp is a slope from low to high.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>They can push the couch up instead of lifting it.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says yelling at a heavy box will move it into the truck. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> A box needs a real push.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yelling is not a push. Push the box, use a ramp, or get help.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> A box will not lift. What can you try so it slides on the floor?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Push it.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> You put a heavy box on a cart with wheels. Does pushing get easier or harder?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Easier.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> What is a ramp?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A flat slope from low to high.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> One friend cannot move the couch. A second friend helps push. What kind of push is that?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A bigger push.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> The movers use a ramp to the truck. Do they have to lift the couch?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> Is pushing a box up a ramp easier than lifting it?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> Wheels on a cart help the box do what?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Roll.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student says one finger is the best way to move a heavy box into a truck. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>One finger is a tiny push. A ramp and a bigger push help more.</p></details></li></ol></div>
     <div class="checks" data-lesson="l1-7">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l1-7-c0" data-a="0"><p class="qq"><span class="qn">1.</span> A box is too heavy to lift. What can you try?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Push it across the floor</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Wait for it to move</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Lift it with one finger</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> You do not have to lift it. A push can slide the box across the floor.</div></div><div class="q" data-q="l1-7-c1" data-a="1"><p class="qq"><span class="qn">2.</span> Two friends push together. What kind of push is that?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>A smaller push</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>A bigger push</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>No push at all</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Two pushes are bigger than one. A bigger push moves a heavier box.</div></div><div class="q" data-q="l1-7-c2" data-a="2"><p class="qq"><span class="qn">3.</span> What does a ramp help you do?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Make a box heavier</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Stop a box from moving</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Move a box up without lifting it</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A ramp is a slope. You push the box up it instead of lifting it.</div></div>
@@ -1619,6 +1149,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>Two Cups</h5><p class="sc">Look at two cups. One is glass. It is hard and smooth. Tap it. It clinks. The other is paper. It is soft. You can bend it. Squeeze it and it folds. Both cups hold juice.</p><p class="prompt">Name two ways the cups are different.</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>property</dt><dd>something you can see or feel about a thing, like its color or how hard it is</dd><dt>material</dt><dd>the stuff a thing is made of</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> You pick up a rock and a pillow. Which one is hard?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Squeeze each one. Which one does not squish?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The rock.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> You rub a brick, then you rub a spoon. Which one feels rough?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Rough catches on your hand. Smooth slides.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The brick.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> One cup is hard glass and clinks. One cup is paper and folds. Name one way they feel different.</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Think hard or soft.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The glass cup is hard. The paper cup is soft.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says color is not a property because you cannot squeeze it. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> A property is something you can see or feel.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Color is a property. You can see it.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Close your eyes. A friend puts a cotton ball in your hand. Is it hard or soft?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Soft.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> You rub a spoon. Is it rough or smooth?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Smooth.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> What do we call the stuff a thing is made of?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A material.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Is hard or soft a property?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> A glass cup clinks when you tap it. A paper cup folds. Which cup is soft?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The paper cup.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> You want to know if a brick is rough. Do you look only, or rub it?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Rub it.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> A rock is hard. A pillow is soft. Are those properties?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student says a pillow and a rock are the same because both are materials. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>They are both materials, but one is soft and one is hard.</p></details></li></ol></div>
     <div class="checks" data-lesson="l2-1">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l2-1-c0" data-a="0"><p class="qq"><span class="qn">1.</span> Which one of these is a property?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Rough or smooth</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>A spoon</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>A pillow</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Rough or smooth is a way to describe a thing. A spoon and a pillow are things.</div></div><div class="q" data-q="l2-1-c1" data-a="1"><p class="qq"><span class="qn">2.</span> How do you find out if a thing is rough?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Listen to it</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Rub it with your hand</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Smell it</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Your hands feel rough and smooth. Rub the thing to find out.</div></div><div class="q" data-q="l2-1-c2" data-a="2"><p class="qq"><span class="qn">3.</span> What is a material?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>A kind of game</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>The name of a color</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>The stuff a thing is made of</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A material is the stuff a thing is made of, like wood or glass.</div></div>
@@ -1639,6 +1170,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>The Spill</h5><p class="sc">Milk spills on the table. Dad grabs a paper towel. He presses it on the milk. The towel turns wet and heavy. The milk is gone from the table. Then he tries a plastic bag. The milk just slides around.</p><p class="prompt">Why did the paper towel work and the plastic bag did not?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>absorb</dt><dd>to soak up water like a sponge</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> You bend a rubber band and let go. What does the rubber band do?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> It does not stay stretched.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>It snaps back.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Milk spills. Dad presses a paper towel on it. Why does the towel work?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The towel soaks the milk up.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The paper towel absorbs the milk.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Dad tries a plastic bag on the milk. What does the milk do?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Plastic does not soak water up.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The milk slides around on the bag.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says a stick bends and snaps back just like a rubber band. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Push a stick harder and listen.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A stick does not bend much. Push harder and it can break.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> You drip water on a paper towel. What does the towel do?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>It absorbs the water.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> You drip water on a plastic plate. Does the water soak in?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No. It sits on top.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> What does absorb mean?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>To soak up water.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> You bend a rubber band. Is bendy a property?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> Which soaks up a spill, a paper towel or a plastic bag?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A paper towel.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> You bend a stick hard. What can the stick do?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>It can snap and break.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> How can you test if something absorbs water?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Drip water on it and watch.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student says the plastic bag soaked up the milk. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The milk slid on the plastic. The paper towel soaked it up.</p></details></li></ol></div>
     <div class="checks" data-lesson="l2-2">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l2-2-c0" data-a="0"><p class="qq"><span class="qn">1.</span> What does absorb mean?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>To soak up water</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>To break in half</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>To bend and snap back</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Absorb means to soak up water, like a towel or a sponge.</div></div><div class="q" data-q="l2-2-c1" data-a="1"><p class="qq"><span class="qn">2.</span> Which one soaks up water?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>A plastic plate</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>A paper towel</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>A glass cup</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Water sinks into a paper towel. It rolls off plastic and glass.</div></div><div class="q" data-q="l2-2-c2" data-a="2"><p class="qq"><span class="qn">3.</span> What happens when you bend a rubber band and let go?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>It breaks</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>It gets wet</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>It snaps back</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Rubber bends and stretches. When you let go, it snaps back.</div></div>
@@ -1659,6 +1191,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>The Sock Drawer</h5><p class="sc">Look in the drawer. Socks are everywhere. Big socks. Little socks. Wool socks. Thin socks. Mom sorts them. All the big ones go left. All the little ones go right. Now she sorts the big ones by color.</p><p class="prompt">What property did Mom use first? What did she use next?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>sort</dt><dd>to put things into groups that are alike</dd><dt>pattern</dt><dd>something that happens the same way again and again</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> You dump out buttons, rocks, cotton balls, and spoons. You put hard things here and soft things there. What did you do?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> You made groups that are alike.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>You sorted them.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Mom puts big socks on the left and little socks on the right. What property did she use first?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> She looked at size before color.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Big or little.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A button is red, hard, and smooth. Can it go in the hard group?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> One thing can fit more than one group.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says a rock can go in only one group because it is only a rock. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> A rock can be gray, hard, and rough.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The same rock can go in more than one group.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> All the metal spoons are hard and shiny. What do we call something that happens again and again?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A pattern.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> You put all the rough things in one pile. Did you sort them?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Mom sorts big socks by color next. What property is color?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A property you can see.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Cotton balls go in the soft group. Do rocks go there too?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No. Rocks are hard.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> A spoon is hard and smooth. Name one group it can join.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The hard group.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> What does sort mean?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>To put things in groups that are alike.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> Cloth things are soft again and again. Is that a pattern?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student says you must sort only by color. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>You can sort by hard or soft, rough or smooth, or what bends.</p></details></li></ol></div>
     <div class="checks" data-lesson="l2-3">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l2-3-c0" data-a="0"><p class="qq"><span class="qn">1.</span> What does it mean to sort?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>To put things in groups that are alike</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>To throw things away</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>To make things wet</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Sorting means putting things that are alike into the same group.</div></div><div class="q" data-q="l2-3-c1" data-a="1"><p class="qq"><span class="qn">2.</span> A rock is gray, hard and rough. Which group can it go in?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>The soft group</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>The hard group</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>The bendy group</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> The rock is hard. So it goes in the hard group.</div></div><div class="q" data-q="l2-3-c2" data-a="2"><p class="qq"><span class="qn">3.</span> Every metal spoon is hard and shiny. What is that called?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>A mistake</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>A liquid</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>A pattern</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> It happens the same way again and again. That is a pattern.</div></div>
@@ -1679,6 +1212,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>Choose a Boat</h5><p class="sc">You want to make a toy boat. You have a paper cup, a sponge and a plastic tub. You put each one in water. The paper cup gets soggy and sinks. The sponge fills with water. The plastic tub floats all day.</p><p class="prompt">Which one makes the best boat? Why?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>clear</dt><dd>easy to see through, like glass</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> It is raining. Why is a rubber coat better than a paper coat?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Think about water and each material.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Water rolls off rubber. Paper absorbs water and gets soggy.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> You need to see through a window. Why pick glass, not wood?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> One of them is clear.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Glass is hard and clear. You cannot see through wood.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A paper cup gets soggy and sinks. A sponge fills with water. A plastic tub floats. Which one makes the best toy boat?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> A boat should not soak up water.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The plastic tub.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says any hard stuff is good for a window. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> A window has to let you see through it.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Wood is hard, but it is not clear. Glass is hard and clear.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> You need a towel for a spill. What property matters most?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>It absorbs water.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Why is rubber a good raincoat material?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Water rolls off it.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A hammer needs to be hard. Would a pillow make a good hammer?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Which toy boat stays up, the soggy paper cup or the plastic tub?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The plastic tub.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> What does clear mean?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Easy to see through.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> A pillow&#x27;s job is to be soft. Would a brick do that job?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> The sponge fills with water. Is it a good boat?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student says a paper coat is best in the rain because paper is light. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Paper absorbs water and gets soggy. Rubber lets water roll off.</p></details></li></ol></div>
     <div class="checks" data-lesson="l2-4">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l2-4-c0" data-a="0"><p class="qq"><span class="qn">1.</span> Why is rubber good for a raincoat?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Water rolls off it</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>It absorbs water</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>It is clear</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Rubber does not absorb water. Rain rolls off and you stay dry.</div></div><div class="q" data-q="l2-4-c1" data-a="1"><p class="qq"><span class="qn">2.</span> Why is glass good for a window?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>It is soft</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>It is hard and clear</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>It soaks up rain</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> You can see through glass. It is also hard, so it keeps out wind.</div></div><div class="q" data-q="l2-4-c2" data-a="2"><p class="qq"><span class="qn">3.</span> You need a towel. What property matters most?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Shiny</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Clear</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Absorbs water</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A towel&#x27;s job is to dry things. It must soak up water.</div></div>
@@ -1699,6 +1233,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>Juice and Ice</h5><p class="sc">Look at a tall glass of juice. Pour it into a wide bowl. The juice spreads out flat. Now drop an ice cube in the glass. Move the ice cube to the bowl. It is still a cube. Same shape.</p><p class="prompt">Which one is a solid? Which one is a liquid? How do you know?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>solid</dt><dd>a thing that keeps its own shape, like a block</dd><dt>liquid</dt><dd>a thing that pours and takes the shape of its cup, like water</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> You move a wooden block from a cup to a bowl. Does the block change shape?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> A solid keeps its own shape.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No. It is still a block.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> You pour juice from a tall glass into a wide bowl. What shape is the juice now?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> A liquid takes the shape of what holds it.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Bowl-shaped.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> An ice cube goes from a glass to a bowl and stays a cube. Is the ice a solid or a liquid?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> It kept its own shape.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A solid.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says juice keeps the same shape when you pour it into a bowl. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Watch how the juice spreads.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Juice is a liquid. It spreads out and takes the bowl&#x27;s shape.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Is a rock a solid or a liquid?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A solid.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Does milk pour?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Does a spoon pour?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> You pour water into a cup. What shape is the water?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Cup-shaped.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> What is one way to tell a liquid?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>It pours.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> A block stays a block in a cup and in a bowl. What is it?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A solid.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> Juice spreads flat in a wide bowl. Is juice a liquid?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student says a wooden block is a liquid because you can put it in a cup. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The block keeps its shape. A liquid would take the cup&#x27;s shape.</p></details></li></ol></div>
     <div class="checks" data-lesson="l2-5">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l2-5-c0" data-a="0"><p class="qq"><span class="qn">1.</span> Which one is a solid?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>A wooden block</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Milk</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Juice</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A block keeps its own shape. Milk and juice pour.</div></div><div class="q" data-q="l2-5-c1" data-a="1"><p class="qq"><span class="qn">2.</span> You pour water into a bowl. What shape is the water?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Cup-shaped</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Bowl-shaped</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Block-shaped</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A liquid takes the shape of what holds it. In a bowl it is bowl-shaped.</div></div><div class="q" data-q="l2-5-c2" data-a="2"><p class="qq"><span class="qn">3.</span> What is one way to tell a liquid?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>It is always cold</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>It is always blue</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>It pours</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Liquids pour. Solids do not.</div></div>
@@ -1719,6 +1254,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>The Puzzle</h5><p class="sc">Look at the puzzle box. Inside are 24 small pieces. Each one is a funny shape. Put them together. Now there is one big picture of a dog. Take it apart. It is 24 pieces again.</p><p class="prompt">Can the same 24 pieces make the dog picture again? Why?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>piece</dt><dd>one small part of a bigger thing</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> You stack ten blocks. What big thing can they make?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Small pieces can stack into something tall.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A tower.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> You knock the block tower down. What do you have now?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The blocks did not disappear.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The same blocks.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A puzzle has 24 pieces. Put together, they show a dog. Take it apart. How many pieces are there?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Use the number on the box.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>24 pieces.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says the 24 puzzle pieces are used up and cannot make the dog again. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Taking a puzzle apart does not destroy the pieces.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The same 24 pieces can make the dog picture again.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> What is one small block called, next to a big tower?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A piece.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Can the same blocks make a tower and then a bridge?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A brick wall is made of what?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Many small bricks.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> You take a castle apart. Are the blocks gone?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> Ten small blocks stacked up make what?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A big tower.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> Can you build again tomorrow with the same cushion-fort pieces?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> One brick is small. What do many bricks make?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A wall.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student says knocking down a tower destroys the blocks. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>You still have the same blocks. You can build again.</p></details></li></ol></div>
     <div class="checks" data-lesson="l2-6">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l2-6-c0" data-a="0"><p class="qq"><span class="qn">1.</span> What can you build from many small blocks?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>A big tower</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Only one block</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Water</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Small pieces stack up into a big thing, like a tower.</div></div><div class="q" data-q="l2-6-c1" data-a="1"><p class="qq"><span class="qn">2.</span> You knock down a block tower. What do you have?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Nothing</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>The same blocks</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>New blocks</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Taking a thing apart gives you the same pieces back.</div></div><div class="q" data-q="l2-6-c2" data-a="2"><p class="qq"><span class="qn">3.</span> A brick wall is made of what?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>One giant brick</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Water and glass</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Many small bricks</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Each brick is small. Many bricks together make a wall.</div></div>
@@ -1739,6 +1275,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look data"><div class="k"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="15" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg><span data-en="Read the numbers" data-es="Lee los números">Read the numbers</span></div><h5>Hot and Cold</h5><svg class="chart" viewBox="0 0 520 240" role="img" aria-label="Hot and Cold"><line class="ax" x1="44" y1="206.0" x2="512" y2="206.0"/><rect class="bar" x="44.0" y="206.0" width="148.0" height="0.0" rx="3"/><text class="val" x="118.0" y="201.0" text-anchor="middle">0</text><text x="118.0" y="222" text-anchor="middle">Ice melts</text><rect class="bar" x="202.0" y="140.9" width="148.0" height="65.1" rx="3"/><text class="val" x="276.0" y="135.9" text-anchor="middle">37</text><text x="276.0" y="222" text-anchor="middle">Your body</text><rect class="bar" x="360.0" y="30.0" width="148.0" height="176.0" rx="3"/><text class="val" x="434.0" y="25.0" text-anchor="middle">100</text><text x="434.0" y="222" text-anchor="middle">Water boils</text><text x="44" y="236" text-anchor="start" font-size="10">°C</text></svg><p class="cite">standard reference values, rounded</p><p class="prompt">Which one is hottest? Which one is coldest?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>melt</dt><dd>to turn from a solid into a liquid when it gets warm</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> The chart says ice melts at 0, your body is 37, and water boils at 100. Which one is coldest?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The smallest number on the chart is the coldest.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Ice melts, at 0.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> You put an ice cube in the sun. What happens to the ice?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Warmth turns the solid into a liquid.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>It melts into water.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Butter melts, then you cool it. Can it get hard again?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Some changes can go back.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A student says a cooked egg turns runny again when it cools. What went wrong?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Some changes do not go back.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A cooked egg stays cooked. It does not turn runny again.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> On the hot and cold chart, which is hottest: ice melts, your body, or water boils?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Water boils, at 100.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> You put melted ice water in the freezer. What can it turn back into?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Ice.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> What does melt mean?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>To turn from a solid into a liquid when it gets warm.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> You cool burnt toast. Does it turn back into fresh bread?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> Warm butter melts. Is that a change that can go back?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> The clear part of an egg turns white and firm when you cook it. Does cooling undo that?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> Your body on the chart is 37. Is that hotter than ice melting at 0?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student says every hot change goes back when you cool it. What went wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Melted ice and butter can go back. A cooked egg and burnt toast do not.</p></details></li></ol></div>
     <div class="checks" data-lesson="l2-7">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l2-7-c0" data-a="0"><p class="qq"><span class="qn">1.</span> You put ice in the sun. What happens?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>It melts into water</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>It stays hard</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>It gets colder</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> The sun warms the ice. Warm ice melts into water.</div></div><div class="q" data-q="l2-7-c1" data-a="1"><p class="qq"><span class="qn">2.</span> Which change can go back?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Toast that burned</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Butter that melted</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>An egg that cooked</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Cool the melted butter and it gets hard again. Toast and eggs stay changed.</div></div><div class="q" data-q="l2-7-c2" data-a="2"><p class="qq"><span class="qn">3.</span> You cool a cooked egg. What happens?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>It turns runny again</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>It turns into ice</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>It stays cooked</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Cooking an egg is a change that does not go back.</div></div>
