@@ -61,17 +61,28 @@ export async function create(opts) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, 4 / 3, 0.03, 40);
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const envTex = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
-  scene.environment = envTex;
+  // Safari's WebGL hangs inside PMREMGenerator.fromScene (RoomEnvironment). Skip it there;
+  // the sun and hemisphere lights still light the room. Other browsers keep the soft room light.
+  let pmrem = null, envTex = null;
+  if (!isSafari) {
+    try {
+      pmrem = new THREE.PMREMGenerator(renderer);
+      envTex = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+      scene.environment = envTex;
+    } catch (e) {
+      console.warn("Kitchen env light skipped:", e);
+      try { if (pmrem) pmrem.dispose(); } catch (e2) {}
+      pmrem = null; envTex = null; scene.environment = null;
+    }
+  }
   let renders = 0, dark = !!opts.dark, view = opts.view || "shoulder";
-  const disposables = [envTex];
+  const disposables = envTex ? [envTex] : [];
   const track = o => { disposables.push(o); return o; };
 
   /* ── light: a soft sky from the room, a sun through the window, warm lamps at night ── */
   const sun = new THREE.DirectionalLight(0xfff1dc, 2.2);
   sun.position.set(-2.2, 4.2, -3.2); sun.target.position.set(0, 0.9, 0.4);
-  sun.castShadow = true; sun.shadow.mapSize.set(phone ? 1024 : 2048, phone ? 1024 : 2048);
+  sun.castShadow = true; sun.shadow.mapSize.set((phone || isSafari) ? 1024 : 2048, (phone || isSafari) ? 1024 : 2048);
   Object.assign(sun.shadow.camera, { left: -2.4, right: 2.4, top: 2.4, bottom: -1.2, near: 0.5, far: 12 });
   sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; sun.shadow.radius = 5;
   scene.add(sun, sun.target);
@@ -1515,7 +1526,7 @@ export async function create(opts) {
       fig.dispose();
       scene.traverse(o => { if (o.geometry && o.geometry.dispose) o.geometry.dispose(); if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => m.dispose && m.dispose()); });
       disposables.forEach(d => { try { d.dispose(); } catch (e) {} });
-      pmrem.dispose(); renderer.dispose(); try { renderer.forceContextLoss(); } catch (e) {}
+      if (pmrem) { try { pmrem.dispose(); } catch (e) {} } renderer.dispose(); try { renderer.forceContextLoss(); } catch (e) {}
       canvas.remove();
     }
   };
