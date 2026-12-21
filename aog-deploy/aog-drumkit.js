@@ -48,6 +48,1309 @@
    file plays as before. ════════════════════════════════════════════════════════════════════════════════════════ */
 (function (root) {
   "use strict";
+  var BASE = "/audio/drums/", VER = "10";   /* 5: Kit Y's kicks stop ringing low into the next beat (kick_rattle.py --tail; Jimmy, 2026-10-06: "it sounds like a wind up") · 4: the snare-wire buzz in eight kits' kicks quieted (music-handoff/tools/drumkits/kick_rattle.py; Jimmy, 2026-10-06: "a spring before the snare") · 3: Kit T's kick made again with its body, so it is a drum, not a stick (Jimmy, 2026-10-04) (2 was its two hard kicks brought under full scale) */
+  var HI = 44100, LO = 26040;
+  /* A pad: the name it shows, the file it plays (name-s / name-m / name-h, numbered when there are two or more takes),
+     and how many takes each layer has: [soft, normal, hard]. hat:1 = it shuts the open hat, as a foot does.
+     made:1 = the page draws this pad itself (an electronic sound inside a recorded kit). */
+  function P(name, n, extra) { var o = { name: name, n: n || [0, 0, 0] }; if (extra) for (var k in extra) o[k] = extra[k]; return o; }
+  /* the recorded kits. P to T and U to Y follow the drummers Jimmy named; on screen they go by style, never by player */
+  var KITS = {
+    /* AOG-DRUM-REAL-V2: the kits that used to be made on the page, now recorded (same letter, name and character) */
+    D: { dir: "dusty2", en: "Dusty Breaks", es: "Kit D · breaks polvorientos",
+      pads: { kick: P("THUMP", [1, 2, 2]), snare: P("CRACK", [1, 2, 2]), ch: P("SHAKER", [1, 2, 1]), oh: P("TAMB", [1, 1, 1]),
+              clap: P("CLAP", [1, 1, 1]), tom: P("TIMBAL", [1, 2, 1]), rim: P("BLOCK", [1, 2, 1]), bell: P("TRIANG", [1, 1, 1]) } },
+    E: { dir: "boombap2", en: "Boom Bap", es: "Kit E · boom bap",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("CLAP", [1, 2, 1]), tom: P("LOWTOM", [1, 1, 1]), rim: P("STICK", [1, 1, 1]), bell: P("SCRTCH", [1, 2, 1]) } },
+    G: { dir: "lofi", en: "Lo-Fi", es: "Kit G · lo-fi",
+      pads: { kick: P("SOFT", [1, 2, 1]), snare: P("BRUSH", [1, 2, 1]), ch: P("TICK", [1, 2, 1]), oh: P("SIZZLE", [1, 1, 1]),
+              clap: P("CLAP", [1, 1, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIM", [1, 1, 1]), bell: P("KEYS", [1, 1, 1]) } },
+    H: { dir: "latin2", en: "Latin Percussion", es: "Kit H · percusión latina",
+      pads: { kick: P("BOMBO", [1, 2, 1]), snare: P("TIMBAL", [1, 2, 1]), ch: P("GUIRO", [1, 1, 1]), oh: P("SHAKER", [1, 1, 1]),
+              clap: P("CLAVE", [1, 2, 1]), tom: P("CONGA", [1, 2, 1]), rim: P("BONGO", [1, 2, 1]), bell: P("AGOGO", [1, 1, 1]) } },
+    I: { dir: "live2", en: "Live Drums", es: "Kit I · batería en vivo",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("XSTICK", [1, 2, 1]), tom: P("FLOOR", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    J: { dir: "arena2", en: "Rock Arena", es: "Kit J · rock de estadio",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("CLAPS", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("STOMP", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    K: { dir: "jazzbrush2", en: "Jazz Brushes", es: "Kit K · jazz con escobillas",
+      pads: { kick: P("KICK", [1, 2, 1]), snare: P("BRUSH", [1, 2, 1]), ch: P("CHICK", [1, 2, 1]), oh: P("SWISH", [1, 2, 1]),
+              clap: P("SLAP", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("BASS", [1, 2, 1]) } },
+    /* AOG-DRUM-909-V1 (2026-10-05) — Jimmy: "REAL EVERYTHING if possible". Kit L is a real drum machine now: a Roland
+       TR-909 sampled by Janne G:son Berg from his own machine (the "TR-909 JGB pack" on Freesound, posted by altemark,
+       CC BY 4.0). Each pad sits where its page-made sound sat (its hats and ride a little louder, so they are heard). The
+       machine has no chord, so STAB is still drawn by the page. machine:1 = a drum machine, recorded: it stays under the
+       drum machine heading in the Sounds menu. */
+    L: { dir: "house909", en: "909 House", es: "Kit L · house 909", machine: 1,
+      pads: { kick: P("909", [1, 2, 1]), snare: P("SNARE", [1, 2, 1]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("CLAP", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("STAB", null, { made: 1 }) } },
+    M: { dir: "reggae2", en: "Reggae & Dub", es: "Kit M · reggae y dub",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 1]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("SYNTOM", null, { made: 1 }), tom: P("TOM", [1, 1, 1]), rim: P("XSTICK", [1, 2, 1]), bell: P("SKANK", [1, 2, 1]) } },
+    N: { dir: "afrobeat2", en: "Afrobeat", es: "Kit N · afrobeat",
+      pads: { kick: P("KICK", [1, 2, 1]), snare: P("SNARE", [1, 2, 1]), ch: P("SHAKER", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("DJEMBE", [1, 2, 1]), tom: P("CONGA", [1, 2, 1]), rim: P("STICKS", [1, 1, 1]), bell: P("BELL", [1, 1, 1]) } },
+    O: { dir: "marching2", en: "Marching Band", es: "Kit O · banda de marcha",
+      pads: { kick: P("BASS", [1, 2, 1]), snare: P("SNARE", [1, 2, 1]), ch: P("CLICK", [1, 1, 1]), oh: P("CYMBAL", [1, 1, 1]),
+              clap: P("ROLL", [1, 2, 1]), tom: P("TENOR", [1, 2, 1]), rim: P("RIM", [1, 1, 1]), bell: P("BELLS", [1, 1, 1]) } },
+    P: { dir: "studio2", en: "Studio Dry", es: "Kit P · sesión de estudio, seca",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("XSTICK", [1, 1, 1]), tom: P("FLOOR", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    Q: { dir: "bigroom2", en: "Big Room Rock", es: "Kit Q · rock en sala grande",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("HITOM", [1, 1, 1]), tom: P("FLOOR", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    R: { dir: "bigband2", en: "Big Band Swing", es: "Kit R · swing de big band",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("PEDAL", [1, 2, 1], { hat: 1 }), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("SIZZLE", [1, 1, 1]) } },
+    S: { dir: "prog2", en: "Prog Rock", es: "Kit S · rock progresivo, muchos toms",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("HITOM", [1, 1, 1]), tom: P("MIDTOM", [1, 1, 1]), rim: P("FLOOR", [1, 1, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    T: { dir: "groovemetal", en: "Groove Metal", es: "Kit T · groove metal",
+      pads: { kick: P("KICK", [1, 4, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("CHINA", [1, 1, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    /* AOG-DRUM-REAL-V2: five more kits after Jimmy's drummers (U Buddy Rich, W Jeff Porcaro, X John Bonham) */
+    U: { dir: "jazzclub2", en: "Jazz Club", es: "Kit U · club de jazz",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("PEDAL", [1, 2, 1], { hat: 1 }), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    V: { dir: "brushes", en: "Brush Ballad", es: "Kit V · balada con escobillas",
+      pads: { kick: P("KICK", [1, 2, 1]), snare: P("SNARE", [1, 2, 1]), ch: P("CHICK", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("STIR", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("FLUTTR", [1, 1, 1]) } },
+    W: { dir: "funk2", en: "Studio Funk", es: "Kit W · funk de estudio",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("XSTICK", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    X: { dir: "vintage70-2", en: "1970s Vintage", es: "Kit X · vintage de los años 70",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("TOM", [1, 1, 1]), tom: P("FLOOR", [1, 1, 1]), rim: P("PEDAL", [1, 2, 1], { hat: 1 }), bell: P("CRASH", [1, 1, 1]) } },
+    Y: { dir: "break2", en: "Hip-Hop Break", es: "Kit Y · break de hip-hop",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("XSTICK", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("FLOOR", [1, 1, 1]), bell: P("CRASH", [1, 1, 1]) } }
+  };
+  var IDS = ["D", "E", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "LS", "DB", "WD", "IN", "CB", "BZ", "ME2"];
+  /* ══ AOG-DRUM-PERC-V1 (2026-10-13) — HAND PERCUSSION, HAND DRUMS AND THE TABLA ══════════════════════════════════════
+     Jimmy: "DO them all." Four recorded kits, eight pads each (music-handoff/tools/drumkits/kits_perc.py): the school's
+     hand percussion; the djembe and cajón (with maracas, hand claps and the bell of a djembe group); the congas and
+     bongos; and the tabla. Every pad says what it is in plain words, in English and Spanish (en, es). drum: the pads of
+     one drum share it, so a new stroke stops the ring of the last one, as a hand on the skin does (a muted triangle
+     stops the open one; the bayan's ke stops its ghe). look: how the Drum Kit draws a pad that is not a drum ("small",
+     "cym"). Nearly every strength has two or three takes, played in turn. Real recordings, CC0: VCSL, Virtuosity Drums, Swirly Drums, FreePats World percussion, and dio_333's tabla
+     strokes (via Sonic Pi). The few strokes no free recording has are shaped here from the same drum's recordings,
+     and CREDITS.txt says which. A kit downloads only when it is picked, like every recorded kit. */
+  function W2(name, n, en, es, extra) { var o = { en: en, es: es }; if (extra) for (var k in extra) o[k] = extra[k]; return P(name, n, o); }
+  
+  
+  KITS.DB = K("electronic", "boombap2", "Deep Bass", "Bajo profundo", DK({
+    kick: ["KICK", [1, 2, 2], "Deep kick", "Bombo profundo"], snare: ["SNARE", [1, 2, 2], "Low snare", "Caja grave"],
+    ch: ["HAT", [1, 2, 1], "Hat", "Charles"], oh: ["OPEN", [1, 1, 1], "Open hat", "Charles abierto"],
+    clap: ["CLAP", [1, 2, 1], "Clap", "Palmas"], tom: ["LOWTOM", [1, 1, 1], "Sub tom", "Tom subgrave"],
+    rim: ["STICK", [1, 1, 1], "Click", "Clic"], bell: ["SCRTCH", [1, 2, 1], "DJ scratch", "Rayado de DJ"] }));
+  KITS.BZ = K("world", "latin2", "Brazilian · samba", "Brasil · samba", DK({
+    kick: ["BOMBO", [1, 2, 1], "Surdo", "Surdo"], snare: ["TIMBAL", [1, 2, 1], "Caixa", "Caixa"],
+    ch: ["GUIRO", [1, 1, 1], "Ganzá", "Ganzá"], oh: ["SHAKER", [1, 1, 1], "Chocalho", "Chocalho"],
+    clap: ["CLAVE", [1, 2, 1], "Palmas", "Palmas"], tom: ["CONGA", [1, 2, 1], "Repinique", "Repinique"],
+    rim: ["BONGO", [1, 2, 1], "Tamborim", "Tamborim"], bell: ["AGOGO", [1, 1, 1], "Agogô", "Agogó"] }));
+  KITS.ME2 = K("world", "mideast", "Middle Eastern · frame", "Medio Oriente · pandero", DK({
+    kick: ["DOUM", [2, 2, 2], "Doum", "Doum"], snare: ["TEK", [2, 2, 2], "Tek", "Tek"],
+    ch: ["KA", [2, 2, 2], "Ka", "Ka"], oh: ["PA", [2, 2, 2], "Pa", "Pa"],
+    clap: ["JINGLE", [2, 2, 2], "Jingles", "Sonajas"], tom: ["FRAMLO", [2, 2, 2], "Frame low", "Marco grave"],
+    rim: ["FRAMHI", [2, 2, 2], "Frame high", "Marco agudo"], bell: ["ZILLS", [1, 1, 1], "Zill", "Zill"] })); ══ AOG-DRUM-REAL-V1 (2026-10-04) — RECORDED DRUM KITS FOR THE DRUM MACHINE ═══════════════════════════════════
+   Jimmy: "I would love an authentic Drum kit as well." Five kits, P to T, made from one real kit: Big Rusty Drums by
+   Karoryfer Samples (CC0), a big early-1980s Szpaderski kit from Poland (24" kick, 14x8 snare, 14", 15", 18" and 22"
+   toms, Sabian hats and cymbals), recorded with close and overhead microphones. Each kit is the same recordings mixed
+   and processed another way (microphones, EQ, compression, a room, tuning, how long each sound rings), ahead of time,
+   into audio/drums/<kit>/ (mono MP3, 96 kbps, as the piano's). Credits: audio/drums/CREDITS.txt.
+   The five follow the drummers Jimmy named, and are called by their style, never by the player: P a polished studio
+   session kit (dry, a snare for ghost notes), Q a huge room (the open kick, a ringing snare, the far microphones),
+   R big-band swing (a small kick tuned up, a crisp snare, the hi-hat foot, a dark ride and a sizzle), S prog rock
+   (three toms tuned a fourth apart on pads 5 to 7), T groove metal (a clicky kick for double-kick runs, a big snare).
+
+   · A kit downloads only when it is picked (0.3 to 1.3 MB since AOG-DRUM-STEREO-V1), with one calm line while it gets ready.
+   · Every pad has three ways to be hit (soft, normal, accent), each its own recording, and a second take of the
+     sounds a beat uses most, so a pad played twice in a row does not sound copied. On kits P, Q and T an accent on
+     the ride plays its bell; on Q, R, S and T an accent on the snare is a rimshot.
+   · The machine treats a recorded kit as a built-in kit, like A to I: it never uses the ten seconds of sample memory.
+     Pads 1 and 2 leave raw and pads 3 to 8 pass the machine's filter, as a sample does. The era dial plays it as the
+     twelve-bit 26,040 Hz machine heard it (1987) or as recorded (2026).
+   · The page keeps all its own logic; it asks this file five things: is this a recorded kit (has), get it ready
+     (load), send its hits to an engine (post), which recording does this hit play (route), and what to show (label,
+     padNames, lineHtml, decorate, creditHtml). ════════════════════════════════════════════════════════════════════
+
+   ══ AOG-DRUM-REAL-V2 (2026-10-04) — EVERY KIT THAT IMITATES REAL DRUMS IS NOW REAL DRUMS ═══════════════════════════
+   Jimmy wants every instrument sound to be a real recording. Two changes, built by music-handoff/tools/drumkits/:
+   · Kits D, E, G to K and M to O used to be made on the page and imitated real drums and percussion. They are now
+     recordings, with the same letter, name and character, each pad as loud as its page-made sound was (the
+     near-silent closed hats of I, J, K and M, J's open hat and O's roll a little louder, so they sound clearly). Where no
+     recording of a sound passes the licence rules, the nearest real instrument plays and the pad says what it is:
+     D's finger snap and G's snap are a hand clap, H's maraca is a shaker, N's talking drum is a djembe.
+   · Five new kits after the drummers Jimmy named, on screen by style only: U jazz club (Buddy Rich), V brush ballad,
+     W studio funk (Jeff Porcaro), X 1970s vintage (John Bonham), Y hip-hop break; each with a beat to start from.
+   Kits A, B, C, F and L imitate electronic drum machines (synth voices, electro, the 808, the 909), whose sound is
+   made electronically on the real machines too; they stay made on the page. So does kit M's synth tom: a pad marked
+   made:1 is drawn by the page (the page's maker) inside an otherwise recorded kit.
+   The libraries, all CC0 (public domain): Big Rusty Drums, Swirly Drums and Gogodze Phu Vol II (Karoryfer Samples),
+   Virtuosity Drums (Versilian Studios and Karoryfer), the Versilian Community Sample Library and VS Chamber
+   Orchestra 2 Community Edition (Versilian Studios), jRhodes GM (Jeff Learman) and the "a" of Hadzi-Fia (Karoryfer).
+   Credits: audio/drums/CREDITS.txt. ══════════════════════════════════════════════════════════════════════════════
+
+   ══ AOG-DRUM-STEREO-V1 (2026-10-04) — THE CYMBALS, HATS AND HAND DRUMS IN TRUE STEREO ══════════════════════════════════
+   Jimmy: "REAL EVERYTHING if possible". Many of these recordings were made with two microphones standing apart (the
+   overheads, the room, the hand percussion). Their two sides hear a cymbal a little differently, so adding them into
+   one channel cancelled some pitches and not others: a hollow, phasey sound. Every pad whose two sides differ is now
+   built again in stereo from the same takes, as loud as before (music-handoff/tools/drumkits, AOG-DRUM-STEREO-V1);
+   pads recorded with one microphone stay mono. A kit with stereo pads moved to a new folder (dir ending in 2), since
+   the old files stay cached for a year. Here: a stereo file keeps both sides (hi2 and lo2 beside hi and lo), they are
+   cut and turned round together, and the engine plays the left side on the left and the right on the right; a mono
+   file plays as before. ════════════════════════════════════════════════════════════════════════════════════════ */
+(function (root) {
+  "use strict";
+  var BASE = "/audio/drums/", VER = "9";   /* 5: Kit Y's kicks stop ringing low into the next beat (kick_rattle.py --tail; Jimmy, 2026-10-06: "it sounds like a wind up") · 4: the snare-wire buzz in eight kits' kicks quieted (music-handoff/tools/drumkits/kick_rattle.py; Jimmy, 2026-10-06: "a spring before the snare") · 3: Kit T's kick made again with its body, so it is a drum, not a stick (Jimmy, 2026-10-04) (2 was its two hard kicks brought under full scale) */
+  var HI = 44100, LO = 26040;
+  /* A pad: the name it shows, the file it plays (name-s / name-m / name-h, numbered when there are two or more takes),
+     and how many takes each layer has: [soft, normal, hard]. hat:1 = it shuts the open hat, as a foot does.
+     made:1 = the page draws this pad itself (an electronic sound inside a recorded kit). */
+  function P(name, n, extra) { var o = { name: name, n: n || [0, 0, 0] }; if (extra) for (var k in extra) o[k] = extra[k]; return o; }
+  /* the recorded kits. P to T and U to Y follow the drummers Jimmy named; on screen they go by style, never by player */
+  var KITS = {
+    /* AOG-DRUM-REAL-V2: the kits that used to be made on the page, now recorded (same letter, name and character) */
+    D: { dir: "dusty2", en: "Dusty Breaks", es: "Kit D · breaks polvorientos",
+      pads: { kick: P("THUMP", [1, 2, 2]), snare: P("CRACK", [1, 2, 2]), ch: P("SHAKER", [1, 2, 1]), oh: P("TAMB", [1, 1, 1]),
+              clap: P("CLAP", [1, 1, 1]), tom: P("TIMBAL", [1, 2, 1]), rim: P("BLOCK", [1, 2, 1]), bell: P("TRIANG", [1, 1, 1]) } },
+    E: { dir: "boombap2", en: "Boom Bap", es: "Kit E · boom bap",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("CLAP", [1, 2, 1]), tom: P("LOWTOM", [1, 1, 1]), rim: P("STICK", [1, 1, 1]), bell: P("SCRTCH", [1, 2, 1]) } },
+    G: { dir: "lofi", en: "Lo-Fi", es: "Kit G · lo-fi",
+      pads: { kick: P("SOFT", [1, 2, 1]), snare: P("BRUSH", [1, 2, 1]), ch: P("TICK", [1, 2, 1]), oh: P("SIZZLE", [1, 1, 1]),
+              clap: P("CLAP", [1, 1, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIM", [1, 1, 1]), bell: P("KEYS", [1, 1, 1]) } },
+    H: { dir: "latin2", en: "Latin Percussion", es: "Kit H · percusión latina",
+      pads: { kick: P("BOMBO", [1, 2, 1]), snare: P("TIMBAL", [1, 2, 1]), ch: P("GUIRO", [1, 1, 1]), oh: P("SHAKER", [1, 1, 1]),
+              clap: P("CLAVE", [1, 2, 1]), tom: P("CONGA", [1, 2, 1]), rim: P("BONGO", [1, 2, 1]), bell: P("AGOGO", [1, 1, 1]) } },
+    I: { dir: "live2", en: "Live Drums", es: "Kit I · batería en vivo",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("XSTICK", [1, 2, 1]), tom: P("FLOOR", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    J: { dir: "arena2", en: "Rock Arena", es: "Kit J · rock de estadio",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("CLAPS", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("STOMP", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    K: { dir: "jazzbrush2", en: "Jazz Brushes", es: "Kit K · jazz con escobillas",
+      pads: { kick: P("KICK", [1, 2, 1]), snare: P("BRUSH", [1, 2, 1]), ch: P("CHICK", [1, 2, 1]), oh: P("SWISH", [1, 2, 1]),
+              clap: P("SLAP", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("BASS", [1, 2, 1]) } },
+    /* AOG-DRUM-909-V1 (2026-10-05) — Jimmy: "REAL EVERYTHING if possible". Kit L is a real drum machine now: a Roland
+       TR-909 sampled by Janne G:son Berg from his own machine (the "TR-909 JGB pack" on Freesound, posted by altemark,
+       CC BY 4.0). Each pad sits where its page-made sound sat (its hats and ride a little louder, so they are heard). The
+       machine has no chord, so STAB is still drawn by the page. machine:1 = a drum machine, recorded: it stays under the
+       drum machine heading in the Sounds menu. */
+    L: { dir: "house909", en: "909 House", es: "Kit L · house 909", machine: 1,
+      pads: { kick: P("909", [1, 2, 1]), snare: P("SNARE", [1, 2, 1]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("CLAP", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("STAB", null, { made: 1 }) } },
+    M: { dir: "reggae2", en: "Reggae & Dub", es: "Kit M · reggae y dub",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 1]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("SYNTOM", null, { made: 1 }), tom: P("TOM", [1, 1, 1]), rim: P("XSTICK", [1, 2, 1]), bell: P("SKANK", [1, 2, 1]) } },
+    N: { dir: "afrobeat2", en: "Afrobeat", es: "Kit N · afrobeat",
+      pads: { kick: P("KICK", [1, 2, 1]), snare: P("SNARE", [1, 2, 1]), ch: P("SHAKER", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("DJEMBE", [1, 2, 1]), tom: P("CONGA", [1, 2, 1]), rim: P("STICKS", [1, 1, 1]), bell: P("BELL", [1, 1, 1]) } },
+    O: { dir: "marching2", en: "Marching Band", es: "Kit O · banda de marcha",
+      pads: { kick: P("BASS", [1, 2, 1]), snare: P("SNARE", [1, 2, 1]), ch: P("CLICK", [1, 1, 1]), oh: P("CYMBAL", [1, 1, 1]),
+              clap: P("ROLL", [1, 2, 1]), tom: P("TENOR", [1, 2, 1]), rim: P("RIM", [1, 1, 1]), bell: P("BELLS", [1, 1, 1]) } },
+    P: { dir: "studio2", en: "Studio Dry", es: "Kit P · sesión de estudio, seca",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("XSTICK", [1, 1, 1]), tom: P("FLOOR", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    Q: { dir: "bigroom2", en: "Big Room Rock", es: "Kit Q · rock en sala grande",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("HITOM", [1, 1, 1]), tom: P("FLOOR", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    R: { dir: "bigband2", en: "Big Band Swing", es: "Kit R · swing de big band",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("PEDAL", [1, 2, 1], { hat: 1 }), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("SIZZLE", [1, 1, 1]) } },
+    S: { dir: "prog2", en: "Prog Rock", es: "Kit S · rock progresivo, muchos toms",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("HITOM", [1, 1, 1]), tom: P("MIDTOM", [1, 1, 1]), rim: P("FLOOR", [1, 1, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    T: { dir: "groovemetal", en: "Groove Metal", es: "Kit T · groove metal",
+      pads: { kick: P("KICK", [1, 4, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("CHINA", [1, 1, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    /* AOG-DRUM-REAL-V2: five more kits after Jimmy's drummers (U Buddy Rich, W Jeff Porcaro, X John Bonham) */
+    U: { dir: "jazzclub2", en: "Jazz Club", es: "Kit U · club de jazz",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("PEDAL", [1, 2, 1], { hat: 1 }), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    V: { dir: "brushes", en: "Brush Ballad", es: "Kit V · balada con escobillas",
+      pads: { kick: P("KICK", [1, 2, 1]), snare: P("SNARE", [1, 2, 1]), ch: P("CHICK", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("STIR", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("FLUTTR", [1, 1, 1]) } },
+    W: { dir: "funk2", en: "Studio Funk", es: "Kit W · funk de estudio",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("XSTICK", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    X: { dir: "vintage70-2", en: "1970s Vintage", es: "Kit X · vintage de los años 70",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("TOM", [1, 1, 1]), tom: P("FLOOR", [1, 1, 1]), rim: P("PEDAL", [1, 2, 1], { hat: 1 }), bell: P("CRASH", [1, 1, 1]) } },
+    Y: { dir: "break2", en: "Hip-Hop Break", es: "Kit Y · break de hip-hop",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("XSTICK", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("FLOOR", [1, 1, 1]), bell: P("CRASH", [1, 1, 1]) } }
+  };
+  var IDS = ["D", "E", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "LS", "DB", "WD", "IN", "CB", "BZ", "ME2"];
+  /* ══ AOG-DRUM-PERC-V1 (2026-10-13) — HAND PERCUSSION, HAND DRUMS AND THE TABLA ══════════════════════════════════════
+     Jimmy: "DO them all." Four recorded kits, eight pads each (music-handoff/tools/drumkits/kits_perc.py): the school's
+     hand percussion; the djembe and cajón (with maracas, hand claps and the bell of a djembe group); the congas and
+     bongos; and the tabla. Every pad says what it is in plain words, in English and Spanish (en, es). drum: the pads of
+     one drum share it, so a new stroke stops the ring of the last one, as a hand on the skin does (a muted triangle
+     stops the open one; the bayan's ke stops its ghe). look: how the Drum Kit draws a pad that is not a drum ("small",
+     "cym"). Nearly every strength has two or three takes, played in turn. Real recordings, CC0: VCSL, Virtuosity Drums, Swirly Drums, FreePats World percussion, and dio_333's tabla
+     strokes (via Sonic Pi). The few strokes no free recording has are shaped here from the same drum's recordings,
+     and CREDITS.txt says which. A kit downloads only when it is picked, like every recorded kit. */
+  function W2(name, n, en, es, extra) { var o = { en: en, es: es }; if (extra) for (var k in extra) o[k] = extra[k]; return P(name, n, o); }
+  
+  
+  KITS.DB = K("electronic", "boombap2", "Deep Bass", "Bajo profundo", DK({
+    kick: ["KICK", [1, 2, 2], "Deep kick", "Bombo profundo"], snare: ["SNARE", [1, 2, 2], "Low snare", "Caja grave"],
+    ch: ["HAT", [1, 2, 1], "Hat", "Charles"], oh: ["OPEN", [1, 1, 1], "Open hat", "Charles abierto"],
+    clap: ["CLAP", [1, 2, 1], "Clap", "Palmas"], tom: ["LOWTOM", [1, 1, 1], "Sub tom", "Tom subgrave"],
+    rim: ["STICK", [1, 1, 1], "Click", "Clic"], bell: ["SCRTCH", [1, 2, 1], "DJ scratch", "Rayado de DJ"] }));
+  KITS.BZ = K("world", "latin2", "Brazilian · samba", "Brasil · samba", DK({
+    kick: ["BOMBO", [1, 2, 1], "Surdo", "Surdo"], snare: ["TIMBAL", [1, 2, 1], "Caixa", "Caixa"],
+    ch: ["GUIRO", [1, 1, 1], "Ganzá", "Ganzá"], oh: ["SHAKER", [1, 1, 1], "Chocalho", "Chocalho"],
+    clap: ["CLAVE", [1, 2, 1], "Palmas", "Palmas"], tom: ["CONGA", [1, 2, 1], "Repinique", "Repinique"],
+    rim: ["BONGO", [1, 2, 1], "Tamborim", "Tamborim"], bell: ["AGOGO", [1, 1, 1], "Agogô", "Agogó"] }));
+  KITS.ME2 = K("world", "mideast", "Middle Eastern · frame", "Medio Oriente · pandero", DK({
+    kick: ["DOUM", [2, 2, 2], "Doum", "Doum"], snare: ["TEK", [2, 2, 2], "Tek", "Tek"],
+    ch: ["KA", [2, 2, 2], "Ka", "Ka"], oh: ["PA", [2, 2, 2], "Pa", "Pa"],
+    clap: ["JINGLE", [2, 2, 2], "Jingles", "Sonajas"], tom: ["FRAMLO", [2, 2, 2], "Frame low", "Marco grave"],
+    rim: ["FRAMHI", [2, 2, 2], "Frame high", "Marco agudo"], bell: ["ZILLS", [1, 1, 1], "Zill", "Zill"] }));
+  KITS.WD = K("world", "handdrums", "West African · djembe", "África occidental · yembé", DK({
+    kick: ["DJBASS", [2, 2, 2], "Djembe bass", "Yembé grave"], snare: ["DJTONE", [2, 2, 2], "Djembe tone", "Yembé tono"],
+    ch: ["DJSLAP", [2, 2, 2], "Djembe slap", "Yembé slap"], oh: ["MARACA", [2, 2, 2], "Maracas", "Maracas"],
+    clap: ["CLAP", [1, 2, 2], "Clap", "Palmas"], tom: ["CAJBASS", [2, 2, 2], "Cajón", "Cajón"],
+    rim: ["CAJSLAP", [2, 2, 2], "Cajón slap", "Cajón golpe"], bell: ["COWBELL", [1, 1, 1], "Cowbell", "Cencerro"] })); ══ AOG-DRUM-REAL-V1 (2026-10-04) — RECORDED DRUM KITS FOR THE DRUM MACHINE ═══════════════════════════════════
+   Jimmy: "I would love an authentic Drum kit as well." Five kits, P to T, made from one real kit: Big Rusty Drums by
+   Karoryfer Samples (CC0), a big early-1980s Szpaderski kit from Poland (24" kick, 14x8 snare, 14", 15", 18" and 22"
+   toms, Sabian hats and cymbals), recorded with close and overhead microphones. Each kit is the same recordings mixed
+   and processed another way (microphones, EQ, compression, a room, tuning, how long each sound rings), ahead of time,
+   into audio/drums/<kit>/ (mono MP3, 96 kbps, as the piano's). Credits: audio/drums/CREDITS.txt.
+   The five follow the drummers Jimmy named, and are called by their style, never by the player: P a polished studio
+   session kit (dry, a snare for ghost notes), Q a huge room (the open kick, a ringing snare, the far microphones),
+   R big-band swing (a small kick tuned up, a crisp snare, the hi-hat foot, a dark ride and a sizzle), S prog rock
+   (three toms tuned a fourth apart on pads 5 to 7), T groove metal (a clicky kick for double-kick runs, a big snare).
+
+   · A kit downloads only when it is picked (0.3 to 1.3 MB since AOG-DRUM-STEREO-V1), with one calm line while it gets ready.
+   · Every pad has three ways to be hit (soft, normal, accent), each its own recording, and a second take of the
+     sounds a beat uses most, so a pad played twice in a row does not sound copied. On kits P, Q and T an accent on
+     the ride plays its bell; on Q, R, S and T an accent on the snare is a rimshot.
+   · The machine treats a recorded kit as a built-in kit, like A to I: it never uses the ten seconds of sample memory.
+     Pads 1 and 2 leave raw and pads 3 to 8 pass the machine's filter, as a sample does. The era dial plays it as the
+     twelve-bit 26,040 Hz machine heard it (1987) or as recorded (2026).
+   · The page keeps all its own logic; it asks this file five things: is this a recorded kit (has), get it ready
+     (load), send its hits to an engine (post), which recording does this hit play (route), and what to show (label,
+     padNames, lineHtml, decorate, creditHtml). ════════════════════════════════════════════════════════════════════
+
+   ══ AOG-DRUM-REAL-V2 (2026-10-04) — EVERY KIT THAT IMITATES REAL DRUMS IS NOW REAL DRUMS ═══════════════════════════
+   Jimmy wants every instrument sound to be a real recording. Two changes, built by music-handoff/tools/drumkits/:
+   · Kits D, E, G to K and M to O used to be made on the page and imitated real drums and percussion. They are now
+     recordings, with the same letter, name and character, each pad as loud as its page-made sound was (the
+     near-silent closed hats of I, J, K and M, J's open hat and O's roll a little louder, so they sound clearly). Where no
+     recording of a sound passes the licence rules, the nearest real instrument plays and the pad says what it is:
+     D's finger snap and G's snap are a hand clap, H's maraca is a shaker, N's talking drum is a djembe.
+   · Five new kits after the drummers Jimmy named, on screen by style only: U jazz club (Buddy Rich), V brush ballad,
+     W studio funk (Jeff Porcaro), X 1970s vintage (John Bonham), Y hip-hop break; each with a beat to start from.
+   Kits A, B, C, F and L imitate electronic drum machines (synth voices, electro, the 808, the 909), whose sound is
+   made electronically on the real machines too; they stay made on the page. So does kit M's synth tom: a pad marked
+   made:1 is drawn by the page (the page's maker) inside an otherwise recorded kit.
+   The libraries, all CC0 (public domain): Big Rusty Drums, Swirly Drums and Gogodze Phu Vol II (Karoryfer Samples),
+   Virtuosity Drums (Versilian Studios and Karoryfer), the Versilian Community Sample Library and VS Chamber
+   Orchestra 2 Community Edition (Versilian Studios), jRhodes GM (Jeff Learman) and the "a" of Hadzi-Fia (Karoryfer).
+   Credits: audio/drums/CREDITS.txt. ══════════════════════════════════════════════════════════════════════════════
+
+   ══ AOG-DRUM-STEREO-V1 (2026-10-04) — THE CYMBALS, HATS AND HAND DRUMS IN TRUE STEREO ══════════════════════════════════
+   Jimmy: "REAL EVERYTHING if possible". Many of these recordings were made with two microphones standing apart (the
+   overheads, the room, the hand percussion). Their two sides hear a cymbal a little differently, so adding them into
+   one channel cancelled some pitches and not others: a hollow, phasey sound. Every pad whose two sides differ is now
+   built again in stereo from the same takes, as loud as before (music-handoff/tools/drumkits, AOG-DRUM-STEREO-V1);
+   pads recorded with one microphone stay mono. A kit with stereo pads moved to a new folder (dir ending in 2), since
+   the old files stay cached for a year. Here: a stereo file keeps both sides (hi2 and lo2 beside hi and lo), they are
+   cut and turned round together, and the engine plays the left side on the left and the right on the right; a mono
+   file plays as before. ════════════════════════════════════════════════════════════════════════════════════════ */
+(function (root) {
+  "use strict";
+  var BASE = "/audio/drums/", VER = "9";   /* 5: Kit Y's kicks stop ringing low into the next beat (kick_rattle.py --tail; Jimmy, 2026-10-06: "it sounds like a wind up") · 4: the snare-wire buzz in eight kits' kicks quieted (music-handoff/tools/drumkits/kick_rattle.py; Jimmy, 2026-10-06: "a spring before the snare") · 3: Kit T's kick made again with its body, so it is a drum, not a stick (Jimmy, 2026-10-04) (2 was its two hard kicks brought under full scale) */
+  var HI = 44100, LO = 26040;
+  /* A pad: the name it shows, the file it plays (name-s / name-m / name-h, numbered when there are two or more takes),
+     and how many takes each layer has: [soft, normal, hard]. hat:1 = it shuts the open hat, as a foot does.
+     made:1 = the page draws this pad itself (an electronic sound inside a recorded kit). */
+  function P(name, n, extra) { var o = { name: name, n: n || [0, 0, 0] }; if (extra) for (var k in extra) o[k] = extra[k]; return o; }
+  /* the recorded kits. P to T and U to Y follow the drummers Jimmy named; on screen they go by style, never by player */
+  var KITS = {
+    /* AOG-DRUM-REAL-V2: the kits that used to be made on the page, now recorded (same letter, name and character) */
+    D: { dir: "dusty2", en: "Dusty Breaks", es: "Kit D · breaks polvorientos",
+      pads: { kick: P("THUMP", [1, 2, 2]), snare: P("CRACK", [1, 2, 2]), ch: P("SHAKER", [1, 2, 1]), oh: P("TAMB", [1, 1, 1]),
+              clap: P("CLAP", [1, 1, 1]), tom: P("TIMBAL", [1, 2, 1]), rim: P("BLOCK", [1, 2, 1]), bell: P("TRIANG", [1, 1, 1]) } },
+    E: { dir: "boombap2", en: "Boom Bap", es: "Kit E · boom bap",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("CLAP", [1, 2, 1]), tom: P("LOWTOM", [1, 1, 1]), rim: P("STICK", [1, 1, 1]), bell: P("SCRTCH", [1, 2, 1]) } },
+    G: { dir: "lofi", en: "Lo-Fi", es: "Kit G · lo-fi",
+      pads: { kick: P("SOFT", [1, 2, 1]), snare: P("BRUSH", [1, 2, 1]), ch: P("TICK", [1, 2, 1]), oh: P("SIZZLE", [1, 1, 1]),
+              clap: P("CLAP", [1, 1, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIM", [1, 1, 1]), bell: P("KEYS", [1, 1, 1]) } },
+    H: { dir: "latin2", en: "Latin Percussion", es: "Kit H · percusión latina",
+      pads: { kick: P("BOMBO", [1, 2, 1]), snare: P("TIMBAL", [1, 2, 1]), ch: P("GUIRO", [1, 1, 1]), oh: P("SHAKER", [1, 1, 1]),
+              clap: P("CLAVE", [1, 2, 1]), tom: P("CONGA", [1, 2, 1]), rim: P("BONGO", [1, 2, 1]), bell: P("AGOGO", [1, 1, 1]) } },
+    I: { dir: "live2", en: "Live Drums", es: "Kit I · batería en vivo",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("XSTICK", [1, 2, 1]), tom: P("FLOOR", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    J: { dir: "arena2", en: "Rock Arena", es: "Kit J · rock de estadio",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("CLAPS", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("STOMP", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    K: { dir: "jazzbrush2", en: "Jazz Brushes", es: "Kit K · jazz con escobillas",
+      pads: { kick: P("KICK", [1, 2, 1]), snare: P("BRUSH", [1, 2, 1]), ch: P("CHICK", [1, 2, 1]), oh: P("SWISH", [1, 2, 1]),
+              clap: P("SLAP", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("BASS", [1, 2, 1]) } },
+    /* AOG-DRUM-909-V1 (2026-10-05) — Jimmy: "REAL EVERYTHING if possible". Kit L is a real drum machine now: a Roland
+       TR-909 sampled by Janne G:son Berg from his own machine (the "TR-909 JGB pack" on Freesound, posted by altemark,
+       CC BY 4.0). Each pad sits where its page-made sound sat (its hats and ride a little louder, so they are heard). The
+       machine has no chord, so STAB is still drawn by the page. machine:1 = a drum machine, recorded: it stays under the
+       drum machine heading in the Sounds menu. */
+    L: { dir: "house909", en: "909 House", es: "Kit L · house 909", machine: 1,
+      pads: { kick: P("909", [1, 2, 1]), snare: P("SNARE", [1, 2, 1]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("CLAP", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("STAB", null, { made: 1 }) } },
+    M: { dir: "reggae2", en: "Reggae & Dub", es: "Kit M · reggae y dub",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 1]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("SYNTOM", null, { made: 1 }), tom: P("TOM", [1, 1, 1]), rim: P("XSTICK", [1, 2, 1]), bell: P("SKANK", [1, 2, 1]) } },
+    N: { dir: "afrobeat2", en: "Afrobeat", es: "Kit N · afrobeat",
+      pads: { kick: P("KICK", [1, 2, 1]), snare: P("SNARE", [1, 2, 1]), ch: P("SHAKER", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("DJEMBE", [1, 2, 1]), tom: P("CONGA", [1, 2, 1]), rim: P("STICKS", [1, 1, 1]), bell: P("BELL", [1, 1, 1]) } },
+    O: { dir: "marching2", en: "Marching Band", es: "Kit O · banda de marcha",
+      pads: { kick: P("BASS", [1, 2, 1]), snare: P("SNARE", [1, 2, 1]), ch: P("CLICK", [1, 1, 1]), oh: P("CYMBAL", [1, 1, 1]),
+              clap: P("ROLL", [1, 2, 1]), tom: P("TENOR", [1, 2, 1]), rim: P("RIM", [1, 1, 1]), bell: P("BELLS", [1, 1, 1]) } },
+    P: { dir: "studio2", en: "Studio Dry", es: "Kit P · sesión de estudio, seca",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("XSTICK", [1, 1, 1]), tom: P("FLOOR", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    Q: { dir: "bigroom2", en: "Big Room Rock", es: "Kit Q · rock en sala grande",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("HITOM", [1, 1, 1]), tom: P("FLOOR", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    R: { dir: "bigband2", en: "Big Band Swing", es: "Kit R · swing de big band",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("PEDAL", [1, 2, 1], { hat: 1 }), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("SIZZLE", [1, 1, 1]) } },
+    S: { dir: "prog2", en: "Prog Rock", es: "Kit S · rock progresivo, muchos toms",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("HITOM", [1, 1, 1]), tom: P("MIDTOM", [1, 1, 1]), rim: P("FLOOR", [1, 1, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    T: { dir: "groovemetal", en: "Groove Metal", es: "Kit T · groove metal",
+      pads: { kick: P("KICK", [1, 4, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("CHINA", [1, 1, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    /* AOG-DRUM-REAL-V2: five more kits after Jimmy's drummers (U Buddy Rich, W Jeff Porcaro, X John Bonham) */
+    U: { dir: "jazzclub2", en: "Jazz Club", es: "Kit U · club de jazz",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("PEDAL", [1, 2, 1], { hat: 1 }), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    V: { dir: "brushes", en: "Brush Ballad", es: "Kit V · balada con escobillas",
+      pads: { kick: P("KICK", [1, 2, 1]), snare: P("SNARE", [1, 2, 1]), ch: P("CHICK", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("STIR", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("FLUTTR", [1, 1, 1]) } },
+    W: { dir: "funk2", en: "Studio Funk", es: "Kit W · funk de estudio",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("XSTICK", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    X: { dir: "vintage70-2", en: "1970s Vintage", es: "Kit X · vintage de los años 70",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("TOM", [1, 1, 1]), tom: P("FLOOR", [1, 1, 1]), rim: P("PEDAL", [1, 2, 1], { hat: 1 }), bell: P("CRASH", [1, 1, 1]) } },
+    Y: { dir: "break2", en: "Hip-Hop Break", es: "Kit Y · break de hip-hop",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("XSTICK", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("FLOOR", [1, 1, 1]), bell: P("CRASH", [1, 1, 1]) } }
+  };
+  var IDS = ["D", "E", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "LS", "DB", "WD", "IN", "CB", "BZ", "ME2"];
+  /* ══ AOG-DRUM-PERC-V1 (2026-10-13) — HAND PERCUSSION, HAND DRUMS AND THE TABLA ══════════════════════════════════════
+     Jimmy: "DO them all." Four recorded kits, eight pads each (music-handoff/tools/drumkits/kits_perc.py): the school's
+     hand percussion; the djembe and cajón (with maracas, hand claps and the bell of a djembe group); the congas and
+     bongos; and the tabla. Every pad says what it is in plain words, in English and Spanish (en, es). drum: the pads of
+     one drum share it, so a new stroke stops the ring of the last one, as a hand on the skin does (a muted triangle
+     stops the open one; the bayan's ke stops its ghe). look: how the Drum Kit draws a pad that is not a drum ("small",
+     "cym"). Nearly every strength has two or three takes, played in turn. Real recordings, CC0: VCSL, Virtuosity Drums, Swirly Drums, FreePats World percussion, and dio_333's tabla
+     strokes (via Sonic Pi). The few strokes no free recording has are shaped here from the same drum's recordings,
+     and CREDITS.txt says which. A kit downloads only when it is picked, like every recorded kit. */
+  function W2(name, n, en, es, extra) { var o = { en: en, es: es }; if (extra) for (var k in extra) o[k] = extra[k]; return P(name, n, o); }
+  
+  
+  KITS.DB = K("electronic", "boombap2", "Deep Bass", "Bajo profundo", DK({
+    kick: ["KICK", [1, 2, 2], "Deep kick", "Bombo profundo"], snare: ["SNARE", [1, 2, 2], "Low snare", "Caja grave"],
+    ch: ["HAT", [1, 2, 1], "Hat", "Charles"], oh: ["OPEN", [1, 1, 1], "Open hat", "Charles abierto"],
+    clap: ["CLAP", [1, 2, 1], "Clap", "Palmas"], tom: ["LOWTOM", [1, 1, 1], "Sub tom", "Tom subgrave"],
+    rim: ["STICK", [1, 1, 1], "Click", "Clic"], bell: ["SCRTCH", [1, 2, 1], "DJ scratch", "Rayado de DJ"] }));
+  KITS.BZ = K("world", "latin2", "Brazilian · samba", "Brasil · samba", DK({
+    kick: ["BOMBO", [1, 2, 1], "Surdo", "Surdo"], snare: ["TIMBAL", [1, 2, 1], "Caixa", "Caixa"],
+    ch: ["GUIRO", [1, 1, 1], "Ganzá", "Ganzá"], oh: ["SHAKER", [1, 1, 1], "Chocalho", "Chocalho"],
+    clap: ["CLAVE", [1, 2, 1], "Palmas", "Palmas"], tom: ["CONGA", [1, 2, 1], "Repinique", "Repinique"],
+    rim: ["BONGO", [1, 2, 1], "Tamborim", "Tamborim"], bell: ["AGOGO", [1, 1, 1], "Agogô", "Agogó"] }));
+  KITS.ME2 = K("world", "mideast", "Middle Eastern · frame", "Medio Oriente · pandero", DK({
+    kick: ["DOUM", [2, 2, 2], "Doum", "Doum"], snare: ["TEK", [2, 2, 2], "Tek", "Tek"],
+    ch: ["KA", [2, 2, 2], "Ka", "Ka"], oh: ["PA", [2, 2, 2], "Pa", "Pa"],
+    clap: ["JINGLE", [2, 2, 2], "Jingles", "Sonajas"], tom: ["FRAMLO", [2, 2, 2], "Frame low", "Marco grave"],
+    rim: ["FRAMHI", [2, 2, 2], "Frame high", "Marco agudo"], bell: ["ZILLS", [1, 1, 1], "Zill", "Zill"] }));
+  KITS.WD = K("world", "handdrums", "West African · djembe", "África occidental · yembé", DK({
+    kick: ["DJBASS", [2, 2, 2], "Djembe bass", "Yembé grave"], snare: ["DJTONE", [2, 2, 2], "Djembe tone", "Yembé tono"],
+    ch: ["DJSLAP", [2, 2, 2], "Djembe slap", "Yembé slap"], oh: ["MARACA", [2, 2, 2], "Maracas", "Maracas"],
+    clap: ["CLAP", [1, 2, 2], "Clap", "Palmas"], tom: ["CAJBASS", [2, 2, 2], "Cajón", "Cajón"],
+    rim: ["CAJSLAP", [2, 2, 2], "Cajón slap", "Cajón golpe"], bell: ["COWBELL", [1, 1, 1], "Cowbell", "Cencerro"] }));
+  KITS.IN = K("world", "tabla", "Indian · tabla", "India · tabla", DK({
+    kick: ["GHE", [2, 2, 2], "Bayan · ghe", "Bayan · ghe"], snare: ["NA", [1, 1, 1], "Dayan · na", "Dayan · na"],
+    ch: ["TE", [2, 2, 2], "Dayan · te", "Dayan · te"], oh: ["TIN", [2, 2, 2], "Dayan · tin", "Dayan · tin"],
+    clap: ["TUN", [2, 2, 2], "Dayan · tun", "Dayan · tun"], tom: ["DHA", [2, 2, 2], "Dha", "Dha"],
+    rim: ["KE", [2, 2, 2], "Ke", "Ke"], bell: ["GLIDE", [1, 2, 2], "Glide", "Deslizamiento"] })); ══ AOG-DRUM-REAL-V1 (2026-10-04) — RECORDED DRUM KITS FOR THE DRUM MACHINE ═══════════════════════════════════
+   Jimmy: "I would love an authentic Drum kit as well." Five kits, P to T, made from one real kit: Big Rusty Drums by
+   Karoryfer Samples (CC0), a big early-1980s Szpaderski kit from Poland (24" kick, 14x8 snare, 14", 15", 18" and 22"
+   toms, Sabian hats and cymbals), recorded with close and overhead microphones. Each kit is the same recordings mixed
+   and processed another way (microphones, EQ, compression, a room, tuning, how long each sound rings), ahead of time,
+   into audio/drums/<kit>/ (mono MP3, 96 kbps, as the piano's). Credits: audio/drums/CREDITS.txt.
+   The five follow the drummers Jimmy named, and are called by their style, never by the player: P a polished studio
+   session kit (dry, a snare for ghost notes), Q a huge room (the open kick, a ringing snare, the far microphones),
+   R big-band swing (a small kick tuned up, a crisp snare, the hi-hat foot, a dark ride and a sizzle), S prog rock
+   (three toms tuned a fourth apart on pads 5 to 7), T groove metal (a clicky kick for double-kick runs, a big snare).
+
+   · A kit downloads only when it is picked (0.3 to 1.3 MB since AOG-DRUM-STEREO-V1), with one calm line while it gets ready.
+   · Every pad has three ways to be hit (soft, normal, accent), each its own recording, and a second take of the
+     sounds a beat uses most, so a pad played twice in a row does not sound copied. On kits P, Q and T an accent on
+     the ride plays its bell; on Q, R, S and T an accent on the snare is a rimshot.
+   · The machine treats a recorded kit as a built-in kit, like A to I: it never uses the ten seconds of sample memory.
+     Pads 1 and 2 leave raw and pads 3 to 8 pass the machine's filter, as a sample does. The era dial plays it as the
+     twelve-bit 26,040 Hz machine heard it (1987) or as recorded (2026).
+   · The page keeps all its own logic; it asks this file five things: is this a recorded kit (has), get it ready
+     (load), send its hits to an engine (post), which recording does this hit play (route), and what to show (label,
+     padNames, lineHtml, decorate, creditHtml). ════════════════════════════════════════════════════════════════════
+
+   ══ AOG-DRUM-REAL-V2 (2026-10-04) — EVERY KIT THAT IMITATES REAL DRUMS IS NOW REAL DRUMS ═══════════════════════════
+   Jimmy wants every instrument sound to be a real recording. Two changes, built by music-handoff/tools/drumkits/:
+   · Kits D, E, G to K and M to O used to be made on the page and imitated real drums and percussion. They are now
+     recordings, with the same letter, name and character, each pad as loud as its page-made sound was (the
+     near-silent closed hats of I, J, K and M, J's open hat and O's roll a little louder, so they sound clearly). Where no
+     recording of a sound passes the licence rules, the nearest real instrument plays and the pad says what it is:
+     D's finger snap and G's snap are a hand clap, H's maraca is a shaker, N's talking drum is a djembe.
+   · Five new kits after the drummers Jimmy named, on screen by style only: U jazz club (Buddy Rich), V brush ballad,
+     W studio funk (Jeff Porcaro), X 1970s vintage (John Bonham), Y hip-hop break; each with a beat to start from.
+   Kits A, B, C, F and L imitate electronic drum machines (synth voices, electro, the 808, the 909), whose sound is
+   made electronically on the real machines too; they stay made on the page. So does kit M's synth tom: a pad marked
+   made:1 is drawn by the page (the page's maker) inside an otherwise recorded kit.
+   The libraries, all CC0 (public domain): Big Rusty Drums, Swirly Drums and Gogodze Phu Vol II (Karoryfer Samples),
+   Virtuosity Drums (Versilian Studios and Karoryfer), the Versilian Community Sample Library and VS Chamber
+   Orchestra 2 Community Edition (Versilian Studios), jRhodes GM (Jeff Learman) and the "a" of Hadzi-Fia (Karoryfer).
+   Credits: audio/drums/CREDITS.txt. ══════════════════════════════════════════════════════════════════════════════
+
+   ══ AOG-DRUM-STEREO-V1 (2026-10-04) — THE CYMBALS, HATS AND HAND DRUMS IN TRUE STEREO ══════════════════════════════════
+   Jimmy: "REAL EVERYTHING if possible". Many of these recordings were made with two microphones standing apart (the
+   overheads, the room, the hand percussion). Their two sides hear a cymbal a little differently, so adding them into
+   one channel cancelled some pitches and not others: a hollow, phasey sound. Every pad whose two sides differ is now
+   built again in stereo from the same takes, as loud as before (music-handoff/tools/drumkits, AOG-DRUM-STEREO-V1);
+   pads recorded with one microphone stay mono. A kit with stereo pads moved to a new folder (dir ending in 2), since
+   the old files stay cached for a year. Here: a stereo file keeps both sides (hi2 and lo2 beside hi and lo), they are
+   cut and turned round together, and the engine plays the left side on the left and the right on the right; a mono
+   file plays as before. ════════════════════════════════════════════════════════════════════════════════════════ */
+(function (root) {
+  "use strict";
+  var BASE = "/audio/drums/", VER = "9";   /* 5: Kit Y's kicks stop ringing low into the next beat (kick_rattle.py --tail; Jimmy, 2026-10-06: "it sounds like a wind up") · 4: the snare-wire buzz in eight kits' kicks quieted (music-handoff/tools/drumkits/kick_rattle.py; Jimmy, 2026-10-06: "a spring before the snare") · 3: Kit T's kick made again with its body, so it is a drum, not a stick (Jimmy, 2026-10-04) (2 was its two hard kicks brought under full scale) */
+  var HI = 44100, LO = 26040;
+  /* A pad: the name it shows, the file it plays (name-s / name-m / name-h, numbered when there are two or more takes),
+     and how many takes each layer has: [soft, normal, hard]. hat:1 = it shuts the open hat, as a foot does.
+     made:1 = the page draws this pad itself (an electronic sound inside a recorded kit). */
+  function P(name, n, extra) { var o = { name: name, n: n || [0, 0, 0] }; if (extra) for (var k in extra) o[k] = extra[k]; return o; }
+  /* the recorded kits. P to T and U to Y follow the drummers Jimmy named; on screen they go by style, never by player */
+  var KITS = {
+    /* AOG-DRUM-REAL-V2: the kits that used to be made on the page, now recorded (same letter, name and character) */
+    D: { dir: "dusty2", en: "Dusty Breaks", es: "Kit D · breaks polvorientos",
+      pads: { kick: P("THUMP", [1, 2, 2]), snare: P("CRACK", [1, 2, 2]), ch: P("SHAKER", [1, 2, 1]), oh: P("TAMB", [1, 1, 1]),
+              clap: P("CLAP", [1, 1, 1]), tom: P("TIMBAL", [1, 2, 1]), rim: P("BLOCK", [1, 2, 1]), bell: P("TRIANG", [1, 1, 1]) } },
+    E: { dir: "boombap2", en: "Boom Bap", es: "Kit E · boom bap",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("CLAP", [1, 2, 1]), tom: P("LOWTOM", [1, 1, 1]), rim: P("STICK", [1, 1, 1]), bell: P("SCRTCH", [1, 2, 1]) } },
+    G: { dir: "lofi", en: "Lo-Fi", es: "Kit G · lo-fi",
+      pads: { kick: P("SOFT", [1, 2, 1]), snare: P("BRUSH", [1, 2, 1]), ch: P("TICK", [1, 2, 1]), oh: P("SIZZLE", [1, 1, 1]),
+              clap: P("CLAP", [1, 1, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIM", [1, 1, 1]), bell: P("KEYS", [1, 1, 1]) } },
+    H: { dir: "latin2", en: "Latin Percussion", es: "Kit H · percusión latina",
+      pads: { kick: P("BOMBO", [1, 2, 1]), snare: P("TIMBAL", [1, 2, 1]), ch: P("GUIRO", [1, 1, 1]), oh: P("SHAKER", [1, 1, 1]),
+              clap: P("CLAVE", [1, 2, 1]), tom: P("CONGA", [1, 2, 1]), rim: P("BONGO", [1, 2, 1]), bell: P("AGOGO", [1, 1, 1]) } },
+    I: { dir: "live2", en: "Live Drums", es: "Kit I · batería en vivo",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("XSTICK", [1, 2, 1]), tom: P("FLOOR", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    J: { dir: "arena2", en: "Rock Arena", es: "Kit J · rock de estadio",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("CLAPS", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("STOMP", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    K: { dir: "jazzbrush2", en: "Jazz Brushes", es: "Kit K · jazz con escobillas",
+      pads: { kick: P("KICK", [1, 2, 1]), snare: P("BRUSH", [1, 2, 1]), ch: P("CHICK", [1, 2, 1]), oh: P("SWISH", [1, 2, 1]),
+              clap: P("SLAP", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("BASS", [1, 2, 1]) } },
+    /* AOG-DRUM-909-V1 (2026-10-05) — Jimmy: "REAL EVERYTHING if possible". Kit L is a real drum machine now: a Roland
+       TR-909 sampled by Janne G:son Berg from his own machine (the "TR-909 JGB pack" on Freesound, posted by altemark,
+       CC BY 4.0). Each pad sits where its page-made sound sat (its hats and ride a little louder, so they are heard). The
+       machine has no chord, so STAB is still drawn by the page. machine:1 = a drum machine, recorded: it stays under the
+       drum machine heading in the Sounds menu. */
+    L: { dir: "house909", en: "909 House", es: "Kit L · house 909", machine: 1,
+      pads: { kick: P("909", [1, 2, 1]), snare: P("SNARE", [1, 2, 1]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("CLAP", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("STAB", null, { made: 1 }) } },
+    M: { dir: "reggae2", en: "Reggae & Dub", es: "Kit M · reggae y dub",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 1]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("SYNTOM", null, { made: 1 }), tom: P("TOM", [1, 1, 1]), rim: P("XSTICK", [1, 2, 1]), bell: P("SKANK", [1, 2, 1]) } },
+    N: { dir: "afrobeat2", en: "Afrobeat", es: "Kit N · afrobeat",
+      pads: { kick: P("KICK", [1, 2, 1]), snare: P("SNARE", [1, 2, 1]), ch: P("SHAKER", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("DJEMBE", [1, 2, 1]), tom: P("CONGA", [1, 2, 1]), rim: P("STICKS", [1, 1, 1]), bell: P("BELL", [1, 1, 1]) } },
+    O: { dir: "marching2", en: "Marching Band", es: "Kit O · banda de marcha",
+      pads: { kick: P("BASS", [1, 2, 1]), snare: P("SNARE", [1, 2, 1]), ch: P("CLICK", [1, 1, 1]), oh: P("CYMBAL", [1, 1, 1]),
+              clap: P("ROLL", [1, 2, 1]), tom: P("TENOR", [1, 2, 1]), rim: P("RIM", [1, 1, 1]), bell: P("BELLS", [1, 1, 1]) } },
+    P: { dir: "studio2", en: "Studio Dry", es: "Kit P · sesión de estudio, seca",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("XSTICK", [1, 1, 1]), tom: P("FLOOR", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    Q: { dir: "bigroom2", en: "Big Room Rock", es: "Kit Q · rock en sala grande",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("HITOM", [1, 1, 1]), tom: P("FLOOR", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    R: { dir: "bigband2", en: "Big Band Swing", es: "Kit R · swing de big band",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("PEDAL", [1, 2, 1], { hat: 1 }), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("SIZZLE", [1, 1, 1]) } },
+    S: { dir: "prog2", en: "Prog Rock", es: "Kit S · rock progresivo, muchos toms",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("HITOM", [1, 1, 1]), tom: P("MIDTOM", [1, 1, 1]), rim: P("FLOOR", [1, 1, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    T: { dir: "groovemetal", en: "Groove Metal", es: "Kit T · groove metal",
+      pads: { kick: P("KICK", [1, 4, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("CHINA", [1, 1, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    /* AOG-DRUM-REAL-V2: five more kits after Jimmy's drummers (U Buddy Rich, W Jeff Porcaro, X John Bonham) */
+    U: { dir: "jazzclub2", en: "Jazz Club", es: "Kit U · club de jazz",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("PEDAL", [1, 2, 1], { hat: 1 }), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    V: { dir: "brushes", en: "Brush Ballad", es: "Kit V · balada con escobillas",
+      pads: { kick: P("KICK", [1, 2, 1]), snare: P("SNARE", [1, 2, 1]), ch: P("CHICK", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("STIR", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("FLUTTR", [1, 1, 1]) } },
+    W: { dir: "funk2", en: "Studio Funk", es: "Kit W · funk de estudio",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("XSTICK", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    X: { dir: "vintage70-2", en: "1970s Vintage", es: "Kit X · vintage de los años 70",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("TOM", [1, 1, 1]), tom: P("FLOOR", [1, 1, 1]), rim: P("PEDAL", [1, 2, 1], { hat: 1 }), bell: P("CRASH", [1, 1, 1]) } },
+    Y: { dir: "break2", en: "Hip-Hop Break", es: "Kit Y · break de hip-hop",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("XSTICK", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("FLOOR", [1, 1, 1]), bell: P("CRASH", [1, 1, 1]) } }
+  };
+  var IDS = ["D", "E", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "LS", "DB", "WD", "IN", "CB", "BZ", "ME2"];
+  /* ══ AOG-DRUM-PERC-V1 (2026-10-13) — HAND PERCUSSION, HAND DRUMS AND THE TABLA ══════════════════════════════════════
+     Jimmy: "DO them all." Four recorded kits, eight pads each (music-handoff/tools/drumkits/kits_perc.py): the school's
+     hand percussion; the djembe and cajón (with maracas, hand claps and the bell of a djembe group); the congas and
+     bongos; and the tabla. Every pad says what it is in plain words, in English and Spanish (en, es). drum: the pads of
+     one drum share it, so a new stroke stops the ring of the last one, as a hand on the skin does (a muted triangle
+     stops the open one; the bayan's ke stops its ghe). look: how the Drum Kit draws a pad that is not a drum ("small",
+     "cym"). Nearly every strength has two or three takes, played in turn. Real recordings, CC0: VCSL, Virtuosity Drums, Swirly Drums, FreePats World percussion, and dio_333's tabla
+     strokes (via Sonic Pi). The few strokes no free recording has are shaped here from the same drum's recordings,
+     and CREDITS.txt says which. A kit downloads only when it is picked, like every recorded kit. */
+  function W2(name, n, en, es, extra) { var o = { en: en, es: es }; if (extra) for (var k in extra) o[k] = extra[k]; return P(name, n, o); }
+  
+  
+  KITS.DB = K("electronic", "boombap2", "Deep Bass", "Bajo profundo", DK({
+    kick: ["KICK", [1, 2, 2], "Deep kick", "Bombo profundo"], snare: ["SNARE", [1, 2, 2], "Low snare", "Caja grave"],
+    ch: ["HAT", [1, 2, 1], "Hat", "Charles"], oh: ["OPEN", [1, 1, 1], "Open hat", "Charles abierto"],
+    clap: ["CLAP", [1, 2, 1], "Clap", "Palmas"], tom: ["LOWTOM", [1, 1, 1], "Sub tom", "Tom subgrave"],
+    rim: ["STICK", [1, 1, 1], "Click", "Clic"], bell: ["SCRTCH", [1, 2, 1], "DJ scratch", "Rayado de DJ"] }));
+  KITS.BZ = K("world", "latin2", "Brazilian · samba", "Brasil · samba", DK({
+    kick: ["BOMBO", [1, 2, 1], "Surdo", "Surdo"], snare: ["TIMBAL", [1, 2, 1], "Caixa", "Caixa"],
+    ch: ["GUIRO", [1, 1, 1], "Ganzá", "Ganzá"], oh: ["SHAKER", [1, 1, 1], "Chocalho", "Chocalho"],
+    clap: ["CLAVE", [1, 2, 1], "Palmas", "Palmas"], tom: ["CONGA", [1, 2, 1], "Repinique", "Repinique"],
+    rim: ["BONGO", [1, 2, 1], "Tamborim", "Tamborim"], bell: ["AGOGO", [1, 1, 1], "Agogô", "Agogó"] }));
+  KITS.ME2 = K("world", "mideast", "Middle Eastern · frame", "Medio Oriente · pandero", DK({
+    kick: ["DOUM", [2, 2, 2], "Doum", "Doum"], snare: ["TEK", [2, 2, 2], "Tek", "Tek"],
+    ch: ["KA", [2, 2, 2], "Ka", "Ka"], oh: ["PA", [2, 2, 2], "Pa", "Pa"],
+    clap: ["JINGLE", [2, 2, 2], "Jingles", "Sonajas"], tom: ["FRAMLO", [2, 2, 2], "Frame low", "Marco grave"],
+    rim: ["FRAMHI", [2, 2, 2], "Frame high", "Marco agudo"], bell: ["ZILLS", [1, 1, 1], "Zill", "Zill"] }));
+  KITS.WD = K("world", "handdrums", "West African · djembe", "África occidental · yembé", DK({
+    kick: ["DJBASS", [2, 2, 2], "Djembe bass", "Yembé grave"], snare: ["DJTONE", [2, 2, 2], "Djembe tone", "Yembé tono"],
+    ch: ["DJSLAP", [2, 2, 2], "Djembe slap", "Yembé slap"], oh: ["MARACA", [2, 2, 2], "Maracas", "Maracas"],
+    clap: ["CLAP", [1, 2, 2], "Clap", "Palmas"], tom: ["CAJBASS", [2, 2, 2], "Cajón", "Cajón"],
+    rim: ["CAJSLAP", [2, 2, 2], "Cajón slap", "Cajón golpe"], bell: ["COWBELL", [1, 1, 1], "Cowbell", "Cencerro"] })); ══ AOG-DRUM-REAL-V1 (2026-10-04) — RECORDED DRUM KITS FOR THE DRUM MACHINE ═══════════════════════════════════
+   Jimmy: "I would love an authentic Drum kit as well." Five kits, P to T, made from one real kit: Big Rusty Drums by
+   Karoryfer Samples (CC0), a big early-1980s Szpaderski kit from Poland (24" kick, 14x8 snare, 14", 15", 18" and 22"
+   toms, Sabian hats and cymbals), recorded with close and overhead microphones. Each kit is the same recordings mixed
+   and processed another way (microphones, EQ, compression, a room, tuning, how long each sound rings), ahead of time,
+   into audio/drums/<kit>/ (mono MP3, 96 kbps, as the piano's). Credits: audio/drums/CREDITS.txt.
+   The five follow the drummers Jimmy named, and are called by their style, never by the player: P a polished studio
+   session kit (dry, a snare for ghost notes), Q a huge room (the open kick, a ringing snare, the far microphones),
+   R big-band swing (a small kick tuned up, a crisp snare, the hi-hat foot, a dark ride and a sizzle), S prog rock
+   (three toms tuned a fourth apart on pads 5 to 7), T groove metal (a clicky kick for double-kick runs, a big snare).
+
+   · A kit downloads only when it is picked (0.3 to 1.3 MB since AOG-DRUM-STEREO-V1), with one calm line while it gets ready.
+   · Every pad has three ways to be hit (soft, normal, accent), each its own recording, and a second take of the
+     sounds a beat uses most, so a pad played twice in a row does not sound copied. On kits P, Q and T an accent on
+     the ride plays its bell; on Q, R, S and T an accent on the snare is a rimshot.
+   · The machine treats a recorded kit as a built-in kit, like A to I: it never uses the ten seconds of sample memory.
+     Pads 1 and 2 leave raw and pads 3 to 8 pass the machine's filter, as a sample does. The era dial plays it as the
+     twelve-bit 26,040 Hz machine heard it (1987) or as recorded (2026).
+   · The page keeps all its own logic; it asks this file five things: is this a recorded kit (has), get it ready
+     (load), send its hits to an engine (post), which recording does this hit play (route), and what to show (label,
+     padNames, lineHtml, decorate, creditHtml). ════════════════════════════════════════════════════════════════════
+
+   ══ AOG-DRUM-REAL-V2 (2026-10-04) — EVERY KIT THAT IMITATES REAL DRUMS IS NOW REAL DRUMS ═══════════════════════════
+   Jimmy wants every instrument sound to be a real recording. Two changes, built by music-handoff/tools/drumkits/:
+   · Kits D, E, G to K and M to O used to be made on the page and imitated real drums and percussion. They are now
+     recordings, with the same letter, name and character, each pad as loud as its page-made sound was (the
+     near-silent closed hats of I, J, K and M, J's open hat and O's roll a little louder, so they sound clearly). Where no
+     recording of a sound passes the licence rules, the nearest real instrument plays and the pad says what it is:
+     D's finger snap and G's snap are a hand clap, H's maraca is a shaker, N's talking drum is a djembe.
+   · Five new kits after the drummers Jimmy named, on screen by style only: U jazz club (Buddy Rich), V brush ballad,
+     W studio funk (Jeff Porcaro), X 1970s vintage (John Bonham), Y hip-hop break; each with a beat to start from.
+   Kits A, B, C, F and L imitate electronic drum machines (synth voices, electro, the 808, the 909), whose sound is
+   made electronically on the real machines too; they stay made on the page. So does kit M's synth tom: a pad marked
+   made:1 is drawn by the page (the page's maker) inside an otherwise recorded kit.
+   The libraries, all CC0 (public domain): Big Rusty Drums, Swirly Drums and Gogodze Phu Vol II (Karoryfer Samples),
+   Virtuosity Drums (Versilian Studios and Karoryfer), the Versilian Community Sample Library and VS Chamber
+   Orchestra 2 Community Edition (Versilian Studios), jRhodes GM (Jeff Learman) and the "a" of Hadzi-Fia (Karoryfer).
+   Credits: audio/drums/CREDITS.txt. ══════════════════════════════════════════════════════════════════════════════
+
+   ══ AOG-DRUM-STEREO-V1 (2026-10-04) — THE CYMBALS, HATS AND HAND DRUMS IN TRUE STEREO ══════════════════════════════════
+   Jimmy: "REAL EVERYTHING if possible". Many of these recordings were made with two microphones standing apart (the
+   overheads, the room, the hand percussion). Their two sides hear a cymbal a little differently, so adding them into
+   one channel cancelled some pitches and not others: a hollow, phasey sound. Every pad whose two sides differ is now
+   built again in stereo from the same takes, as loud as before (music-handoff/tools/drumkits, AOG-DRUM-STEREO-V1);
+   pads recorded with one microphone stay mono. A kit with stereo pads moved to a new folder (dir ending in 2), since
+   the old files stay cached for a year. Here: a stereo file keeps both sides (hi2 and lo2 beside hi and lo), they are
+   cut and turned round together, and the engine plays the left side on the left and the right on the right; a mono
+   file plays as before. ════════════════════════════════════════════════════════════════════════════════════════ */
+(function (root) {
+  "use strict";
+  var BASE = "/audio/drums/", VER = "9";   /* 5: Kit Y's kicks stop ringing low into the next beat (kick_rattle.py --tail; Jimmy, 2026-10-06: "it sounds like a wind up") · 4: the snare-wire buzz in eight kits' kicks quieted (music-handoff/tools/drumkits/kick_rattle.py; Jimmy, 2026-10-06: "a spring before the snare") · 3: Kit T's kick made again with its body, so it is a drum, not a stick (Jimmy, 2026-10-04) (2 was its two hard kicks brought under full scale) */
+  var HI = 44100, LO = 26040;
+  /* A pad: the name it shows, the file it plays (name-s / name-m / name-h, numbered when there are two or more takes),
+     and how many takes each layer has: [soft, normal, hard]. hat:1 = it shuts the open hat, as a foot does.
+     made:1 = the page draws this pad itself (an electronic sound inside a recorded kit). */
+  function P(name, n, extra) { var o = { name: name, n: n || [0, 0, 0] }; if (extra) for (var k in extra) o[k] = extra[k]; return o; }
+  /* the recorded kits. P to T and U to Y follow the drummers Jimmy named; on screen they go by style, never by player */
+  var KITS = {
+    /* AOG-DRUM-REAL-V2: the kits that used to be made on the page, now recorded (same letter, name and character) */
+    D: { dir: "dusty2", en: "Dusty Breaks", es: "Kit D · breaks polvorientos",
+      pads: { kick: P("THUMP", [1, 2, 2]), snare: P("CRACK", [1, 2, 2]), ch: P("SHAKER", [1, 2, 1]), oh: P("TAMB", [1, 1, 1]),
+              clap: P("CLAP", [1, 1, 1]), tom: P("TIMBAL", [1, 2, 1]), rim: P("BLOCK", [1, 2, 1]), bell: P("TRIANG", [1, 1, 1]) } },
+    E: { dir: "boombap2", en: "Boom Bap", es: "Kit E · boom bap",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("CLAP", [1, 2, 1]), tom: P("LOWTOM", [1, 1, 1]), rim: P("STICK", [1, 1, 1]), bell: P("SCRTCH", [1, 2, 1]) } },
+    G: { dir: "lofi", en: "Lo-Fi", es: "Kit G · lo-fi",
+      pads: { kick: P("SOFT", [1, 2, 1]), snare: P("BRUSH", [1, 2, 1]), ch: P("TICK", [1, 2, 1]), oh: P("SIZZLE", [1, 1, 1]),
+              clap: P("CLAP", [1, 1, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIM", [1, 1, 1]), bell: P("KEYS", [1, 1, 1]) } },
+    H: { dir: "latin2", en: "Latin Percussion", es: "Kit H · percusión latina",
+      pads: { kick: P("BOMBO", [1, 2, 1]), snare: P("TIMBAL", [1, 2, 1]), ch: P("GUIRO", [1, 1, 1]), oh: P("SHAKER", [1, 1, 1]),
+              clap: P("CLAVE", [1, 2, 1]), tom: P("CONGA", [1, 2, 1]), rim: P("BONGO", [1, 2, 1]), bell: P("AGOGO", [1, 1, 1]) } },
+    I: { dir: "live2", en: "Live Drums", es: "Kit I · batería en vivo",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("XSTICK", [1, 2, 1]), tom: P("FLOOR", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    J: { dir: "arena2", en: "Rock Arena", es: "Kit J · rock de estadio",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("CLAPS", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("STOMP", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    K: { dir: "jazzbrush2", en: "Jazz Brushes", es: "Kit K · jazz con escobillas",
+      pads: { kick: P("KICK", [1, 2, 1]), snare: P("BRUSH", [1, 2, 1]), ch: P("CHICK", [1, 2, 1]), oh: P("SWISH", [1, 2, 1]),
+              clap: P("SLAP", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("BASS", [1, 2, 1]) } },
+    /* AOG-DRUM-909-V1 (2026-10-05) — Jimmy: "REAL EVERYTHING if possible". Kit L is a real drum machine now: a Roland
+       TR-909 sampled by Janne G:son Berg from his own machine (the "TR-909 JGB pack" on Freesound, posted by altemark,
+       CC BY 4.0). Each pad sits where its page-made sound sat (its hats and ride a little louder, so they are heard). The
+       machine has no chord, so STAB is still drawn by the page. machine:1 = a drum machine, recorded: it stays under the
+       drum machine heading in the Sounds menu. */
+    L: { dir: "house909", en: "909 House", es: "Kit L · house 909", machine: 1,
+      pads: { kick: P("909", [1, 2, 1]), snare: P("SNARE", [1, 2, 1]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("CLAP", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("STAB", null, { made: 1 }) } },
+    M: { dir: "reggae2", en: "Reggae & Dub", es: "Kit M · reggae y dub",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 1]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("SYNTOM", null, { made: 1 }), tom: P("TOM", [1, 1, 1]), rim: P("XSTICK", [1, 2, 1]), bell: P("SKANK", [1, 2, 1]) } },
+    N: { dir: "afrobeat2", en: "Afrobeat", es: "Kit N · afrobeat",
+      pads: { kick: P("KICK", [1, 2, 1]), snare: P("SNARE", [1, 2, 1]), ch: P("SHAKER", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("DJEMBE", [1, 2, 1]), tom: P("CONGA", [1, 2, 1]), rim: P("STICKS", [1, 1, 1]), bell: P("BELL", [1, 1, 1]) } },
+    O: { dir: "marching2", en: "Marching Band", es: "Kit O · banda de marcha",
+      pads: { kick: P("BASS", [1, 2, 1]), snare: P("SNARE", [1, 2, 1]), ch: P("CLICK", [1, 1, 1]), oh: P("CYMBAL", [1, 1, 1]),
+              clap: P("ROLL", [1, 2, 1]), tom: P("TENOR", [1, 2, 1]), rim: P("RIM", [1, 1, 1]), bell: P("BELLS", [1, 1, 1]) } },
+    P: { dir: "studio2", en: "Studio Dry", es: "Kit P · sesión de estudio, seca",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("XSTICK", [1, 1, 1]), tom: P("FLOOR", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    Q: { dir: "bigroom2", en: "Big Room Rock", es: "Kit Q · rock en sala grande",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("HITOM", [1, 1, 1]), tom: P("FLOOR", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    R: { dir: "bigband2", en: "Big Band Swing", es: "Kit R · swing de big band",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("PEDAL", [1, 2, 1], { hat: 1 }), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("SIZZLE", [1, 1, 1]) } },
+    S: { dir: "prog2", en: "Prog Rock", es: "Kit S · rock progresivo, muchos toms",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("HITOM", [1, 1, 1]), tom: P("MIDTOM", [1, 1, 1]), rim: P("FLOOR", [1, 1, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    T: { dir: "groovemetal", en: "Groove Metal", es: "Kit T · groove metal",
+      pads: { kick: P("KICK", [1, 4, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("CHINA", [1, 1, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    /* AOG-DRUM-REAL-V2: five more kits after Jimmy's drummers (U Buddy Rich, W Jeff Porcaro, X John Bonham) */
+    U: { dir: "jazzclub2", en: "Jazz Club", es: "Kit U · club de jazz",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("PEDAL", [1, 2, 1], { hat: 1 }), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    V: { dir: "brushes", en: "Brush Ballad", es: "Kit V · balada con escobillas",
+      pads: { kick: P("KICK", [1, 2, 1]), snare: P("SNARE", [1, 2, 1]), ch: P("CHICK", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("STIR", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("FLUTTR", [1, 1, 1]) } },
+    W: { dir: "funk2", en: "Studio Funk", es: "Kit W · funk de estudio",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("XSTICK", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    X: { dir: "vintage70-2", en: "1970s Vintage", es: "Kit X · vintage de los años 70",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("TOM", [1, 1, 1]), tom: P("FLOOR", [1, 1, 1]), rim: P("PEDAL", [1, 2, 1], { hat: 1 }), bell: P("CRASH", [1, 1, 1]) } },
+    Y: { dir: "break2", en: "Hip-Hop Break", es: "Kit Y · break de hip-hop",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("XSTICK", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("FLOOR", [1, 1, 1]), bell: P("CRASH", [1, 1, 1]) } }
+  };
+  var IDS = ["D", "E", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "LS", "DB", "WD", "IN", "CB", "BZ", "ME2"];
+  /* ══ AOG-DRUM-PERC-V1 (2026-10-13) — HAND PERCUSSION, HAND DRUMS AND THE TABLA ══════════════════════════════════════
+     Jimmy: "DO them all." Four recorded kits, eight pads each (music-handoff/tools/drumkits/kits_perc.py): the school's
+     hand percussion; the djembe and cajón (with maracas, hand claps and the bell of a djembe group); the congas and
+     bongos; and the tabla. Every pad says what it is in plain words, in English and Spanish (en, es). drum: the pads of
+     one drum share it, so a new stroke stops the ring of the last one, as a hand on the skin does (a muted triangle
+     stops the open one; the bayan's ke stops its ghe). look: how the Drum Kit draws a pad that is not a drum ("small",
+     "cym"). Nearly every strength has two or three takes, played in turn. Real recordings, CC0: VCSL, Virtuosity Drums, Swirly Drums, FreePats World percussion, and dio_333's tabla
+     strokes (via Sonic Pi). The few strokes no free recording has are shaped here from the same drum's recordings,
+     and CREDITS.txt says which. A kit downloads only when it is picked, like every recorded kit. */
+  function W2(name, n, en, es, extra) { var o = { en: en, es: es }; if (extra) for (var k in extra) o[k] = extra[k]; return P(name, n, o); }
+  
+  
+  KITS.DB = K("electronic", "boombap2", "Deep Bass", "Bajo profundo", DK({
+    kick: ["KICK", [1, 2, 2], "Deep kick", "Bombo profundo"], snare: ["SNARE", [1, 2, 2], "Low snare", "Caja grave"],
+    ch: ["HAT", [1, 2, 1], "Hat", "Charles"], oh: ["OPEN", [1, 1, 1], "Open hat", "Charles abierto"],
+    clap: ["CLAP", [1, 2, 1], "Clap", "Palmas"], tom: ["LOWTOM", [1, 1, 1], "Sub tom", "Tom subgrave"],
+    rim: ["STICK", [1, 1, 1], "Click", "Clic"], bell: ["SCRTCH", [1, 2, 1], "DJ scratch", "Rayado de DJ"] }));
+  KITS.BZ = K("world", "latin2", "Brazilian · samba", "Brasil · samba", DK({
+    kick: ["BOMBO", [1, 2, 1], "Surdo", "Surdo"], snare: ["TIMBAL", [1, 2, 1], "Caixa", "Caixa"],
+    ch: ["GUIRO", [1, 1, 1], "Ganzá", "Ganzá"], oh: ["SHAKER", [1, 1, 1], "Chocalho", "Chocalho"],
+    clap: ["CLAVE", [1, 2, 1], "Palmas", "Palmas"], tom: ["CONGA", [1, 2, 1], "Repinique", "Repinique"],
+    rim: ["BONGO", [1, 2, 1], "Tamborim", "Tamborim"], bell: ["AGOGO", [1, 1, 1], "Agogô", "Agogó"] }));
+  KITS.ME2 = K("world", "mideast", "Middle Eastern · frame", "Medio Oriente · pandero", DK({
+    kick: ["DOUM", [2, 2, 2], "Doum", "Doum"], snare: ["TEK", [2, 2, 2], "Tek", "Tek"],
+    ch: ["KA", [2, 2, 2], "Ka", "Ka"], oh: ["PA", [2, 2, 2], "Pa", "Pa"],
+    clap: ["JINGLE", [2, 2, 2], "Jingles", "Sonajas"], tom: ["FRAMLO", [2, 2, 2], "Frame low", "Marco grave"],
+    rim: ["FRAMHI", [2, 2, 2], "Frame high", "Marco agudo"], bell: ["ZILLS", [1, 1, 1], "Zill", "Zill"] }));
+  KITS.WD = K("world", "handdrums", "West African · djembe", "África occidental · yembé", DK({
+    kick: ["DJBASS", [2, 2, 2], "Djembe bass", "Yembé grave"], snare: ["DJTONE", [2, 2, 2], "Djembe tone", "Yembé tono"],
+    ch: ["DJSLAP", [2, 2, 2], "Djembe slap", "Yembé slap"], oh: ["MARACA", [2, 2, 2], "Maracas", "Maracas"],
+    clap: ["CLAP", [1, 2, 2], "Clap", "Palmas"], tom: ["CAJBASS", [2, 2, 2], "Cajón", "Cajón"],
+    rim: ["CAJSLAP", [2, 2, 2], "Cajón slap", "Cajón golpe"], bell: ["COWBELL", [1, 1, 1], "Cowbell", "Cencerro"] }));
+  KITS.IN = K("world", "tabla", "Indian · tabla", "India · tabla", DK({
+    kick: ["GHE", [2, 2, 2], "Bayan · ghe", "Bayan · ghe"], snare: ["NA", [1, 1, 1], "Dayan · na", "Dayan · na"],
+    ch: ["TE", [2, 2, 2], "Dayan · te", "Dayan · te"], oh: ["TIN", [2, 2, 2], "Dayan · tin", "Dayan · tin"],
+    clap: ["TUN", [2, 2, 2], "Dayan · tun", "Dayan · tun"], tom: ["DHA", [2, 2, 2], "Dha", "Dha"],
+    rim: ["KE", [2, 2, 2], "Ke", "Ke"], bell: ["GLIDE", [1, 2, 2], "Glide", "Deslizamiento"] }));
+  KITS.CB = K("world", "congas", "Caribbean · congas", "Caribe · congas", DK({
+    kick: ["CGBASS", [2, 2, 2], "Conga bass", "Conga grave"], snare: ["CGSLAP", [2, 2, 2], "Conga slap", "Conga slap"],
+    ch: ["CGMUTE", [2, 2, 2], "Conga muted", "Conga tapado"], oh: ["CGOPEN", [2, 2, 2], "Conga open", "Conga abierto"],
+    clap: ["BGSLAP", [2, 2, 2], "Bongo slap", "Bongó slap"], tom: ["TUMBA", [2, 2, 2], "Tumba", "Tumba"],
+    rim: ["BGHIGH", [2, 2, 2], "Bongo high", "Bongó agudo"], bell: ["BGLOW", [2, 2, 2], "Bongo low", "Bongó grave"] })); ══ AOG-DRUM-REAL-V1 (2026-10-04) — RECORDED DRUM KITS FOR THE DRUM MACHINE ═══════════════════════════════════
+   Jimmy: "I would love an authentic Drum kit as well." Five kits, P to T, made from one real kit: Big Rusty Drums by
+   Karoryfer Samples (CC0), a big early-1980s Szpaderski kit from Poland (24" kick, 14x8 snare, 14", 15", 18" and 22"
+   toms, Sabian hats and cymbals), recorded with close and overhead microphones. Each kit is the same recordings mixed
+   and processed another way (microphones, EQ, compression, a room, tuning, how long each sound rings), ahead of time,
+   into audio/drums/<kit>/ (mono MP3, 96 kbps, as the piano's). Credits: audio/drums/CREDITS.txt.
+   The five follow the drummers Jimmy named, and are called by their style, never by the player: P a polished studio
+   session kit (dry, a snare for ghost notes), Q a huge room (the open kick, a ringing snare, the far microphones),
+   R big-band swing (a small kick tuned up, a crisp snare, the hi-hat foot, a dark ride and a sizzle), S prog rock
+   (three toms tuned a fourth apart on pads 5 to 7), T groove metal (a clicky kick for double-kick runs, a big snare).
+
+   · A kit downloads only when it is picked (0.3 to 1.3 MB since AOG-DRUM-STEREO-V1), with one calm line while it gets ready.
+   · Every pad has three ways to be hit (soft, normal, accent), each its own recording, and a second take of the
+     sounds a beat uses most, so a pad played twice in a row does not sound copied. On kits P, Q and T an accent on
+     the ride plays its bell; on Q, R, S and T an accent on the snare is a rimshot.
+   · The machine treats a recorded kit as a built-in kit, like A to I: it never uses the ten seconds of sample memory.
+     Pads 1 and 2 leave raw and pads 3 to 8 pass the machine's filter, as a sample does. The era dial plays it as the
+     twelve-bit 26,040 Hz machine heard it (1987) or as recorded (2026).
+   · The page keeps all its own logic; it asks this file five things: is this a recorded kit (has), get it ready
+     (load), send its hits to an engine (post), which recording does this hit play (route), and what to show (label,
+     padNames, lineHtml, decorate, creditHtml). ════════════════════════════════════════════════════════════════════
+
+   ══ AOG-DRUM-REAL-V2 (2026-10-04) — EVERY KIT THAT IMITATES REAL DRUMS IS NOW REAL DRUMS ═══════════════════════════
+   Jimmy wants every instrument sound to be a real recording. Two changes, built by music-handoff/tools/drumkits/:
+   · Kits D, E, G to K and M to O used to be made on the page and imitated real drums and percussion. They are now
+     recordings, with the same letter, name and character, each pad as loud as its page-made sound was (the
+     near-silent closed hats of I, J, K and M, J's open hat and O's roll a little louder, so they sound clearly). Where no
+     recording of a sound passes the licence rules, the nearest real instrument plays and the pad says what it is:
+     D's finger snap and G's snap are a hand clap, H's maraca is a shaker, N's talking drum is a djembe.
+   · Five new kits after the drummers Jimmy named, on screen by style only: U jazz club (Buddy Rich), V brush ballad,
+     W studio funk (Jeff Porcaro), X 1970s vintage (John Bonham), Y hip-hop break; each with a beat to start from.
+   Kits A, B, C, F and L imitate electronic drum machines (synth voices, electro, the 808, the 909), whose sound is
+   made electronically on the real machines too; they stay made on the page. So does kit M's synth tom: a pad marked
+   made:1 is drawn by the page (the page's maker) inside an otherwise recorded kit.
+   The libraries, all CC0 (public domain): Big Rusty Drums, Swirly Drums and Gogodze Phu Vol II (Karoryfer Samples),
+   Virtuosity Drums (Versilian Studios and Karoryfer), the Versilian Community Sample Library and VS Chamber
+   Orchestra 2 Community Edition (Versilian Studios), jRhodes GM (Jeff Learman) and the "a" of Hadzi-Fia (Karoryfer).
+   Credits: audio/drums/CREDITS.txt. ══════════════════════════════════════════════════════════════════════════════
+
+   ══ AOG-DRUM-STEREO-V1 (2026-10-04) — THE CYMBALS, HATS AND HAND DRUMS IN TRUE STEREO ══════════════════════════════════
+   Jimmy: "REAL EVERYTHING if possible". Many of these recordings were made with two microphones standing apart (the
+   overheads, the room, the hand percussion). Their two sides hear a cymbal a little differently, so adding them into
+   one channel cancelled some pitches and not others: a hollow, phasey sound. Every pad whose two sides differ is now
+   built again in stereo from the same takes, as loud as before (music-handoff/tools/drumkits, AOG-DRUM-STEREO-V1);
+   pads recorded with one microphone stay mono. A kit with stereo pads moved to a new folder (dir ending in 2), since
+   the old files stay cached for a year. Here: a stereo file keeps both sides (hi2 and lo2 beside hi and lo), they are
+   cut and turned round together, and the engine plays the left side on the left and the right on the right; a mono
+   file plays as before. ════════════════════════════════════════════════════════════════════════════════════════ */
+(function (root) {
+  "use strict";
+  var BASE = "/audio/drums/", VER = "9";   /* 5: Kit Y's kicks stop ringing low into the next beat (kick_rattle.py --tail; Jimmy, 2026-10-06: "it sounds like a wind up") · 4: the snare-wire buzz in eight kits' kicks quieted (music-handoff/tools/drumkits/kick_rattle.py; Jimmy, 2026-10-06: "a spring before the snare") · 3: Kit T's kick made again with its body, so it is a drum, not a stick (Jimmy, 2026-10-04) (2 was its two hard kicks brought under full scale) */
+  var HI = 44100, LO = 26040;
+  /* A pad: the name it shows, the file it plays (name-s / name-m / name-h, numbered when there are two or more takes),
+     and how many takes each layer has: [soft, normal, hard]. hat:1 = it shuts the open hat, as a foot does.
+     made:1 = the page draws this pad itself (an electronic sound inside a recorded kit). */
+  function P(name, n, extra) { var o = { name: name, n: n || [0, 0, 0] }; if (extra) for (var k in extra) o[k] = extra[k]; return o; }
+  /* the recorded kits. P to T and U to Y follow the drummers Jimmy named; on screen they go by style, never by player */
+  var KITS = {
+    /* AOG-DRUM-REAL-V2: the kits that used to be made on the page, now recorded (same letter, name and character) */
+    D: { dir: "dusty2", en: "Dusty Breaks", es: "Kit D · breaks polvorientos",
+      pads: { kick: P("THUMP", [1, 2, 2]), snare: P("CRACK", [1, 2, 2]), ch: P("SHAKER", [1, 2, 1]), oh: P("TAMB", [1, 1, 1]),
+              clap: P("CLAP", [1, 1, 1]), tom: P("TIMBAL", [1, 2, 1]), rim: P("BLOCK", [1, 2, 1]), bell: P("TRIANG", [1, 1, 1]) } },
+    E: { dir: "boombap2", en: "Boom Bap", es: "Kit E · boom bap",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("CLAP", [1, 2, 1]), tom: P("LOWTOM", [1, 1, 1]), rim: P("STICK", [1, 1, 1]), bell: P("SCRTCH", [1, 2, 1]) } },
+    G: { dir: "lofi", en: "Lo-Fi", es: "Kit G · lo-fi",
+      pads: { kick: P("SOFT", [1, 2, 1]), snare: P("BRUSH", [1, 2, 1]), ch: P("TICK", [1, 2, 1]), oh: P("SIZZLE", [1, 1, 1]),
+              clap: P("CLAP", [1, 1, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIM", [1, 1, 1]), bell: P("KEYS", [1, 1, 1]) } },
+    H: { dir: "latin2", en: "Latin Percussion", es: "Kit H · percusión latina",
+      pads: { kick: P("BOMBO", [1, 2, 1]), snare: P("TIMBAL", [1, 2, 1]), ch: P("GUIRO", [1, 1, 1]), oh: P("SHAKER", [1, 1, 1]),
+              clap: P("CLAVE", [1, 2, 1]), tom: P("CONGA", [1, 2, 1]), rim: P("BONGO", [1, 2, 1]), bell: P("AGOGO", [1, 1, 1]) } },
+    I: { dir: "live2", en: "Live Drums", es: "Kit I · batería en vivo",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("XSTICK", [1, 2, 1]), tom: P("FLOOR", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    J: { dir: "arena2", en: "Rock Arena", es: "Kit J · rock de estadio",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("CLAPS", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("STOMP", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    K: { dir: "jazzbrush2", en: "Jazz Brushes", es: "Kit K · jazz con escobillas",
+      pads: { kick: P("KICK", [1, 2, 1]), snare: P("BRUSH", [1, 2, 1]), ch: P("CHICK", [1, 2, 1]), oh: P("SWISH", [1, 2, 1]),
+              clap: P("SLAP", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("BASS", [1, 2, 1]) } },
+    /* AOG-DRUM-909-V1 (2026-10-05) — Jimmy: "REAL EVERYTHING if possible". Kit L is a real drum machine now: a Roland
+       TR-909 sampled by Janne G:son Berg from his own machine (the "TR-909 JGB pack" on Freesound, posted by altemark,
+       CC BY 4.0). Each pad sits where its page-made sound sat (its hats and ride a little louder, so they are heard). The
+       machine has no chord, so STAB is still drawn by the page. machine:1 = a drum machine, recorded: it stays under the
+       drum machine heading in the Sounds menu. */
+    L: { dir: "house909", en: "909 House", es: "Kit L · house 909", machine: 1,
+      pads: { kick: P("909", [1, 2, 1]), snare: P("SNARE", [1, 2, 1]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("CLAP", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("STAB", null, { made: 1 }) } },
+    M: { dir: "reggae2", en: "Reggae & Dub", es: "Kit M · reggae y dub",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 1]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("SYNTOM", null, { made: 1 }), tom: P("TOM", [1, 1, 1]), rim: P("XSTICK", [1, 2, 1]), bell: P("SKANK", [1, 2, 1]) } },
+    N: { dir: "afrobeat2", en: "Afrobeat", es: "Kit N · afrobeat",
+      pads: { kick: P("KICK", [1, 2, 1]), snare: P("SNARE", [1, 2, 1]), ch: P("SHAKER", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("DJEMBE", [1, 2, 1]), tom: P("CONGA", [1, 2, 1]), rim: P("STICKS", [1, 1, 1]), bell: P("BELL", [1, 1, 1]) } },
+    O: { dir: "marching2", en: "Marching Band", es: "Kit O · banda de marcha",
+      pads: { kick: P("BASS", [1, 2, 1]), snare: P("SNARE", [1, 2, 1]), ch: P("CLICK", [1, 1, 1]), oh: P("CYMBAL", [1, 1, 1]),
+              clap: P("ROLL", [1, 2, 1]), tom: P("TENOR", [1, 2, 1]), rim: P("RIM", [1, 1, 1]), bell: P("BELLS", [1, 1, 1]) } },
+    P: { dir: "studio2", en: "Studio Dry", es: "Kit P · sesión de estudio, seca",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("XSTICK", [1, 1, 1]), tom: P("FLOOR", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    Q: { dir: "bigroom2", en: "Big Room Rock", es: "Kit Q · rock en sala grande",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("HITOM", [1, 1, 1]), tom: P("FLOOR", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    R: { dir: "bigband2", en: "Big Band Swing", es: "Kit R · swing de big band",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("PEDAL", [1, 2, 1], { hat: 1 }), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("SIZZLE", [1, 1, 1]) } },
+    S: { dir: "prog2", en: "Prog Rock", es: "Kit S · rock progresivo, muchos toms",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("HITOM", [1, 1, 1]), tom: P("MIDTOM", [1, 1, 1]), rim: P("FLOOR", [1, 1, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    T: { dir: "groovemetal", en: "Groove Metal", es: "Kit T · groove metal",
+      pads: { kick: P("KICK", [1, 4, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("CHINA", [1, 1, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    /* AOG-DRUM-REAL-V2: five more kits after Jimmy's drummers (U Buddy Rich, W Jeff Porcaro, X John Bonham) */
+    U: { dir: "jazzclub2", en: "Jazz Club", es: "Kit U · club de jazz",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("PEDAL", [1, 2, 1], { hat: 1 }), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    V: { dir: "brushes", en: "Brush Ballad", es: "Kit V · balada con escobillas",
+      pads: { kick: P("KICK", [1, 2, 1]), snare: P("SNARE", [1, 2, 1]), ch: P("CHICK", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("STIR", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("FLUTTR", [1, 1, 1]) } },
+    W: { dir: "funk2", en: "Studio Funk", es: "Kit W · funk de estudio",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("XSTICK", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    X: { dir: "vintage70-2", en: "1970s Vintage", es: "Kit X · vintage de los años 70",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("TOM", [1, 1, 1]), tom: P("FLOOR", [1, 1, 1]), rim: P("PEDAL", [1, 2, 1], { hat: 1 }), bell: P("CRASH", [1, 1, 1]) } },
+    Y: { dir: "break2", en: "Hip-Hop Break", es: "Kit Y · break de hip-hop",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("XSTICK", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("FLOOR", [1, 1, 1]), bell: P("CRASH", [1, 1, 1]) } }
+  };
+  var IDS = ["D", "E", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "LS", "DB", "WD", "IN", "CB", "BZ", "ME2"];
+  /* ══ AOG-DRUM-PERC-V1 (2026-10-13) — HAND PERCUSSION, HAND DRUMS AND THE TABLA ══════════════════════════════════════
+     Jimmy: "DO them all." Four recorded kits, eight pads each (music-handoff/tools/drumkits/kits_perc.py): the school's
+     hand percussion; the djembe and cajón (with maracas, hand claps and the bell of a djembe group); the congas and
+     bongos; and the tabla. Every pad says what it is in plain words, in English and Spanish (en, es). drum: the pads of
+     one drum share it, so a new stroke stops the ring of the last one, as a hand on the skin does (a muted triangle
+     stops the open one; the bayan's ke stops its ghe). look: how the Drum Kit draws a pad that is not a drum ("small",
+     "cym"). Nearly every strength has two or three takes, played in turn. Real recordings, CC0: VCSL, Virtuosity Drums, Swirly Drums, FreePats World percussion, and dio_333's tabla
+     strokes (via Sonic Pi). The few strokes no free recording has are shaped here from the same drum's recordings,
+     and CREDITS.txt says which. A kit downloads only when it is picked, like every recorded kit. */
+  function W2(name, n, en, es, extra) { var o = { en: en, es: es }; if (extra) for (var k in extra) o[k] = extra[k]; return P(name, n, o); }
+  
+  
+  KITS.DB = K("electronic", "boombap2", "Deep Bass", "Bajo profundo", DK({
+    kick: ["KICK", [1, 2, 2], "Deep kick", "Bombo profundo"], snare: ["SNARE", [1, 2, 2], "Low snare", "Caja grave"],
+    ch: ["HAT", [1, 2, 1], "Hat", "Charles"], oh: ["OPEN", [1, 1, 1], "Open hat", "Charles abierto"],
+    clap: ["CLAP", [1, 2, 1], "Clap", "Palmas"], tom: ["LOWTOM", [1, 1, 1], "Sub tom", "Tom subgrave"],
+    rim: ["STICK", [1, 1, 1], "Click", "Clic"], bell: ["SCRTCH", [1, 2, 1], "DJ scratch", "Rayado de DJ"] }));
+  KITS.BZ = K("world", "latin2", "Brazilian · samba", "Brasil · samba", DK({
+    kick: ["BOMBO", [1, 2, 1], "Surdo", "Surdo"], snare: ["TIMBAL", [1, 2, 1], "Caixa", "Caixa"],
+    ch: ["GUIRO", [1, 1, 1], "Ganzá", "Ganzá"], oh: ["SHAKER", [1, 1, 1], "Chocalho", "Chocalho"],
+    clap: ["CLAVE", [1, 2, 1], "Palmas", "Palmas"], tom: ["CONGA", [1, 2, 1], "Repinique", "Repinique"],
+    rim: ["BONGO", [1, 2, 1], "Tamborim", "Tamborim"], bell: ["AGOGO", [1, 1, 1], "Agogô", "Agogó"] }));
+  KITS.ME2 = K("world", "mideast", "Middle Eastern · frame", "Medio Oriente · pandero", DK({
+    kick: ["DOUM", [2, 2, 2], "Doum", "Doum"], snare: ["TEK", [2, 2, 2], "Tek", "Tek"],
+    ch: ["KA", [2, 2, 2], "Ka", "Ka"], oh: ["PA", [2, 2, 2], "Pa", "Pa"],
+    clap: ["JINGLE", [2, 2, 2], "Jingles", "Sonajas"], tom: ["FRAMLO", [2, 2, 2], "Frame low", "Marco grave"],
+    rim: ["FRAMHI", [2, 2, 2], "Frame high", "Marco agudo"], bell: ["ZILLS", [1, 1, 1], "Zill", "Zill"] }));
+  KITS.WD = K("world", "handdrums", "West African · djembe", "África occidental · yembé", DK({
+    kick: ["DJBASS", [2, 2, 2], "Djembe bass", "Yembé grave"], snare: ["DJTONE", [2, 2, 2], "Djembe tone", "Yembé tono"],
+    ch: ["DJSLAP", [2, 2, 2], "Djembe slap", "Yembé slap"], oh: ["MARACA", [2, 2, 2], "Maracas", "Maracas"],
+    clap: ["CLAP", [1, 2, 2], "Clap", "Palmas"], tom: ["CAJBASS", [2, 2, 2], "Cajón", "Cajón"],
+    rim: ["CAJSLAP", [2, 2, 2], "Cajón slap", "Cajón golpe"], bell: ["COWBELL", [1, 1, 1], "Cowbell", "Cencerro"] })); ══ AOG-DRUM-REAL-V1 (2026-10-04) — RECORDED DRUM KITS FOR THE DRUM MACHINE ═══════════════════════════════════
+   Jimmy: "I would love an authentic Drum kit as well." Five kits, P to T, made from one real kit: Big Rusty Drums by
+   Karoryfer Samples (CC0), a big early-1980s Szpaderski kit from Poland (24" kick, 14x8 snare, 14", 15", 18" and 22"
+   toms, Sabian hats and cymbals), recorded with close and overhead microphones. Each kit is the same recordings mixed
+   and processed another way (microphones, EQ, compression, a room, tuning, how long each sound rings), ahead of time,
+   into audio/drums/<kit>/ (mono MP3, 96 kbps, as the piano's). Credits: audio/drums/CREDITS.txt.
+   The five follow the drummers Jimmy named, and are called by their style, never by the player: P a polished studio
+   session kit (dry, a snare for ghost notes), Q a huge room (the open kick, a ringing snare, the far microphones),
+   R big-band swing (a small kick tuned up, a crisp snare, the hi-hat foot, a dark ride and a sizzle), S prog rock
+   (three toms tuned a fourth apart on pads 5 to 7), T groove metal (a clicky kick for double-kick runs, a big snare).
+
+   · A kit downloads only when it is picked (0.3 to 1.3 MB since AOG-DRUM-STEREO-V1), with one calm line while it gets ready.
+   · Every pad has three ways to be hit (soft, normal, accent), each its own recording, and a second take of the
+     sounds a beat uses most, so a pad played twice in a row does not sound copied. On kits P, Q and T an accent on
+     the ride plays its bell; on Q, R, S and T an accent on the snare is a rimshot.
+   · The machine treats a recorded kit as a built-in kit, like A to I: it never uses the ten seconds of sample memory.
+     Pads 1 and 2 leave raw and pads 3 to 8 pass the machine's filter, as a sample does. The era dial plays it as the
+     twelve-bit 26,040 Hz machine heard it (1987) or as recorded (2026).
+   · The page keeps all its own logic; it asks this file five things: is this a recorded kit (has), get it ready
+     (load), send its hits to an engine (post), which recording does this hit play (route), and what to show (label,
+     padNames, lineHtml, decorate, creditHtml). ════════════════════════════════════════════════════════════════════
+
+   ══ AOG-DRUM-REAL-V2 (2026-10-04) — EVERY KIT THAT IMITATES REAL DRUMS IS NOW REAL DRUMS ═══════════════════════════
+   Jimmy wants every instrument sound to be a real recording. Two changes, built by music-handoff/tools/drumkits/:
+   · Kits D, E, G to K and M to O used to be made on the page and imitated real drums and percussion. They are now
+     recordings, with the same letter, name and character, each pad as loud as its page-made sound was (the
+     near-silent closed hats of I, J, K and M, J's open hat and O's roll a little louder, so they sound clearly). Where no
+     recording of a sound passes the licence rules, the nearest real instrument plays and the pad says what it is:
+     D's finger snap and G's snap are a hand clap, H's maraca is a shaker, N's talking drum is a djembe.
+   · Five new kits after the drummers Jimmy named, on screen by style only: U jazz club (Buddy Rich), V brush ballad,
+     W studio funk (Jeff Porcaro), X 1970s vintage (John Bonham), Y hip-hop break; each with a beat to start from.
+   Kits A, B, C, F and L imitate electronic drum machines (synth voices, electro, the 808, the 909), whose sound is
+   made electronically on the real machines too; they stay made on the page. So does kit M's synth tom: a pad marked
+   made:1 is drawn by the page (the page's maker) inside an otherwise recorded kit.
+   The libraries, all CC0 (public domain): Big Rusty Drums, Swirly Drums and Gogodze Phu Vol II (Karoryfer Samples),
+   Virtuosity Drums (Versilian Studios and Karoryfer), the Versilian Community Sample Library and VS Chamber
+   Orchestra 2 Community Edition (Versilian Studios), jRhodes GM (Jeff Learman) and the "a" of Hadzi-Fia (Karoryfer).
+   Credits: audio/drums/CREDITS.txt. ══════════════════════════════════════════════════════════════════════════════
+
+   ══ AOG-DRUM-STEREO-V1 (2026-10-04) — THE CYMBALS, HATS AND HAND DRUMS IN TRUE STEREO ══════════════════════════════════
+   Jimmy: "REAL EVERYTHING if possible". Many of these recordings were made with two microphones standing apart (the
+   overheads, the room, the hand percussion). Their two sides hear a cymbal a little differently, so adding them into
+   one channel cancelled some pitches and not others: a hollow, phasey sound. Every pad whose two sides differ is now
+   built again in stereo from the same takes, as loud as before (music-handoff/tools/drumkits, AOG-DRUM-STEREO-V1);
+   pads recorded with one microphone stay mono. A kit with stereo pads moved to a new folder (dir ending in 2), since
+   the old files stay cached for a year. Here: a stereo file keeps both sides (hi2 and lo2 beside hi and lo), they are
+   cut and turned round together, and the engine plays the left side on the left and the right on the right; a mono
+   file plays as before. ════════════════════════════════════════════════════════════════════════════════════════ */
+(function (root) {
+  "use strict";
+  var BASE = "/audio/drums/", VER = "9";   /* 5: Kit Y's kicks stop ringing low into the next beat (kick_rattle.py --tail; Jimmy, 2026-10-06: "it sounds like a wind up") · 4: the snare-wire buzz in eight kits' kicks quieted (music-handoff/tools/drumkits/kick_rattle.py; Jimmy, 2026-10-06: "a spring before the snare") · 3: Kit T's kick made again with its body, so it is a drum, not a stick (Jimmy, 2026-10-04) (2 was its two hard kicks brought under full scale) */
+  var HI = 44100, LO = 26040;
+  /* A pad: the name it shows, the file it plays (name-s / name-m / name-h, numbered when there are two or more takes),
+     and how many takes each layer has: [soft, normal, hard]. hat:1 = it shuts the open hat, as a foot does.
+     made:1 = the page draws this pad itself (an electronic sound inside a recorded kit). */
+  function P(name, n, extra) { var o = { name: name, n: n || [0, 0, 0] }; if (extra) for (var k in extra) o[k] = extra[k]; return o; }
+  /* the recorded kits. P to T and U to Y follow the drummers Jimmy named; on screen they go by style, never by player */
+  var KITS = {
+    /* AOG-DRUM-REAL-V2: the kits that used to be made on the page, now recorded (same letter, name and character) */
+    D: { dir: "dusty2", en: "Dusty Breaks", es: "Kit D · breaks polvorientos",
+      pads: { kick: P("THUMP", [1, 2, 2]), snare: P("CRACK", [1, 2, 2]), ch: P("SHAKER", [1, 2, 1]), oh: P("TAMB", [1, 1, 1]),
+              clap: P("CLAP", [1, 1, 1]), tom: P("TIMBAL", [1, 2, 1]), rim: P("BLOCK", [1, 2, 1]), bell: P("TRIANG", [1, 1, 1]) } },
+    E: { dir: "boombap2", en: "Boom Bap", es: "Kit E · boom bap",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("CLAP", [1, 2, 1]), tom: P("LOWTOM", [1, 1, 1]), rim: P("STICK", [1, 1, 1]), bell: P("SCRTCH", [1, 2, 1]) } },
+    G: { dir: "lofi", en: "Lo-Fi", es: "Kit G · lo-fi",
+      pads: { kick: P("SOFT", [1, 2, 1]), snare: P("BRUSH", [1, 2, 1]), ch: P("TICK", [1, 2, 1]), oh: P("SIZZLE", [1, 1, 1]),
+              clap: P("CLAP", [1, 1, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIM", [1, 1, 1]), bell: P("KEYS", [1, 1, 1]) } },
+    H: { dir: "latin2", en: "Latin Percussion", es: "Kit H · percusión latina",
+      pads: { kick: P("BOMBO", [1, 2, 1]), snare: P("TIMBAL", [1, 2, 1]), ch: P("GUIRO", [1, 1, 1]), oh: P("SHAKER", [1, 1, 1]),
+              clap: P("CLAVE", [1, 2, 1]), tom: P("CONGA", [1, 2, 1]), rim: P("BONGO", [1, 2, 1]), bell: P("AGOGO", [1, 1, 1]) } },
+    I: { dir: "live2", en: "Live Drums", es: "Kit I · batería en vivo",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("XSTICK", [1, 2, 1]), tom: P("FLOOR", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    J: { dir: "arena2", en: "Rock Arena", es: "Kit J · rock de estadio",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("CLAPS", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("STOMP", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    K: { dir: "jazzbrush2", en: "Jazz Brushes", es: "Kit K · jazz con escobillas",
+      pads: { kick: P("KICK", [1, 2, 1]), snare: P("BRUSH", [1, 2, 1]), ch: P("CHICK", [1, 2, 1]), oh: P("SWISH", [1, 2, 1]),
+              clap: P("SLAP", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("BASS", [1, 2, 1]) } },
+    /* AOG-DRUM-909-V1 (2026-10-05) — Jimmy: "REAL EVERYTHING if possible". Kit L is a real drum machine now: a Roland
+       TR-909 sampled by Janne G:son Berg from his own machine (the "TR-909 JGB pack" on Freesound, posted by altemark,
+       CC BY 4.0). Each pad sits where its page-made sound sat (its hats and ride a little louder, so they are heard). The
+       machine has no chord, so STAB is still drawn by the page. machine:1 = a drum machine, recorded: it stays under the
+       drum machine heading in the Sounds menu. */
+    L: { dir: "house909", en: "909 House", es: "Kit L · house 909", machine: 1,
+      pads: { kick: P("909", [1, 2, 1]), snare: P("SNARE", [1, 2, 1]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("CLAP", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("STAB", null, { made: 1 }) } },
+    M: { dir: "reggae2", en: "Reggae & Dub", es: "Kit M · reggae y dub",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 1]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("SYNTOM", null, { made: 1 }), tom: P("TOM", [1, 1, 1]), rim: P("XSTICK", [1, 2, 1]), bell: P("SKANK", [1, 2, 1]) } },
+    N: { dir: "afrobeat2", en: "Afrobeat", es: "Kit N · afrobeat",
+      pads: { kick: P("KICK", [1, 2, 1]), snare: P("SNARE", [1, 2, 1]), ch: P("SHAKER", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("DJEMBE", [1, 2, 1]), tom: P("CONGA", [1, 2, 1]), rim: P("STICKS", [1, 1, 1]), bell: P("BELL", [1, 1, 1]) } },
+    O: { dir: "marching2", en: "Marching Band", es: "Kit O · banda de marcha",
+      pads: { kick: P("BASS", [1, 2, 1]), snare: P("SNARE", [1, 2, 1]), ch: P("CLICK", [1, 1, 1]), oh: P("CYMBAL", [1, 1, 1]),
+              clap: P("ROLL", [1, 2, 1]), tom: P("TENOR", [1, 2, 1]), rim: P("RIM", [1, 1, 1]), bell: P("BELLS", [1, 1, 1]) } },
+    P: { dir: "studio2", en: "Studio Dry", es: "Kit P · sesión de estudio, seca",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("XSTICK", [1, 1, 1]), tom: P("FLOOR", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    Q: { dir: "bigroom2", en: "Big Room Rock", es: "Kit Q · rock en sala grande",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("HITOM", [1, 1, 1]), tom: P("FLOOR", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    R: { dir: "bigband2", en: "Big Band Swing", es: "Kit R · swing de big band",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("PEDAL", [1, 2, 1], { hat: 1 }), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("SIZZLE", [1, 1, 1]) } },
+    S: { dir: "prog2", en: "Prog Rock", es: "Kit S · rock progresivo, muchos toms",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("HITOM", [1, 1, 1]), tom: P("MIDTOM", [1, 1, 1]), rim: P("FLOOR", [1, 1, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    T: { dir: "groovemetal", en: "Groove Metal", es: "Kit T · groove metal",
+      pads: { kick: P("KICK", [1, 4, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("CHINA", [1, 1, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    /* AOG-DRUM-REAL-V2: five more kits after Jimmy's drummers (U Buddy Rich, W Jeff Porcaro, X John Bonham) */
+    U: { dir: "jazzclub2", en: "Jazz Club", es: "Kit U · club de jazz",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("PEDAL", [1, 2, 1], { hat: 1 }), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    V: { dir: "brushes", en: "Brush Ballad", es: "Kit V · balada con escobillas",
+      pads: { kick: P("KICK", [1, 2, 1]), snare: P("SNARE", [1, 2, 1]), ch: P("CHICK", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("STIR", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("FLUTTR", [1, 1, 1]) } },
+    W: { dir: "funk2", en: "Studio Funk", es: "Kit W · funk de estudio",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("XSTICK", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    X: { dir: "vintage70-2", en: "1970s Vintage", es: "Kit X · vintage de los años 70",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("TOM", [1, 1, 1]), tom: P("FLOOR", [1, 1, 1]), rim: P("PEDAL", [1, 2, 1], { hat: 1 }), bell: P("CRASH", [1, 1, 1]) } },
+    Y: { dir: "break2", en: "Hip-Hop Break", es: "Kit Y · break de hip-hop",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("XSTICK", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("FLOOR", [1, 1, 1]), bell: P("CRASH", [1, 1, 1]) } }
+  };
+  var IDS = ["D", "E", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "LS", "DB", "WD", "IN", "CB", "BZ", "ME2"];
+  /* ══ AOG-DRUM-PERC-V1 (2026-10-13) — HAND PERCUSSION, HAND DRUMS AND THE TABLA ══════════════════════════════════════
+     Jimmy: "DO them all." Four recorded kits, eight pads each (music-handoff/tools/drumkits/kits_perc.py): the school's
+     hand percussion; the djembe and cajón (with maracas, hand claps and the bell of a djembe group); the congas and
+     bongos; and the tabla. Every pad says what it is in plain words, in English and Spanish (en, es). drum: the pads of
+     one drum share it, so a new stroke stops the ring of the last one, as a hand on the skin does (a muted triangle
+     stops the open one; the bayan's ke stops its ghe). look: how the Drum Kit draws a pad that is not a drum ("small",
+     "cym"). Nearly every strength has two or three takes, played in turn. Real recordings, CC0: VCSL, Virtuosity Drums, Swirly Drums, FreePats World percussion, and dio_333's tabla
+     strokes (via Sonic Pi). The few strokes no free recording has are shaped here from the same drum's recordings,
+     and CREDITS.txt says which. A kit downloads only when it is picked, like every recorded kit. */
+  function W2(name, n, en, es, extra) { var o = { en: en, es: es }; if (extra) for (var k in extra) o[k] = extra[k]; return P(name, n, o); }
+  
+  
+  KITS.DB = K("electronic", "boombap2", "Deep Bass", "Bajo profundo", DK({
+    kick: ["KICK", [1, 2, 2], "Deep kick", "Bombo profundo"], snare: ["SNARE", [1, 2, 2], "Low snare", "Caja grave"],
+    ch: ["HAT", [1, 2, 1], "Hat", "Charles"], oh: ["OPEN", [1, 1, 1], "Open hat", "Charles abierto"],
+    clap: ["CLAP", [1, 2, 1], "Clap", "Palmas"], tom: ["LOWTOM", [1, 1, 1], "Sub tom", "Tom subgrave"],
+    rim: ["STICK", [1, 1, 1], "Click", "Clic"], bell: ["SCRTCH", [1, 2, 1], "DJ scratch", "Rayado de DJ"] }));
+  KITS.BZ = K("world", "latin2", "Brazilian · samba", "Brasil · samba", DK({
+    kick: ["BOMBO", [1, 2, 1], "Surdo", "Surdo"], snare: ["TIMBAL", [1, 2, 1], "Caixa", "Caixa"],
+    ch: ["GUIRO", [1, 1, 1], "Ganzá", "Ganzá"], oh: ["SHAKER", [1, 1, 1], "Chocalho", "Chocalho"],
+    clap: ["CLAVE", [1, 2, 1], "Palmas", "Palmas"], tom: ["CONGA", [1, 2, 1], "Repinique", "Repinique"],
+    rim: ["BONGO", [1, 2, 1], "Tamborim", "Tamborim"], bell: ["AGOGO", [1, 1, 1], "Agogô", "Agogó"] }));
+  KITS.ME2 = K("world", "mideast", "Middle Eastern · frame", "Medio Oriente · pandero", DK({
+    kick: ["DOUM", [2, 2, 2], "Doum", "Doum"], snare: ["TEK", [2, 2, 2], "Tek", "Tek"],
+    ch: ["KA", [2, 2, 2], "Ka", "Ka"], oh: ["PA", [2, 2, 2], "Pa", "Pa"],
+    clap: ["JINGLE", [2, 2, 2], "Jingles", "Sonajas"], tom: ["FRAMLO", [2, 2, 2], "Frame low", "Marco grave"],
+    rim: ["FRAMHI", [2, 2, 2], "Frame high", "Marco agudo"], bell: ["ZILLS", [1, 1, 1], "Zill", "Zill"] }));
+  KITS.WD = K("world", "handdrums", "West African · djembe", "África occidental · yembé", DK({
+    kick: ["DJBASS", [2, 2, 2], "Djembe bass", "Yembé grave"], snare: ["DJTONE", [2, 2, 2], "Djembe tone", "Yembé tono"],
+    ch: ["DJSLAP", [2, 2, 2], "Djembe slap", "Yembé slap"], oh: ["MARACA", [2, 2, 2], "Maracas", "Maracas"],
+    clap: ["CLAP", [1, 2, 2], "Clap", "Palmas"], tom: ["CAJBASS", [2, 2, 2], "Cajón", "Cajón"],
+    rim: ["CAJSLAP", [2, 2, 2], "Cajón slap", "Cajón golpe"], bell: ["COWBELL", [1, 1, 1], "Cowbell", "Cencerro"] }));
+  KITS.IN = K("world", "tabla", "Indian · tabla", "India · tabla", DK({
+    kick: ["GHE", [2, 2, 2], "Bayan · ghe", "Bayan · ghe"], snare: ["NA", [1, 1, 1], "Dayan · na", "Dayan · na"],
+    ch: ["TE", [2, 2, 2], "Dayan · te", "Dayan · te"], oh: ["TIN", [2, 2, 2], "Dayan · tin", "Dayan · tin"],
+    clap: ["TUN", [2, 2, 2], "Dayan · tun", "Dayan · tun"], tom: ["DHA", [2, 2, 2], "Dha", "Dha"],
+    rim: ["KE", [2, 2, 2], "Ke", "Ke"], bell: ["GLIDE", [1, 2, 2], "Glide", "Deslizamiento"] })); ══ AOG-DRUM-REAL-V1 (2026-10-04) — RECORDED DRUM KITS FOR THE DRUM MACHINE ═══════════════════════════════════
+   Jimmy: "I would love an authentic Drum kit as well." Five kits, P to T, made from one real kit: Big Rusty Drums by
+   Karoryfer Samples (CC0), a big early-1980s Szpaderski kit from Poland (24" kick, 14x8 snare, 14", 15", 18" and 22"
+   toms, Sabian hats and cymbals), recorded with close and overhead microphones. Each kit is the same recordings mixed
+   and processed another way (microphones, EQ, compression, a room, tuning, how long each sound rings), ahead of time,
+   into audio/drums/<kit>/ (mono MP3, 96 kbps, as the piano's). Credits: audio/drums/CREDITS.txt.
+   The five follow the drummers Jimmy named, and are called by their style, never by the player: P a polished studio
+   session kit (dry, a snare for ghost notes), Q a huge room (the open kick, a ringing snare, the far microphones),
+   R big-band swing (a small kick tuned up, a crisp snare, the hi-hat foot, a dark ride and a sizzle), S prog rock
+   (three toms tuned a fourth apart on pads 5 to 7), T groove metal (a clicky kick for double-kick runs, a big snare).
+
+   · A kit downloads only when it is picked (0.3 to 1.3 MB since AOG-DRUM-STEREO-V1), with one calm line while it gets ready.
+   · Every pad has three ways to be hit (soft, normal, accent), each its own recording, and a second take of the
+     sounds a beat uses most, so a pad played twice in a row does not sound copied. On kits P, Q and T an accent on
+     the ride plays its bell; on Q, R, S and T an accent on the snare is a rimshot.
+   · The machine treats a recorded kit as a built-in kit, like A to I: it never uses the ten seconds of sample memory.
+     Pads 1 and 2 leave raw and pads 3 to 8 pass the machine's filter, as a sample does. The era dial plays it as the
+     twelve-bit 26,040 Hz machine heard it (1987) or as recorded (2026).
+   · The page keeps all its own logic; it asks this file five things: is this a recorded kit (has), get it ready
+     (load), send its hits to an engine (post), which recording does this hit play (route), and what to show (label,
+     padNames, lineHtml, decorate, creditHtml). ════════════════════════════════════════════════════════════════════
+
+   ══ AOG-DRUM-REAL-V2 (2026-10-04) — EVERY KIT THAT IMITATES REAL DRUMS IS NOW REAL DRUMS ═══════════════════════════
+   Jimmy wants every instrument sound to be a real recording. Two changes, built by music-handoff/tools/drumkits/:
+   · Kits D, E, G to K and M to O used to be made on the page and imitated real drums and percussion. They are now
+     recordings, with the same letter, name and character, each pad as loud as its page-made sound was (the
+     near-silent closed hats of I, J, K and M, J's open hat and O's roll a little louder, so they sound clearly). Where no
+     recording of a sound passes the licence rules, the nearest real instrument plays and the pad says what it is:
+     D's finger snap and G's snap are a hand clap, H's maraca is a shaker, N's talking drum is a djembe.
+   · Five new kits after the drummers Jimmy named, on screen by style only: U jazz club (Buddy Rich), V brush ballad,
+     W studio funk (Jeff Porcaro), X 1970s vintage (John Bonham), Y hip-hop break; each with a beat to start from.
+   Kits A, B, C, F and L imitate electronic drum machines (synth voices, electro, the 808, the 909), whose sound is
+   made electronically on the real machines too; they stay made on the page. So does kit M's synth tom: a pad marked
+   made:1 is drawn by the page (the page's maker) inside an otherwise recorded kit.
+   The libraries, all CC0 (public domain): Big Rusty Drums, Swirly Drums and Gogodze Phu Vol II (Karoryfer Samples),
+   Virtuosity Drums (Versilian Studios and Karoryfer), the Versilian Community Sample Library and VS Chamber
+   Orchestra 2 Community Edition (Versilian Studios), jRhodes GM (Jeff Learman) and the "a" of Hadzi-Fia (Karoryfer).
+   Credits: audio/drums/CREDITS.txt. ══════════════════════════════════════════════════════════════════════════════
+
+   ══ AOG-DRUM-STEREO-V1 (2026-10-04) — THE CYMBALS, HATS AND HAND DRUMS IN TRUE STEREO ══════════════════════════════════
+   Jimmy: "REAL EVERYTHING if possible". Many of these recordings were made with two microphones standing apart (the
+   overheads, the room, the hand percussion). Their two sides hear a cymbal a little differently, so adding them into
+   one channel cancelled some pitches and not others: a hollow, phasey sound. Every pad whose two sides differ is now
+   built again in stereo from the same takes, as loud as before (music-handoff/tools/drumkits, AOG-DRUM-STEREO-V1);
+   pads recorded with one microphone stay mono. A kit with stereo pads moved to a new folder (dir ending in 2), since
+   the old files stay cached for a year. Here: a stereo file keeps both sides (hi2 and lo2 beside hi and lo), they are
+   cut and turned round together, and the engine plays the left side on the left and the right on the right; a mono
+   file plays as before. ════════════════════════════════════════════════════════════════════════════════════════ */
+(function (root) {
+  "use strict";
+  var BASE = "/audio/drums/", VER = "9";   /* 5: Kit Y's kicks stop ringing low into the next beat (kick_rattle.py --tail; Jimmy, 2026-10-06: "it sounds like a wind up") · 4: the snare-wire buzz in eight kits' kicks quieted (music-handoff/tools/drumkits/kick_rattle.py; Jimmy, 2026-10-06: "a spring before the snare") · 3: Kit T's kick made again with its body, so it is a drum, not a stick (Jimmy, 2026-10-04) (2 was its two hard kicks brought under full scale) */
+  var HI = 44100, LO = 26040;
+  /* A pad: the name it shows, the file it plays (name-s / name-m / name-h, numbered when there are two or more takes),
+     and how many takes each layer has: [soft, normal, hard]. hat:1 = it shuts the open hat, as a foot does.
+     made:1 = the page draws this pad itself (an electronic sound inside a recorded kit). */
+  function P(name, n, extra) { var o = { name: name, n: n || [0, 0, 0] }; if (extra) for (var k in extra) o[k] = extra[k]; return o; }
+  /* the recorded kits. P to T and U to Y follow the drummers Jimmy named; on screen they go by style, never by player */
+  var KITS = {
+    /* AOG-DRUM-REAL-V2: the kits that used to be made on the page, now recorded (same letter, name and character) */
+    D: { dir: "dusty2", en: "Dusty Breaks", es: "Kit D · breaks polvorientos",
+      pads: { kick: P("THUMP", [1, 2, 2]), snare: P("CRACK", [1, 2, 2]), ch: P("SHAKER", [1, 2, 1]), oh: P("TAMB", [1, 1, 1]),
+              clap: P("CLAP", [1, 1, 1]), tom: P("TIMBAL", [1, 2, 1]), rim: P("BLOCK", [1, 2, 1]), bell: P("TRIANG", [1, 1, 1]) } },
+    E: { dir: "boombap2", en: "Boom Bap", es: "Kit E · boom bap",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("CLAP", [1, 2, 1]), tom: P("LOWTOM", [1, 1, 1]), rim: P("STICK", [1, 1, 1]), bell: P("SCRTCH", [1, 2, 1]) } },
+    G: { dir: "lofi", en: "Lo-Fi", es: "Kit G · lo-fi",
+      pads: { kick: P("SOFT", [1, 2, 1]), snare: P("BRUSH", [1, 2, 1]), ch: P("TICK", [1, 2, 1]), oh: P("SIZZLE", [1, 1, 1]),
+              clap: P("CLAP", [1, 1, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIM", [1, 1, 1]), bell: P("KEYS", [1, 1, 1]) } },
+    H: { dir: "latin2", en: "Latin Percussion", es: "Kit H · percusión latina",
+      pads: { kick: P("BOMBO", [1, 2, 1]), snare: P("TIMBAL", [1, 2, 1]), ch: P("GUIRO", [1, 1, 1]), oh: P("SHAKER", [1, 1, 1]),
+              clap: P("CLAVE", [1, 2, 1]), tom: P("CONGA", [1, 2, 1]), rim: P("BONGO", [1, 2, 1]), bell: P("AGOGO", [1, 1, 1]) } },
+    I: { dir: "live2", en: "Live Drums", es: "Kit I · batería en vivo",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("XSTICK", [1, 2, 1]), tom: P("FLOOR", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    J: { dir: "arena2", en: "Rock Arena", es: "Kit J · rock de estadio",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("CLAPS", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("STOMP", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    K: { dir: "jazzbrush2", en: "Jazz Brushes", es: "Kit K · jazz con escobillas",
+      pads: { kick: P("KICK", [1, 2, 1]), snare: P("BRUSH", [1, 2, 1]), ch: P("CHICK", [1, 2, 1]), oh: P("SWISH", [1, 2, 1]),
+              clap: P("SLAP", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("BASS", [1, 2, 1]) } },
+    /* AOG-DRUM-909-V1 (2026-10-05) — Jimmy: "REAL EVERYTHING if possible". Kit L is a real drum machine now: a Roland
+       TR-909 sampled by Janne G:son Berg from his own machine (the "TR-909 JGB pack" on Freesound, posted by altemark,
+       CC BY 4.0). Each pad sits where its page-made sound sat (its hats and ride a little louder, so they are heard). The
+       machine has no chord, so STAB is still drawn by the page. machine:1 = a drum machine, recorded: it stays under the
+       drum machine heading in the Sounds menu. */
+    L: { dir: "house909", en: "909 House", es: "Kit L · house 909", machine: 1,
+      pads: { kick: P("909", [1, 2, 1]), snare: P("SNARE", [1, 2, 1]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("CLAP", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("STAB", null, { made: 1 }) } },
+    M: { dir: "reggae2", en: "Reggae & Dub", es: "Kit M · reggae y dub",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 1]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("SYNTOM", null, { made: 1 }), tom: P("TOM", [1, 1, 1]), rim: P("XSTICK", [1, 2, 1]), bell: P("SKANK", [1, 2, 1]) } },
+    N: { dir: "afrobeat2", en: "Afrobeat", es: "Kit N · afrobeat",
+      pads: { kick: P("KICK", [1, 2, 1]), snare: P("SNARE", [1, 2, 1]), ch: P("SHAKER", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("DJEMBE", [1, 2, 1]), tom: P("CONGA", [1, 2, 1]), rim: P("STICKS", [1, 1, 1]), bell: P("BELL", [1, 1, 1]) } },
+    O: { dir: "marching2", en: "Marching Band", es: "Kit O · banda de marcha",
+      pads: { kick: P("BASS", [1, 2, 1]), snare: P("SNARE", [1, 2, 1]), ch: P("CLICK", [1, 1, 1]), oh: P("CYMBAL", [1, 1, 1]),
+              clap: P("ROLL", [1, 2, 1]), tom: P("TENOR", [1, 2, 1]), rim: P("RIM", [1, 1, 1]), bell: P("BELLS", [1, 1, 1]) } },
+    P: { dir: "studio2", en: "Studio Dry", es: "Kit P · sesión de estudio, seca",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("XSTICK", [1, 1, 1]), tom: P("FLOOR", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    Q: { dir: "bigroom2", en: "Big Room Rock", es: "Kit Q · rock en sala grande",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("HITOM", [1, 1, 1]), tom: P("FLOOR", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    R: { dir: "bigband2", en: "Big Band Swing", es: "Kit R · swing de big band",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("PEDAL", [1, 2, 1], { hat: 1 }), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("SIZZLE", [1, 1, 1]) } },
+    S: { dir: "prog2", en: "Prog Rock", es: "Kit S · rock progresivo, muchos toms",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("HITOM", [1, 1, 1]), tom: P("MIDTOM", [1, 1, 1]), rim: P("FLOOR", [1, 1, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    T: { dir: "groovemetal", en: "Groove Metal", es: "Kit T · groove metal",
+      pads: { kick: P("KICK", [1, 4, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("CHINA", [1, 1, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    /* AOG-DRUM-REAL-V2: five more kits after Jimmy's drummers (U Buddy Rich, W Jeff Porcaro, X John Bonham) */
+    U: { dir: "jazzclub2", en: "Jazz Club", es: "Kit U · club de jazz",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("PEDAL", [1, 2, 1], { hat: 1 }), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    V: { dir: "brushes", en: "Brush Ballad", es: "Kit V · balada con escobillas",
+      pads: { kick: P("KICK", [1, 2, 1]), snare: P("SNARE", [1, 2, 1]), ch: P("CHICK", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("STIR", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("FLUTTR", [1, 1, 1]) } },
+    W: { dir: "funk2", en: "Studio Funk", es: "Kit W · funk de estudio",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("XSTICK", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("RIDE", [1, 2, 1]), bell: P("CRASH", [1, 1, 1]) } },
+    X: { dir: "vintage70-2", en: "1970s Vintage", es: "Kit X · vintage de los años 70",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("TOM", [1, 1, 1]), tom: P("FLOOR", [1, 1, 1]), rim: P("PEDAL", [1, 2, 1], { hat: 1 }), bell: P("CRASH", [1, 1, 1]) } },
+    Y: { dir: "break2", en: "Hip-Hop Break", es: "Kit Y · break de hip-hop",
+      pads: { kick: P("KICK", [1, 2, 2]), snare: P("SNARE", [1, 2, 2]), ch: P("HAT", [1, 2, 1]), oh: P("OPEN", [1, 1, 1]),
+              clap: P("XSTICK", [1, 2, 1]), tom: P("TOM", [1, 1, 1]), rim: P("FLOOR", [1, 1, 1]), bell: P("CRASH", [1, 1, 1]) } }
+  };
+  var IDS = ["D", "E", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "LS", "DB", "WD", "IN", "CB", "BZ", "ME2"];
+  /* ══ AOG-DRUM-PERC-V1 (2026-10-13) — HAND PERCUSSION, HAND DRUMS AND THE TABLA ══════════════════════════════════════
+     Jimmy: "DO them all." Four recorded kits, eight pads each (music-handoff/tools/drumkits/kits_perc.py): the school's
+     hand percussion; the djembe and cajón (with maracas, hand claps and the bell of a djembe group); the congas and
+     bongos; and the tabla. Every pad says what it is in plain words, in English and Spanish (en, es). drum: the pads of
+     one drum share it, so a new stroke stops the ring of the last one, as a hand on the skin does (a muted triangle
+     stops the open one; the bayan's ke stops its ghe). look: how the Drum Kit draws a pad that is not a drum ("small",
+     "cym"). Nearly every strength has two or three takes, played in turn. Real recordings, CC0: VCSL, Virtuosity Drums, Swirly Drums, FreePats World percussion, and dio_333's tabla
+     strokes (via Sonic Pi). The few strokes no free recording has are shaped here from the same drum's recordings,
+     and CREDITS.txt says which. A kit downloads only when it is picked, like every recorded kit. */
+  function W2(name, n, en, es, extra) { var o = { en: en, es: es }; if (extra) for (var k in extra) o[k] = extra[k]; return P(name, n, o); }
+  
+  
+  KITS.DB = K("electronic", "boombap2", "Deep Bass", "Bajo profundo", DK({
+    kick: ["KICK", [1, 2, 2], "Deep kick", "Bombo profundo"], snare: ["SNARE", [1, 2, 2], "Low snare", "Caja grave"],
+    ch: ["HAT", [1, 2, 1], "Hat", "Charles"], oh: ["OPEN", [1, 1, 1], "Open hat", "Charles abierto"],
+    clap: ["CLAP", [1, 2, 1], "Clap", "Palmas"], tom: ["LOWTOM", [1, 1, 1], "Sub tom", "Tom subgrave"],
+    rim: ["STICK", [1, 1, 1], "Click", "Clic"], bell: ["SCRTCH", [1, 2, 1], "DJ scratch", "Rayado de DJ"] }));
+  KITS.BZ = K("world", "latin2", "Brazilian · samba", "Brasil · samba", DK({
+    kick: ["BOMBO", [1, 2, 1], "Surdo", "Surdo"], snare: ["TIMBAL", [1, 2, 1], "Caixa", "Caixa"],
+    ch: ["GUIRO", [1, 1, 1], "Ganzá", "Ganzá"], oh: ["SHAKER", [1, 1, 1], "Chocalho", "Chocalho"],
+    clap: ["CLAVE", [1, 2, 1], "Palmas", "Palmas"], tom: ["CONGA", [1, 2, 1], "Repinique", "Repinique"],
+    rim: ["BONGO", [1, 2, 1], "Tamborim", "Tamborim"], bell: ["AGOGO", [1, 1, 1], "Agogô", "Agogó"] }));
+  KITS.ME2 = K("world", "mideast", "Middle Eastern · frame", "Medio Oriente · pandero", DK({
+    kick: ["DOUM", [2, 2, 2], "Doum", "Doum"], snare: ["TEK", [2, 2, 2], "Tek", "Tek"],
+    ch: ["KA", [2, 2, 2], "Ka", "Ka"], oh: ["PA", [2, 2, 2], "Pa", "Pa"],
+    clap: ["JINGLE", [2, 2, 2], "Jingles", "Sonajas"], tom: ["FRAMLO", [2, 2, 2], "Frame low", "Marco grave"],
+    rim: ["FRAMHI", [2, 2, 2], "Frame high", "Marco agudo"], bell: ["ZILLS", [1, 1, 1], "Zill", "Zill"] }));
+  KITS.WD = K("world", "handdrums", "West African · djembe", "África occidental · yembé", DK({
+    kick: ["DJBASS", [2, 2, 2], "Djembe bass", "Yembé grave"], snare: ["DJTONE", [2, 2, 2], "Djembe tone", "Yembé tono"],
+    ch: ["DJSLAP", [2, 2, 2], "Djembe slap", "Yembé slap"], oh: ["MARACA", [2, 2, 2], "Maracas", "Maracas"],
+    clap: ["CLAP", [1, 2, 2], "Clap", "Palmas"], tom: ["CAJBASS", [2, 2, 2], "Cajón", "Cajón"],
+    rim: ["CAJSLAP", [2, 2, 2], "Cajón slap", "Cajón golpe"], bell: ["COWBELL", [1, 1, 1], "Cowbell", "Cencerro"] })); ══ AOG-DRUM-REAL-V1 (2026-10-04) — RECORDED DRUM KITS FOR THE DRUM MACHINE ═══════════════════════════════════
+   Jimmy: "I would love an authentic Drum kit as well." Five kits, P to T, made from one real kit: Big Rusty Drums by
+   Karoryfer Samples (CC0), a big early-1980s Szpaderski kit from Poland (24" kick, 14x8 snare, 14", 15", 18" and 22"
+   toms, Sabian hats and cymbals), recorded with close and overhead microphones. Each kit is the same recordings mixed
+   and processed another way (microphones, EQ, compression, a room, tuning, how long each sound rings), ahead of time,
+   into audio/drums/<kit>/ (mono MP3, 96 kbps, as the piano's). Credits: audio/drums/CREDITS.txt.
+   The five follow the drummers Jimmy named, and are called by their style, never by the player: P a polished studio
+   session kit (dry, a snare for ghost notes), Q a huge room (the open kick, a ringing snare, the far microphones),
+   R big-band swing (a small kick tuned up, a crisp snare, the hi-hat foot, a dark ride and a sizzle), S prog rock
+   (three toms tuned a fourth apart on pads 5 to 7), T groove metal (a clicky kick for double-kick runs, a big snare).
+
+   · A kit downloads only when it is picked (0.3 to 1.3 MB since AOG-DRUM-STEREO-V1), with one calm line while it gets ready.
+   · Every pad has three ways to be hit (soft, normal, accent), each its own recording, and a second take of the
+     sounds a beat uses most, so a pad played twice in a row does not sound copied. On kits P, Q and T an accent on
+     the ride plays its bell; on Q, R, S and T an accent on the snare is a rimshot.
+   · The machine treats a recorded kit as a built-in kit, like A to I: it never uses the ten seconds of sample memory.
+     Pads 1 and 2 leave raw and pads 3 to 8 pass the machine's filter, as a sample does. The era dial plays it as the
+     twelve-bit 26,040 Hz machine heard it (1987) or as recorded (2026).
+   · The page keeps all its own logic; it asks this file five things: is this a recorded kit (has), get it ready
+     (load), send its hits to an engine (post), which recording does this hit play (route), and what to show (label,
+     padNames, lineHtml, decorate, creditHtml). ════════════════════════════════════════════════════════════════════
+
+   ══ AOG-DRUM-REAL-V2 (2026-10-04) — EVERY KIT THAT IMITATES REAL DRUMS IS NOW REAL DRUMS ═══════════════════════════
+   Jimmy wants every instrument sound to be a real recording. Two changes, built by music-handoff/tools/drumkits/:
+   · Kits D, E, G to K and M to O used to be made on the page and imitated real drums and percussion. They are now
+     recordings, with the same letter, name and character, each pad as loud as its page-made sound was (the
+     near-silent closed hats of I, J, K and M, J's open hat and O's roll a little louder, so they sound clearly). Where no
+     recording of a sound passes the licence rules, the nearest real instrument plays and the pad says what it is:
+     D's finger snap and G's snap are a hand clap, H's maraca is a shaker, N's talking drum is a djembe.
+   · Five new kits after the drummers Jimmy named, on screen by style only: U jazz club (Buddy Rich), V brush ballad,
+     W studio funk (Jeff Porcaro), X 1970s vintage (John Bonham), Y hip-hop break; each with a beat to start from.
+   Kits A, B, C, F and L imitate electronic drum machines (synth voices, electro, the 808, the 909), whose sound is
+   made electronically on the real machines too; they stay made on the page. So does kit M's synth tom: a pad marked
+   made:1 is drawn by the page (the page's maker) inside an otherwise recorded kit.
+   The libraries, all CC0 (public domain): Big Rusty Drums, Swirly Drums and Gogodze Phu Vol II (Karoryfer Samples),
+   Virtuosity Drums (Versilian Studios and Karoryfer), the Versilian Community Sample Library and VS Chamber
+   Orchestra 2 Community Edition (Versilian Studios), jRhodes GM (Jeff Learman) and the "a" of Hadzi-Fia (Karoryfer).
+   Credits: audio/drums/CREDITS.txt. ══════════════════════════════════════════════════════════════════════════════
+
+   ══ AOG-DRUM-STEREO-V1 (2026-10-04) — THE CYMBALS, HATS AND HAND DRUMS IN TRUE STEREO ══════════════════════════════════
+   Jimmy: "REAL EVERYTHING if possible". Many of these recordings were made with two microphones standing apart (the
+   overheads, the room, the hand percussion). Their two sides hear a cymbal a little differently, so adding them into
+   one channel cancelled some pitches and not others: a hollow, phasey sound. Every pad whose two sides differ is now
+   built again in stereo from the same takes, as loud as before (music-handoff/tools/drumkits, AOG-DRUM-STEREO-V1);
+   pads recorded with one microphone stay mono. A kit with stereo pads moved to a new folder (dir ending in 2), since
+   the old files stay cached for a year. Here: a stereo file keeps both sides (hi2 and lo2 beside hi and lo), they are
+   cut and turned round together, and the engine plays the left side on the left and the right on the right; a mono
+   file plays as before. ════════════════════════════════════════════════════════════════════════════════════════ */
+(function (root) {
+  "use strict";
   var BASE = "/audio/drums/", VER = "9";   /* 5: Kit Y's kicks stop ringing low into the next beat (kick_rattle.py --tail; Jimmy, 2026-10-06: "it sounds like a wind up") · 4: the snare-wire buzz in eight kits' kicks quieted (music-handoff/tools/drumkits/kick_rattle.py; Jimmy, 2026-10-06: "a spring before the snare") · 3: Kit T's kick made again with its body, so it is a drum, not a stick (Jimmy, 2026-10-04) (2 was its two hard kicks brought under full scale) */
   var HI = 44100, LO = 26040;
   /* A pad: the name it shows, the file it plays (name-s / name-m / name-h, numbered when there are two or more takes),
