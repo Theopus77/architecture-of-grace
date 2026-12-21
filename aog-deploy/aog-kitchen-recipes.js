@@ -287,6 +287,21 @@ const RECIPES = [
       S(["spread", "season"], ["spoon"], ["tomato", "cheese"], "Spread the sauce, leaving a border. Sprinkle the cheese.", "Unta la salsa y deja un borde. Espolvorea el queso."),
       S(["bake"], ["mitts", "tray"], [], "A grown-up bakes it at 475 °F (245 °C) for 12 to 15 minutes, until the edge is golden.", "Un adulto la hornea a 475 °F (245 °C) de 12 a 15 minutos, hasta que la orilla esté dorada.", { timer: { min: 13 }, temp: { f: 475, c: 245 } }),
       S(["wipe-clean"], ["cloth"], [], "Wipe the floury counter.", "Limpia la harina de la mesa.")] }
+  { id: "grilled-steak", serves: 2, minutes: 25, level: 3,
+    en: { n: "Grilled steak (browning technique)", about: "A simple steak seared for a deep brown crust (the Maillard reaction), then finished to the right temperature. Grown-up at the stove or grill." },
+    es: { n: "Filete a la parrilla (técnica de dorado)", about: "Un filete sencillo sellado para una costra dorada (la reacción de Maillard), luego llevado a la temperatura correcta. Un adulto en la estufa o la parrilla." },
+    tools: ["pan", "tongs", "thermometer", "board", "knife", "plate"],
+    ing: [I("steak", 2, "", null, "steaks (about 1 inch thick)", "filetes (unos 2.5 cm de grosor)"),
+          I("oil", 1, "tbsp", [15, "ml"], "oil", "aceite"),
+          I("salt", 1, "tsp", [5, "g"], "salt", "sal"),
+          I("pepper", 0.5, "tsp", [2, "g"], "black pepper", "pimienta negra")],
+    steps: [WASH,
+      S(["season"], [], ["steak", "salt", "pepper"], "Pat the steaks dry with a clean towel. Season both sides with salt and pepper. Let them sit 10 minutes so the salt draws out moisture for better browning.", "Seca los filetes con una toalla limpia. Sazona ambos lados con sal y pimienta. Déjalos reposar 10 minutos para que la sal saque humedad y se doren mejor.", { timer: { min: 10 } }),
+      S(["saute"], ["pan", "tongs"], ["oil"], "Heat the pan or grill pan until very hot. Add a thin layer of oil. Place the steaks in the pan away from you. Do not move them for 3–4 minutes so a deep brown crust forms (the Maillard browning reaction).", "Calienta el sartén o la plancha hasta que esté muy caliente. Pon una capa fina de aceite. Coloca los filetes lejos de ti. No los muevas durante 3–4 minutos para que se forme una costra dorada profunda (la reacción de Maillard).", { timer: { min: 4 } }),
+      S(["flip"], ["tongs"], [], "Flip the steaks once. Cook the other side 3–4 minutes more. For medium-rare, look for a deep brown crust and an internal temperature of 130–135 °F (54–57 °C).", "Voltea los filetes una sola vez. Cocina el otro lado 3–4 minutos más. Para término medio, busca una costra dorada profunda y una temperatura interna de 130–135 °F (54–57 °C).", { timer: { min: 4 }, temp: { f: 135, c: 57 } }),
+      S(["check-temp"], ["thermometer"], [], "Check the temperature with a thermometer in the thickest part. Rest the steaks 5 minutes before slicing so the juices stay inside.", "Comprueba la temperatura con un termómetro en la parte más gruesa. Deja reposar los filetes 5 minutos antes de rebanarlos para que los jugos se queden adentro.", { timer: { min: 5 } }),
+      S(["slice", "plate"], ["board", "knife", "plate"], [], "Slice against the grain. Plate and serve.", "Rebana contra la fibra. Sirve en el plato."),
+      S(["wipe-clean"], ["cloth"], [], "Wipe the counter and wash the board and knife.", "Limpia la mesa y lava la tabla y el cuchillo.")] }
 ];
 
 /* ── amounts: kitchen fractions ── */
