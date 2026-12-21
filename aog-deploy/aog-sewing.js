@@ -1355,10 +1355,21 @@ function openMove(id, push) {
 /* ── the 3D room ── */
 let G3 = null, G3state = "";
 function load3D() {
-  if (G3state) return;
+  if (G3state === "ready") return;
   G3state = "loading";
-  $("loadTxt").textContent = L("Getting the sewing room ready…", "Preparando el taller de costura…");
-  $("loading").hidden = false;
+  const loadTxt = $("loadTxt"), loading = $("loading");
+  if (loadTxt) loadTxt.textContent = L("Getting the sewing room ready…", "Preparando el taller de costura…");
+  if (loading) loading.hidden = false;
+  const done = (g) => {
+    G3 = g; G3state = "ready";
+    if (loading) loading.hidden = true;
+    try { if (typeof show === "function") show(); } catch (e) {}
+  };
+  const fail = (err) => {
+    G3state = "fail";
+    console.warn("Sewing 3D:", err && (err.message || err));
+    if (loadTxt) loadTxt.textContent = L("3D sewing room unavailable. Try Chrome or Firefox.", "Taller 3D no disponible. Prueba Chrome o Firefox.");
+  };
   import("/aog-sewing3d.js").then(m => m.create({ host: $("stage"), engine: ENGINE, dark: () => document.documentElement.getAttribute("data-theme") === "dark",
       onCam: k => { S.cam = k; save(); $("camSel").value = k; } }))
     .then(g => { G3 = g; G3state = "ready"; $("loading").hidden = true; G3.setCam(S.cam || "close"); draw(); })
@@ -1428,4 +1439,6 @@ const start = location.hash.slice(1);
 openMove(MOVES[start] ? start : S.move, !!MOVES[start]);
 // the words are up; the 3D room comes right after, without holding them back
 setTimeout(load3D, 100);
+  setTimeout(() => { if (G3state === "loading") load3D(); }, 3000);
+  setTimeout(() => { if (G3state === "loading" && $("loading") && !$("loading").hidden) { $("loadTxt").textContent = L("3D sewing room unavailable. Try Chrome or Firefox.", "Taller 3D no disponible. Prueba Chrome o Firefox."); } }, 10000);
 })();
