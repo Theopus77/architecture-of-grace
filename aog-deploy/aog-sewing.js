@@ -1427,5 +1427,5 @@ words(); moveMenu(); wire();
 const start = location.hash.slice(1);
 openMove(MOVES[start] ? start : S.move, !!MOVES[start]);
 // the words are up; the 3D room comes right after, without holding them back
-(window.requestIdleCallback || (f => setTimeout(f, 60)))(() => load3D(), { timeout: 400 });
+setTimeout(load3D, 100);
 })();
