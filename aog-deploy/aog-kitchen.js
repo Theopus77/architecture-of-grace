@@ -300,7 +300,7 @@ function words() {
   $("mastL").textContent = L("Watch real recipes, step by step.", "Mira recetas reales, paso a paso.");
   $("langBtn").textContent = es() ? "EN" : "ES";
   $("themeBtn").textContent = document.documentElement.getAttribute("data-theme") === "dark" ? L("Light", "Claro") : L("Dark", "Oscuro");
-  $("nav").innerHTML = `<a href="/facs-course">${L("The course", "El curso")}</a><a href="/kitchen">${L("Kitchen & Sewing", "Cocina y costura")}</a>`;
+  $("nav").innerHTML = `<a href="/facs-course">${L("The course", "El curso")}</a><a href="/sewing-lab">${L("The Sewing Room", "El taller de costura")}</a>`;
   $("prevBtn").setAttribute("aria-label", L("Previous step", "Paso anterior")); $("nextBtn").setAttribute("aria-label", L("Next step", "Paso siguiente"));
   $("scrub").setAttribute("aria-label", L("Move through the step", "Recorre el paso"));
   $("modes").setAttribute("aria-label", L("Show", "Mostrar")); $("speedRow").setAttribute("aria-label", L("Speed", "Velocidad"));
