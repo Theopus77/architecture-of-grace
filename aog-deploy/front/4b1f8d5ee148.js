@@ -244,9 +244,10 @@ const TUBES={0:["#d7262e","#ffffff","Red","Rojo","red","rojo"], 1:["#e85d4c","#f
   8:["#4a9b8c","#ffffff","Teal","Verde azulado","teal","verde azulado"], 9:["#6a2c91","#ffffff","Purple","Morado","purple","morado"],
   10:["#9b59b6","#ffffff","Purple","Morado","purple","morado"], 11:["#c2185b","#ffffff","Pink","Rosa","pink","rosa"]};
 function paintTubes(box, bk, defs){
-  const B=S.banks[bk]; if(B.type!=="notes") return;
-  const es=S0.lang==="es";
-  box.querySelectorAll(".pad").forEach(el=>{ const d=defs[+el.dataset.p]; if(!d || !d.notes || d.notes.length!==1) return;
+  const B=S.banks[bk];
+  /* Notes and Chords (bank B) both take the boomwhacker colour of the root. Re-applied every paint so a bank change cannot wipe it. */
+  if(B.type!=="notes" && B.type!=="chords") return;
+  box.querySelectorAll(".pad").forEach(el=>{ const d=defs[+el.dataset.p]; if(!d || !d.notes || !d.notes.length) return;
     const T=TUBES[((d.notes[0]%12)+12)%12]; if(!T) return;
     el.classList.add("tube"); el.style.setProperty("--tube", T[0]); el.style.setProperty("--tink", T[1]);
   });
@@ -255,7 +256,7 @@ const NP=24;
 const PAD_WORD={KICK:["Kick","Bombo"],SNARE:["Snare","Caja"],HAT:["Hi-hat","Charles"],OPEN:["Open hat","Charles abierto"],CRASH:["Crash","Crash"],RIDE:["Ride","Ride"],
   CHINA:["China","China"],SIZZLE:["Sizzle","Sizzle"],BELL:["Bell","Campana"],BELLS:["Bells","Campanas"],TOM:["Tom","Tom"],HITOM:["High tom","Tom agudo"],
   MIDTOM:["Middle tom","Tom medio"],FLOOR:["Floor tom","Tom de piso"],CONGA:["Conga","Conga"],DJEMBE:["Djembe","Yembé"],ROLL:["Snare roll","Redoble"],
-  XSTICK:["Cross-stick","Aro cruzado"],STICKS:["Sticks","Baquetas"],RIM:["Rim","Aro"],CLAP:["Clap","Palmas"],CLAPS:["Claps","Palmas"],SHAKER:["Shaker","Shaker"],
+  XSTICK:["Cross-stick","Aro cruzado"],STICKS:["Sticks","Baquetas"],SCRTCH:["Vinyl","Vinilo"],RIM:["Rim","Aro"],CLAP:["Clap","Palmas"],CLAPS:["Claps","Palmas"],SHAKER:["Shaker","Shaker"],
   PEDAL:["Hi-hat pedal","Pedal del charles"],BRUSH:["Brush","Escobilla"],STOMP:["Stomp","Pisotón"],BASS:["Bass","Bajo"],KEYS:["Keys","Teclas"]};
 
 /* ══ what is kept on this device ══ */
@@ -469,7 +470,18 @@ function chopsOf(B, buf){
 function chopLen(B){ const n=+B.clen; return [1,2,4,8,16,32].indexOf(n)>=0 ? n : 2; }
 
 /* ══ the four kinds of bank ══ */
-function KITS(){ return (window.AOGDrumKit ? AOGDrumKit.ids : []).filter(b=>Object.keys(AOGDrumKit.padNames(b)).every(id=>!AOGDrumKit.made(b,id))); }
+function KITS(){
+  if(!window.AOGDrumKit || !Array.isArray(AOGDrumKit.ids)) return [];
+  const seen=new Set();
+  return AOGDrumKit.ids.filter(b=>{
+    if(typeof b!=="string" || seen.has(b)) return false;
+    seen.add(b);
+    let names; try{ names=AOGDrumKit.padNames(b)||{}; }catch(e){ return false; }
+    const ids=Object.keys(names);
+    /* a kit stays in the menu if it has a real pad. One drawn pad (909 stab, reggae synth tom) no longer hides the whole kit. */
+    return ids.length && ids.some(id=>!AOGDrumKit.made(b,id));
+  });
+}
 function kitName(b){ const l=AOGDrumKit.label(b); return l[S0.lang==="es"?1:0]; }
 /* AOG-DRUM-MORE-V1: the kit menus in groups (Drum sets, Electronic, World, Orchestra and marching, Hand percussion) */
 function kitOpts(cur){ const ks=KITS(), G=AOGDrumKit.groups||[], grp=b=>AOGDrumKit.group ? AOGDrumKit.group(b) : "";
@@ -1678,6 +1690,20 @@ function pvZoom(on){   /* as the piano does (AOG-PLAY-ZOOM-V1): the page holds s
 /* AOG-STUDIO-WHOLE-V1 (2026-10-28) — Jimmy, iPhone: "the full screen in the iPhone is not 'full screen'". Inside the Studio the
    whole screen really is the whole screen: the Studio puts its bars away while it is open. */
 function pvWhole(on){ try{ const sh=window.parent!==window && window.parent.AOGStudioShell; if(sh && sh.whole) sh.whole(on, window); }catch(e){} }
+function fitPads(){
+  const pads=$("pads"); if(!pads) return;
+  if(!document.body.classList.contains("aog-play")){
+    pads.style.width=""; pads.style.height=""; return;
+  }
+  const grid=$("pvGrid"); if(!grid) return;
+  const gw=grid.clientWidth, gh=grid.clientHeight;
+  if(gw<40 || gh<40) return;
+  if(pads.style.width!==gw+"px") pads.style.width=gw+"px";
+  if(pads.style.height!==gh+"px") pads.style.height=gh+"px";
+}
+function fitPadsSoon(){ requestAnimationFrame(function(){ fitPads(); requestAnimationFrame(fitPads); }); }
+window.addEventListener("resize", fitPadsSoon);
+window.addEventListener("orientationchange", fitPadsSoon);
 function pvOpen(on){
   if(on===PV.on) return;
   const pads=$("pads"); [...DOWN.keys()].forEach(release);
@@ -1696,6 +1722,7 @@ function pvOpen(on){
   paintPads();
   if(on) $("pvClose").focus(); else { window.scrollTo(0, PV.y); $("bigBtn").focus(); }
   pvPaint();
+  fitPadsSoon();
 }
 /* ══ AOG-PADS-STAGE-V1 (2026-10-27) — Jimmy: "use this on stage in front of an audience and make live beats, with chords,
    notes, chops etc…". Stage, inside the whole screen: the four banks as buttons (one tap, the loop goes on), each with its
