@@ -339,18 +339,29 @@ document.addEventListener("keydown", e => {
 function load3D() {
   K3state = "loading";
   const stage = $("stage"), wait = $("wait");
-  import("/aog-kitchen3d.js").then(m => m.create({ host: stage, before: $("clock"), dark: isDark(), view: S.view, R })).then(k => {
+  if (wait) wait.textContent = L("Getting the kitchen ready…", "Preparando la cocina…");
+  const done = (k) => {
     K3 = k; K3state = "ready";
     if (wait) wait.hidden = true;
-    try { K3.load(rec); K3.show(P.k, P.u); } catch (e) { console.warn("Kitchen show:", e); }
+    try { if (rec) { K3.load(rec); K3.show(P.k, P.u); } } catch (e) { console.warn("Kitchen show:", e); }
     window.addEventListener("pagehide", () => { if (K3) { K3.dispose(); K3 = null; } }, { once: true });
-  }).catch(err => {
+  };
+  const fail = (err) => {
     K3state = "fail";
-    console.warn("Kitchen 3D:", err && err.message);
-    if (wait) wait.innerHTML = "<span>" + L("3D kitchen unavailable on this device.", "Cocina 3D no disponible en este dispositivo.") + "</span>";
-  });
-  // safety: hide overlay after 8 s even if the promise is slow
-  setTimeout(() => { if (wait && !wait.hidden && stage.querySelector("canvas")) wait.hidden = true; }, 8000);
+    console.warn("Kitchen 3D:", err && (err.message || err));
+    if (wait) wait.innerHTML = "<span>" + L("3D kitchen unavailable on this device. Try Chrome or Firefox.", "Cocina 3D no disponible. Prueba Chrome o Firefox.") + "</span>";
+  };
+  import("/aog-kitchen3d.js").then(m => m.create({ host: stage, before: $("clock"), dark: isDark(), view: S.view, R })).then(done).catch(fail);
+  // Safari sometimes delays dynamic import; force a second try and a hard timeout
+  setTimeout(() => {
+    if (K3state === "loading") {
+      import("/aog-kitchen3d.js").then(m => m.create({ host: stage, before: $("clock"), dark: isDark(), view: S.view, R })).then(done).catch(fail);
+    }
+  }, 2500);
+  setTimeout(() => {
+    if (wait && !wait.hidden && stage.querySelector("canvas")) wait.hidden = true;
+    else if (K3state === "loading") fail(new Error("timeout"));
+  }, 10000);
 }
 
 /* for the site's checks (tools/check-kitchen.js) */
