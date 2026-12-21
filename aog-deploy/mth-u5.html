@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><style id="aog-first-paint">/* AOG-ONE-PAINT-V1 (2026-09-27) — Jimmy: moving between units was "very choppy, makes me sick". The page now shows once, fully built: it waits on its paper colour until the shared scripts and fonts are in (aog-sketch.js adds .aog-ready), and never longer than ~1 s even if a script fails. No fade, no motion. */html{background:#F7F2E6}html[data-theme="dark"]{background:#0A1E33}html:not(.aog-ready) body{visibility:hidden;animation:aogOnePaint 0s linear 1.1s forwards}@keyframes aogOnePaint{to{visibility:visible}}@media print{html:not(.aog-ready) body{visibility:visible;animation:none}}</style><script>/* AOG-LIGHT-START-V1 — Jimmy: "All pages should start in light mode." Light unless this site was switched to dark. */(function(){var h=document.documentElement;if(!h.getAttribute("data-theme"))h.setAttribute("data-theme","light");})();</script>
+<meta charset="utf-8">
+<style id="aog-first-paint">/* AOG-ONE-PAINT-V1 (2026-09-27) — Jimmy: moving between units was "very choppy, makes me sick". The page now shows once, fully built: it waits on its paper colour until the shared scripts and fonts are in (aog-sketch.js adds .aog-ready), and never longer than ~1 s even if a script fails. No fade, no motion. */html{background:#F7F2E6}html[data-theme="dark"]{background:#0A1E33}html:not(.aog-ready) body{visibility:hidden;animation:aogOnePaint 0s linear 1.1s forwards}@keyframes aogOnePaint{to{visibility:visible}}@media print{html:not(.aog-ready) body{visibility:visible;animation:none}}</style><script>/* AOG-LIGHT-START-V1 — Jimmy: "All pages should start in light mode." Light unless this site was switched to dark. */(function(){var h=document.documentElement;if(!h.getAttribute("data-theme"))h.setAttribute("data-theme","light");})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* .30eg: begin in light. Dark only when this device chose it - the stored choice, never the OS setting, decides. Same key as every Interior page. */
 (function(){var t="light";try{if(localStorage.getItem("aog.theme.lightstart.v1")==="1"&&localStorage.getItem("aog.interior.ws.v1.theme")==="dark")t="dark";}catch(e){}document.documentElement.setAttribute("data-theme",t);})();</script>
@@ -209,6 +210,7 @@ a{color:var(--navy-2)}
 .lbtn{min-height:44px; padding:8px 14px; border-radius:999px; border:1px solid var(--rule); background:var(--field); cursor:pointer; font-weight:700; font-size:.88rem; display:inline-flex; align-items:center; gap:8px}
 .lbtn svg{width:16px; height:16px}
 .lbtn[aria-pressed="true"]{background:var(--navy); color:var(--on-navy); border-color:var(--navy)}
+.lbtn.try{color:inherit; text-decoration:none}
 :root[data-theme="dark"] .lbtn[aria-pressed="true"]{background:var(--gold); color:#12161C; border-color:var(--gold)}
 
 /* the look panel: a source on parchment, a bar chart, a scenario */
@@ -236,6 +238,16 @@ a{color:var(--navy-2)}
 .chart line.ax{stroke:var(--rule); stroke-width:1}
 
 /* checks */
+.gradual{grid-column:1/-1; margin-top:4px; padding:4px 2px 2px; border-top:1px solid var(--rule-soft)}
+.gradual .k{font:700 .7rem var(--sans); letter-spacing:.18em; text-transform:uppercase; color:var(--navy-2); margin:12px 0 6px}
+.gradual .ido-note{margin:0 0 4px; font-size:.95rem; color:var(--ink-soft)}
+.plist{margin:.2em 0 .4em; padding-left:1.3em}
+.pitem{margin:0 0 .75em}
+.pitem .pq{margin:0}
+.phint{margin:.2em 0 0; font-size:.92rem; color:var(--ink-soft)}
+.pans{margin-top:.2em}
+.pans summary{cursor:pointer; font:700 .82rem var(--sans); color:var(--navy-2)}
+.pans p{margin:.25em 0 0}
 .checks{margin-top:14px; padding:12px 14px 6px; border-top:1px solid var(--rule-soft); grid-column:1/-1}
 .checks .k{font:700 .7rem var(--sans); letter-spacing:.18em; text-transform:uppercase; color:var(--navy-2); margin-bottom:8px; display:flex; justify-content:space-between; gap:8px; align-items:center}
 .checks .score{font:800 .9rem var(--cond); letter-spacing:.06em; color:var(--good); min-width:3ch; text-align:right}
@@ -402,7 +414,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 
 
 </style>
-<style id="aog-pencil-veil">.spread .scene .pencil-veil{position:absolute;inset:0;display:block;pointer-events:none;background:linear-gradient(90deg,rgba(10,30,51,.93) 0%,rgba(10,30,51,.86) 28%,rgba(10,30,51,.6) 42%,rgba(10,30,51,.22) 53%,rgba(10,30,51,0) 61%),linear-gradient(180deg,rgba(10,30,51,0) 42%,rgba(10,30,51,.86) 78%,rgba(10,30,51,.95) 100%)}@media (max-width:720px){.spread .scene .pencil-veil{background:linear-gradient(180deg,rgba(10,30,51,.06) 0%,rgba(10,30,51,.16) 22%,rgba(10,30,51,.76) 35%,rgba(10,30,51,.93) 44%,rgba(10,30,51,.97) 100%)}}</style></head>
+</head>
 <body>
 <script src="/aog-topbar.js"></script>
 <script src="/aog-grace.js" defer></script>
@@ -424,11 +436,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <div class="jump no-print"><label><span data-en="Jump to another unit" data-es="Ir a otra unidad">Jump to another unit</span>
 <select id="jumpSel">
 <optgroup label="Social Studies · Grades K–2">
-<option value="social-studies-course.html">Social Studies · Course contents</option>
-<option value="ssc-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Me, My Family, My School</option>
-<option value="ssc-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Our Community</option>
-<option value="ssc-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Maps and Places</option>
-<option value="ssc-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Then and Now, and Our Country</option>
 <option value="s7-me-family-class.html">Me, My Family, My Class</option>
 <option value="s8-rules-fair-choices.html">Rules and Fair Choices</option>
 <option value="s9-maps-where-things-are.html">Maps: Where Things Are</option>
@@ -437,12 +444,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="s12-symbols-stories.html">Symbols and Stories of Our Country</option>
 </optgroup>
 <optgroup label="Social Studies · Grades 3–5">
-<option value="social-studies-course.html">Social Studies · Course contents</option>
-<option value="ssc-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Illinois: Land and People</option>
-<option value="ssc-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · The First Peoples of North America</option>
-<option value="ssc-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Colonies to a New Nation</option>
-<option value="ssc-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Government: Local, State, National</option>
-<option value="ssc-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Money, Markets and Regions</option>
 <option value="s1-government.html">Government: Local, State, National</option>
 <option value="s2-communities-illinois.html">Communities and Illinois</option>
 <option value="s3-first-peoples.html">The First Peoples</option>
@@ -451,23 +452,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="s6-maps-us-regions.html">Maps and Regions of the United States</option>
 </optgroup>
 <optgroup label="Social Studies · Grades 6–8">
-<option value="social-studies-course.html">Social Studies · Course contents</option>
-<option value="ssc-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The First Civilizations</option>
-<option value="ssc-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Classical Worlds</option>
-<option value="ssc-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Faiths, Empires and Exchange</option>
-<option value="ssc-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Geography of the World</option>
-<option value="ssc-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Citizens of Illinois</option>
-<option value="us-history.html">U.S. History · Course contents</option>
-<option value="ush-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Early Encounters</option>
-<option value="ush-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · English Settlement</option>
-<option value="ush-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · A New Nation</option>
-<option value="ush-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · The Early Republic</option>
-<option value="ush-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Pushing National Boundaries</option>
-<option value="ush-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Civil War and Reconstruction</option>
-<option value="ush-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · America on the Move</option>
-<option value="ush-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Twentieth-Century Crises</option>
-<option value="ush-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Postwar America</option>
-<option value="ush-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · America in a Changing World</option>
 <option value="b9-new-nation.html">A More Perfect Union</option>
 <option value="b9-new-nation.html?mod=founding">&nbsp;&nbsp;&nbsp;&nbsp;The Founding · 1776–1791</option>
 <option value="b9-new-nation.html?mod=branches">&nbsp;&nbsp;&nbsp;&nbsp;Civics · The Three Branches</option>
@@ -478,24 +462,12 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="s15-reconstruction-to-present.html">Reconstruction to the Present</option>
 </optgroup>
 <optgroup label="Social Studies · Grades 9–10">
-<option value="social-studies-course.html">Social Studies · Course contents</option>
-<option value="ssc-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · World History: Empires and Exchange</option>
-<option value="ssc-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Revolutions and the Modern World</option>
-<option value="ssc-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · The Twentieth-Century World</option>
-<option value="ssc-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Human Geography</option>
-<option value="ssc-u19.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 19 · Civics: Rights, Power and Participation</option>
 <option value="s16-empires-and-exchange.html">Empires and Exchange</option>
 <option value="s17-revolutions-modern-world.html">Revolutions and the Modern World</option>
 <option value="s18-human-geography.html">Human Geography</option>
 <option value="s19-civics-rights-power.html">Civics: Rights, Power and Participation</option>
 </optgroup>
 <optgroup label="Social Studies · Grades 11–12">
-<option value="social-studies-course.html">Social Studies · Course contents</option>
-<option value="ssc-u20.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 20 · U.S. History: Industry to the Progressive Era</option>
-<option value="ssc-u21.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 21 · U.S. History: World Wars and the Cold War</option>
-<option value="ssc-u22.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 22 · U.S. History: Civil Rights to Today</option>
-<option value="ssc-u23.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 23 · Government and Economics</option>
-<option value="ssc-u24.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 24 · Capstone: Inquiry from the Sources</option>
 <option value="s20-industry-progressive-era.html">Industry to the Progressive Era</option>
 <option value="s21-world-wars-cold-war.html">The World Wars and the Cold War</option>
 <option value="s22-civil-rights-to-today.html">Civil Rights to Today</option>
@@ -613,11 +585,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="m52-capstone-model-it.html">Capstone: model it</option>
 </optgroup>
 <optgroup label="Science · Grades K–2">
-<option value="science-course.html">Science · Course contents</option>
-<option value="sci-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Pushes, Pulls and Stuff</option>
-<option value="sci-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Light, Sound and Waves</option>
-<option value="sci-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Living Things and Where They Live</option>
-<option value="sci-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Earth, Sky and Weather</option>
 <option value="b26-pushes-pulls.html">Pushes and Pulls</option>
 <option value="b27-sun-moon-sky.html">Sun, Moon and Sky</option>
 <option value="b28-living-things-need.html">What Living Things Need</option>
@@ -626,12 +593,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="b31-materials-change.html">Materials and How They Change</option>
 </optgroup>
 <optgroup label="Science · Grades 3–5">
-<option value="science-course.html">Science · Course contents</option>
-<option value="sci-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Forces, Motion and Energy</option>
-<option value="sci-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Matter and Waves</option>
-<option value="sci-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Life: Cycles, Traits and Survival</option>
-<option value="sci-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Ecosystems and the Flow of Energy</option>
-<option value="sci-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Earth, Weather and Space</option>
 <option value="b18-forces-motion.html">Forces and Motion</option>
 <option value="b19-life-cycles-traits.html">Life Cycles and Traits</option>
 <option value="b20-weather-climate.html">Weather and Climate</option>
@@ -642,14 +603,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="b25-earth-in-space.html">Earth in Space</option>
 </optgroup>
 <optgroup label="Science · Grades 6–8">
-<option value="science-course.html">Science · Course contents</option>
-<option value="sci-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Matter and Its Interactions</option>
-<option value="sci-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Forces, Motion and Energy</option>
-<option value="sci-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Waves and Information</option>
-<option value="sci-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Cells, Bodies and Reproduction</option>
-<option value="sci-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Ecosystems and Heredity</option>
-<option value="sci-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Earth and Space Systems</option>
-<option value="sci-u28.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 28 · Sound, Rhythm and Recorded Music</option>
 <option value="b1-living-things.html">Science 1 · Living Things in the Biosphere</option>
 <option value="b2-cell-system.html">Science 2 · The Cell System</option>
 <option value="b3-body-systems.html">Science 3 · Human Body Systems</option>
@@ -663,13 +616,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="b17-space-systems.html">Space Systems</option>
 </optgroup>
 <optgroup label="Science · Grades 9–10">
-<option value="science-course.html">Science · Course contents</option>
-<option value="sci-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Biology: Cells and Energy</option>
-<option value="sci-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Biology: Genetics and Inheritance</option>
-<option value="sci-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Biology: Ecosystems and Human Impact</option>
-<option value="sci-u19.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 19 · Physical Science: Matter and Reactions</option>
-<option value="sci-u20.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 20 · Physical Science: Forces, Energy and Waves</option>
-<option value="sci-u21.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 21 · Earth and Space</option>
 <option value="b32-cells-energy.html">Biology: Cells and Energy</option>
 <option value="b34-ecosystems-human-impact.html">Biology: Ecosystems and Human Impact</option>
 <option value="b35-matter-reactions.html">Physical Science: Matter and Reactions</option>
@@ -677,13 +623,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="b37-earth-space-hs.html">Earth and Space</option>
 </optgroup>
 <optgroup label="Science · Grades 11–12">
-<option value="science-course.html">Science · Course contents</option>
-<option value="sci-u22.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 22 · Chemistry: Atoms, Bonding and Reactions</option>
-<option value="sci-u23.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 23 · Chemistry: Stoichiometry, Solutions and Energy</option>
-<option value="sci-u24.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 24 · Physics: Motion and Forces</option>
-<option value="sci-u25.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 25 · Physics: Energy, Waves and Electricity</option>
-<option value="sci-u26.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 26 · Environmental Science</option>
-<option value="sci-u27.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 27 · Capstone: Argue From Evidence</option>
 <option value="b38-chem-atoms-bonding.html">Chemistry: Atoms, Bonding, Reactions</option>
 <option value="b39-chem-stoich-solutions.html">Chemistry: Stoichiometry and Solutions</option>
 <option value="b40-physics-motion-forces.html">Physics: Motion and Forces</option>
@@ -692,52 +631,24 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="b43-capstone-evidence.html">Capstone: Argue From Evidence</option>
 </optgroup>
 <optgroup label="Economics · Grades K–2">
-<option value="economics-course.html">Economics · Course contents</option>
-<option value="eco-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Wants, Needs and Choices</option>
-<option value="eco-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Money, Saving and Spending</option>
-<option value="eco-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Workers, Makers and Markets</option>
 </optgroup>
 <optgroup label="Economics · Grades 3–5">
-<option value="economics-course.html">Economics · Course contents</option>
-<option value="eco-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Scarcity and the Choices People Make</option>
-<option value="eco-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Markets, Prices and Money</option>
-<option value="eco-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Trade, Government and the Community</option>
 </optgroup>
 <optgroup label="Economics · Grades 6–8">
-<option value="economics-course.html">Economics · Course contents</option>
-<option value="eco-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · The Economic Way of Thinking</option>
-<option value="eco-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Markets in Action</option>
-<option value="eco-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Personal Finance</option>
-<option value="eco-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The Nation and the World</option>
 </optgroup>
 <optgroup label="Economics · Grades 9–10">
-<option value="economics-course.html">Economics · Course contents</option>
-<option value="eco-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Scarcity, Choice and Opportunity Cost</option>
-<option value="eco-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Supply, Demand and the Market</option>
-<option value="eco-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Prices, Controls and Market Failure</option>
-<option value="eco-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Competition, Firms and Market Structure</option>
 <option value="ec1-scarcity-and-choice.html">Scarcity, Choice and Opportunity Cost</option>
 <option value="ec2-supply-and-demand.html">Supply, Demand and the Market</option>
 <option value="ec3-prices-and-market-failure.html">Prices, Controls and Market Failure</option>
 <option value="ec4-competition-and-firms.html">Competition, Firms and Market Structure</option>
 </optgroup>
 <optgroup label="Economics · Grades 11–12">
-<option value="economics-course.html">Economics · Course contents</option>
-<option value="eco-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Measuring the Economy</option>
-<option value="eco-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · The Business Cycle and Fiscal Policy</option>
-<option value="eco-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Money, Banking and the Federal Reserve</option>
-<option value="eco-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Trade, Taxes and the World Economy</option>
 <option value="ec5-measuring-the-economy.html">Measuring the Economy</option>
 <option value="ec6-business-cycle-and-fiscal.html">The Business Cycle and Fiscal Policy</option>
 <option value="ec7-money-banking-and-the-fed.html">Money, Banking and the Federal Reserve</option>
 <option value="ec8-trade-taxes-and-the-world.html">Trade, Taxes and the World Economy</option>
 </optgroup>
 <optgroup label="English · Grades K–2">
-<option value="english-course.html">English · Course contents</option>
-<option value="ela-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Sounds and Letters</option>
-<option value="ela-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Words and Sentences</option>
-<option value="ela-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Stories and True Books</option>
-<option value="ela-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Writing and Telling</option>
 <option value="e1-sounds-and-letters.html">Sounds and Letters</option>
 <option value="e2-sight-words.html">Words You Know by Sight</option>
 <option value="e3-a-whole-thought.html">A Sentence Is a Whole Thought</option>
@@ -746,12 +657,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="e6-true-books-story-books.html">True Books and Story Books</option>
 </optgroup>
 <optgroup label="English · Grades 3–5">
-<option value="english-course.html">English · Course contents</option>
-<option value="ela-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Word Power</option>
-<option value="ela-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Reading Stories</option>
-<option value="ela-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Reading to Learn</option>
-<option value="ela-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Writing</option>
-<option value="ela-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Grammar, Speaking and Listening</option>
 <option value="e7-word-parts.html">Word Parts: Prefixes, Suffixes, Roots</option>
 <option value="e8-context-clues.html">Context Clues</option>
 <option value="e9-main-idea.html">Main Idea and Details</option>
@@ -760,22 +665,10 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="e12-the-paragraph.html">The Paragraph: a Claim and Reasons</option>
 </optgroup>
 <optgroup label="English · Grades 6–8">
-<option value="english-course.html">English · Course contents</option>
-<option value="ela-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The Novel</option>
-<option value="ela-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Nonfiction and Argument</option>
-<option value="ela-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Words: Stems and Meaning</option>
-<option value="ela-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Grammar and Style</option>
-<option value="ela-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Writing Across Forms</option>
 <option value="n1-the-outsiders.html">The Outsiders (novel study)</option>
 <option value="b11-grammar.html">Grammar · 16 Modules</option>
 </optgroup>
 <optgroup label="English · Grades 9–10">
-<option value="english-course.html">English · Course contents</option>
-<option value="ela-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Literature: Close Reading</option>
-<option value="ela-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · The Language of Persuasion</option>
-<option value="ela-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Words and Structure</option>
-<option value="ela-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Grammar for Writers</option>
-<option value="ela-u19.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 19 · Research and Writing</option>
 <option value="e13-clues-and-word-parts.html">Context Clues and Word Parts</option>
 <option value="e14-figurative-language.html">Figurative Language</option>
 <option value="e15-tone-and-voice.html">Tone and Voice</option>
@@ -784,12 +677,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="e18-clauses-parallel-usage.html">Clauses, Parallel Structure and Usage</option>
 </optgroup>
 <optgroup label="English · Grades 11–12">
-<option value="english-course.html">English · Course contents</option>
-<option value="ela-u20.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 20 · Literary Devices and American Voices</option>
-<option value="ela-u21.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 21 · Diction, Syntax and Style</option>
-<option value="ela-u22.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 22 · Reasoning and Argument</option>
-<option value="ela-u23.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 23 · Advanced Grammar and Usage</option>
-<option value="ela-u24.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 24 · Capstone: Research, Cite, Defend</option>
 <option value="e19-literary-devices.html">Literary Devices</option>
 <option value="e20-diction-and-syntax.html">Diction and Syntax</option>
 <option value="e21-reasoning-and-fallacies.html">Reasoning and Fallacies</option>
@@ -798,144 +685,72 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="e24-capstone.html">Capstone — Research, Cite, Defend</option>
 </optgroup>
 <optgroup label="Spanish · Grades K–2">
-<option value="spanish-course.html">Spanish · Course contents</option>
-<option value="spa-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Sounds of Spanish</option>
-<option value="spa-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Colors and Numbers</option>
-<option value="spa-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · El and La: Naming Things</option>
-<option value="spa-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · One and Many, Big and Little</option>
 <option value="sp13-five-vowels.html">Five Vowels That Never Change</option>
 <option value="sp14-colors-numbers.html">Colors and Counting to Twenty</option>
 <option value="sp15-el-and-la.html">El and La — Naming What Is Here</option>
 <option value="sp16-one-and-many.html">One and Many, Big and Little</option>
 </optgroup>
 <optgroup label="Spanish · Grades 3–5">
-<option value="spanish-course.html">Spanish · Course contents</option>
-<option value="spa-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · A Whole Thought in Spanish</option>
-<option value="spa-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Soy and Estoy</option>
-<option value="spa-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Who, Where, When, Why</option>
-<option value="spa-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · First, Then, Last: Telling a Day</option>
 <option value="sp17-whole-thought.html">A Whole Thought in Spanish</option>
 <option value="sp18-soy-estoy.html">Soy and Estoy — Who I Am, How I Am</option>
 <option value="sp19-who-where-when.html">Who, Where, When, Why</option>
 <option value="sp20-first-then-last.html">First, Then, Last — Telling a Day</option>
 </optgroup>
 <optgroup label="Spanish · Grades 6–8">
-<option value="spanish-course.html">Spanish · Course contents</option>
-<option value="spa-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Greetings and Introductions</option>
-<option value="spa-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Numbers, Time and Dates</option>
-<option value="spa-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · The Classroom: Nouns and Articles</option>
-<option value="spa-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Ser, Estar and Describing People</option>
 <option value="sp1-greetings.html">Greetings and Introductions</option>
 <option value="sp2-numbers-time.html">Numbers, Time and Dates</option>
 <option value="sp3-classroom-nouns.html">The Classroom — Nouns and Articles</option>
 <option value="sp4-ser-estar.html">Ser, Estar and Describing People</option>
 </optgroup>
 <optgroup label="Spanish · Grades 9–10">
-<option value="spanish-course.html">Spanish · Course contents</option>
-<option value="spa-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · The Present Tense</option>
-<option value="spa-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Tener, Gustar and Stem Changes</option>
-<option value="spa-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · The Preterite: What Happened</option>
-<option value="spa-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · The Imperfect and Telling a Story</option>
 <option value="sp5-present-tense.html">The Present Tense</option>
 <option value="sp6-tener-gustar.html">Tener, Gustar and Stem Changes</option>
 <option value="sp7-preterite.html">The Preterite</option>
 <option value="sp8-imperfect.html">The Imperfect and Telling a Story</option>
 </optgroup>
 <optgroup label="Spanish · Grades 11–12">
-<option value="spanish-course.html">Spanish · Course contents</option>
-<option value="spa-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Pronouns, Reflexives and Commands</option>
-<option value="spa-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · The Subjunctive</option>
-<option value="spa-u19.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 19 · The Spanish-Speaking World and Register</option>
-<option value="spa-u20.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 20 · Capstone: Present and Defend</option>
 <option value="sp9-pronouns-commands.html">Pronouns, Reflexives and Commands</option>
 <option value="sp10-subjunctive.html">The Subjunctive</option>
 <option value="sp11-world-register.html">The Spanish-Speaking World and Register</option>
 <option value="sp12-capstone.html">Capstone — Present and Defend</option>
 </optgroup>
 <optgroup label="Family &amp; Consumer Sciences · Grades K–2">
-<option value="facs-course.html">FACS · Course contents</option>
-<option value="fcs-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Clean Hands</option>
-<option value="fcs-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Hot, Cold and Sharp</option>
-<option value="fcs-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Everyday Food and Sometimes Food</option>
-<option value="fcs-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · A Job Done to the End</option>
 <option value="fc13-clean-hands.html">Clean Hands</option>
 <option value="fc14-hot-cold-sharp.html">Hot, Cold and Sharp</option>
 <option value="fc15-everyday-sometimes.html">Everyday Food and Sometimes Food</option>
 <option value="fc16-job-to-the-end.html">A Job Done to the End</option>
 </optgroup>
 <optgroup label="Family &amp; Consumer Sciences · Grades 3–5">
-<option value="facs-course.html">FACS · Course contents</option>
-<option value="fcs-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Measure It Right</option>
-<option value="fcs-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · The Needle and the Button</option>
-<option value="fcs-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Money and Choices</option>
-<option value="fcs-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Plan It, Cook It, Clean It Up</option>
 <option value="fc17-measure-it-right.html">Measure It Right</option>
 <option value="fc18-needle-and-button.html">The Needle and the Button</option>
 <option value="fc19-money-and-choices.html">Money and Choices</option>
 <option value="fc20-plan-cook-clean.html">Plan It, Cook It, Clean It Up</option>
 </optgroup>
 <optgroup label="Family &amp; Consumer Sciences · Grades 6–8">
-<option value="facs-course.html">FACS · Course contents</option>
-<option value="fcs-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Kitchen Safety and Sanitation</option>
-<option value="fcs-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Knife Skills</option>
-<option value="fcs-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Measuring and Reading a Recipe</option>
-<option value="fcs-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Hand Sewing</option>
 <option value="fc1-kitchen-safety.html">Kitchen Safety and Sanitation</option>
 <option value="fc2-knife-skills.html">Knife Skills</option>
 <option value="fc3-measuring-recipes.html">Measuring and Reading a Recipe</option>
 <option value="fc4-hand-sewing.html">Hand Sewing</option>
 </optgroup>
 <optgroup label="Family &amp; Consumer Sciences · Grades 9–10">
-<option value="facs-course.html">FACS · Course contents</option>
-<option value="fcs-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · The Sewing Machine</option>
-<option value="fcs-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Fabric, Fibers and Patterns</option>
-<option value="fcs-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Cooking Methods and Heat</option>
-<option value="fcs-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Nutrition and Meal Planning</option>
 <option value="fc5-sewing-machine.html">The Sewing Machine</option>
 <option value="fc6-fabric-patterns.html">Fabric, Fibers and Patterns</option>
 <option value="fc7-cooking-methods.html">Cooking Methods and Heat</option>
 <option value="fc8-nutrition.html">Nutrition and Meal Planning</option>
 </optgroup>
 <optgroup label="Family &amp; Consumer Sciences · Grades 11–12">
-<option value="facs-course.html">FACS · Course contents</option>
-<option value="fcs-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Food Science: What Happens When You Cook</option>
-<option value="fcs-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Child Development and Care</option>
-<option value="fcs-u19.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 19 · Independent Living and Money</option>
-<option value="fcs-u20.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 20 · Capstone: Plan, Cost, Produce</option>
 <option value="fc9-food-science.html">Food Science</option>
 <option value="fc10-child-development.html">Child Development and Care</option>
 <option value="fc11-independent-living.html">Independent Living and Money</option>
 <option value="fc12-capstone.html">Capstone — Plan, Cost, Produce</option>
 </optgroup>
 <optgroup label="World Religions · Grades K–2">
-<option value="religions-course.html">World Religions · Course contents</option>
-<option value="rel-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Families and Their Special Days</option>
-<option value="rel-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Stories People Keep</option>
-<option value="rel-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Being Kind, Being Fair</option>
 </optgroup>
 <optgroup label="World Religions · Grades 3–5">
-<option value="religions-course.html">World Religions · Course contents</option>
-<option value="rel-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · What Is a Religion?</option>
-<option value="rel-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Judaism, Christianity and Islam</option>
-<option value="rel-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Traditions of India and East Asia</option>
-<option value="rel-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Religion in Our Community</option>
 </optgroup>
 <optgroup label="World Religions · Grades 6–8">
-<option value="religions-course.html">World Religions · Course contents</option>
-<option value="rel-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Studying Religion Like a Historian</option>
-<option value="rel-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Judaism and Christianity in History</option>
-<option value="rel-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Islam in History</option>
-<option value="rel-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · South and East Asian Traditions</option>
-<option value="rel-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Traditions Without One Book, and Religion Today</option>
 </optgroup>
 <optgroup label="World Religions · Grades 9–10">
-<option value="religions-course.html">World Religions · Course contents</option>
-<option value="rel-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · How to Read a Sacred Text</option>
-<option value="rel-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · The Biblical Lens I: The Hebrew Bible</option>
-<option value="rel-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · The Biblical Lens II: The New Testament</option>
-<option value="rel-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Judaism: Torah, Talmud and a People</option>
-<option value="rel-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Islam: The Qur'an and the Five Pillars</option>
-<option value="rel-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Hinduism: Dharma, Karma and the Gita</option>
 <option value="r1-reading-sacred-texts.html">How to Read a Sacred Text</option>
 <option value="r2-hebrew-bible.html">The Hebrew Bible</option>
 <option value="r3-new-testament.html">The New Testament</option>
@@ -944,13 +759,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="r6-hinduism.html">Hinduism</option>
 </optgroup>
 <optgroup label="World Religions · Grades 11–12">
-<option value="religions-course.html">World Religions · Course contents</option>
-<option value="rel-u19.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 19 · Buddhism: The Four Noble Truths</option>
-<option value="rel-u20.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 20 · Confucianism and Daoism</option>
-<option value="rel-u21.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 21 · Sikhism, Jainism, and the Traditions of Africa and the Americas</option>
-<option value="rel-u22.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 22 · Religion and the World</option>
-<option value="rel-u23.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 23 · One Question, Many Lenses</option>
-<option value="rel-u24.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 24 · Capstone: The Sources Speak</option>
 <option value="r7-buddhism.html">Buddhism</option>
 <option value="r8-confucianism-daoism.html">Confucianism and Daoism</option>
 <option value="r9-sikhism-jainism-africa-americas.html">Sikhism, Jainism, Africa and the Americas</option>
@@ -959,464 +767,181 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="r12-capstone.html">Capstone</option>
 </optgroup>
 <optgroup label="The Bible · Grades K–2">
-<option value="bible-course.html">The Bible · Course contents</option>
-<option value="bib-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Beginnings</option>
-<option value="bib-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Abraham's Family</option>
-<option value="bib-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Moses and the Way Out</option>
-<option value="bib-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Kings, Prophets and a Teacher</option>
 </optgroup>
 <optgroup label="The Bible · Grades 3–5">
-<option value="bible-course.html">The Bible · Course contents</option>
-<option value="bib-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · What the Bible Is</option>
-<option value="bib-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · The Land, the Judges and the Kings</option>
-<option value="bib-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Prophets, Exile and Return</option>
-<option value="bib-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · The New Testament Story</option>
 </optgroup>
 <optgroup label="The Bible · Grades 6–8">
-<option value="bible-course.html">The Bible · Course contents</option>
-<option value="bib-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Genres and How to Read Them</option>
-<option value="bib-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The Pentateuch as Literature and History</option>
-<option value="bib-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · The History Books and the Ancient Near East</option>
-<option value="bib-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Poetry and Wisdom</option>
-<option value="bib-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · The New Testament in Its World</option>
 </optgroup>
 <optgroup label="The Bible · Grades 9–10">
-<option value="bible-course.html">The Bible · Course contents</option>
-<option value="bib-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Close Reading the Torah</option>
-<option value="bib-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Prophets and Poets Close Up</option>
-<option value="bib-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Reading the Gospels Closely</option>
 </optgroup>
 <optgroup label="The Bible · Grades 11–12">
-<option value="bible-course.html">The Bible · Course contents</option>
-<option value="bib-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Paul, Interpretation and the Making of the Canon</option>
-<option value="bib-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · The Bible in Culture and Capstone</option>
 </optgroup>
 <optgroup label="The Hebrew Bible · Grades K–2">
-<option value="hebrew-bible-course.html">The Hebrew Bible · Course contents</option>
-<option value="heb-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · In the Beginning</option>
-<option value="heb-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Abraham, Sarah and Their Family</option>
-<option value="heb-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Moses and the Torah</option>
 </optgroup>
 <optgroup label="The Hebrew Bible · Grades 3–5">
-<option value="hebrew-bible-course.html">The Hebrew Bible · Course contents</option>
-<option value="heb-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · What the Tanakh Is</option>
-<option value="heb-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Into the Land</option>
-<option value="heb-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Kings and Prophets</option>
-<option value="heb-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Songs, Sayings and Scrolls</option>
 </optgroup>
 <optgroup label="The Hebrew Bible · Grades 6–8">
-<option value="hebrew-bible-course.html">The Hebrew Bible · Course contents</option>
-<option value="heb-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · The Shape of the Tanakh</option>
-<option value="heb-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Torah: Genesis and Exodus</option>
-<option value="heb-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Torah: Leviticus to Deuteronomy, and the Former Prophets</option>
-<option value="heb-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · The Latter Prophets and the Writings</option>
 </optgroup>
 <optgroup label="The Hebrew Bible · Grades 9–10">
-<option value="hebrew-bible-course.html">The Hebrew Bible · Course contents</option>
-<option value="heb-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Close Reading Genesis</option>
-<option value="heb-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Law, Covenant and the Prophetic Voice</option>
-<option value="heb-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Poetry, Wisdom and the Scroll of Esther</option>
 </optgroup>
 <optgroup label="The Hebrew Bible · Grades 11–12">
-<option value="hebrew-bible-course.html">The Hebrew Bible · Course contents</option>
-<option value="heb-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Text, Transmission and Translation</option>
-<option value="heb-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Interpretation Across the Centuries</option>
-<option value="heb-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · The Tanakh in Jewish Life and Capstone</option>
 </optgroup>
 <optgroup label="The Qur’an · Grades K–2">
-<option value="quran-course.html">The Qur’an · Course contents</option>
-<option value="qur-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · A Book Called the Qur'an</option>
-<option value="qur-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Muhammad and the First Words</option>
-<option value="qur-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Words Muslims Say Every Day</option>
 </optgroup>
 <optgroup label="The Qur’an · Grades 3–5">
-<option value="quran-course.html">The Qur’an · Course contents</option>
-<option value="qur-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · The Shape of the Qur'an</option>
-<option value="qur-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · The Life of the Prophet as Context</option>
-<option value="qur-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Prophets in the Qur'an</option>
-<option value="qur-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · What the Qur'an Teaches</option>
 </optgroup>
 <optgroup label="The Qur’an · Grades 6–8">
-<option value="quran-course.html">The Qur’an · Course contents</option>
-<option value="qur-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Structure, Style and Recitation</option>
-<option value="qur-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Seerah: Mecca, Medina and the Occasions of Revelation</option>
-<option value="qur-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Major Themes</option>
-<option value="qur-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Reading with the Tradition</option>
 </optgroup>
 <optgroup label="The Qur’an · Grades 9–10">
-<option value="quran-course.html">The Qur’an · Course contents</option>
-<option value="qur-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Close Reading Meccan Surahs</option>
-<option value="qur-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Close Reading Medinan Surahs</option>
-<option value="qur-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · The Qur'an and the Bible</option>
 </optgroup>
 <optgroup label="The Qur’an · Grades 11–12">
-<option value="quran-course.html">The Qur’an · Course contents</option>
-<option value="qur-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Interpretation: Classical and Modern</option>
-<option value="qur-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Law, Ethics and Society</option>
-<option value="qur-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Recitation as Art, and Capstone</option>
 </optgroup>
 <optgroup label="The Talmud · Grades K–2">
-<option value="talmud-course.html">The Talmud · Course contents</option>
-<option value="tal-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · A Very Big Book of Questions</option>
-<option value="tal-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Rabbis Who Told Stories</option>
-<option value="tal-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Learning Together</option>
 </optgroup>
 <optgroup label="The Talmud · Grades 3–5">
-<option value="talmud-course.html">The Talmud · Course contents</option>
-<option value="tal-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · From Sinai to the Mishnah</option>
-<option value="tal-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · The Gemara and the Two Talmuds</option>
-<option value="tal-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Famous Stories from the Talmud</option>
-<option value="tal-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Fair and Kind: Talmud in Everyday Life</option>
 </optgroup>
 <optgroup label="The Talmud · Grades 6–8">
-<option value="talmud-course.html">The Talmud · Course contents</option>
-<option value="tal-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · How a Page Is Read</option>
-<option value="tal-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · The Rabbis and Their World</option>
-<option value="tal-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Sugyot in Paraphrase I: Time and Damages</option>
-<option value="tal-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Sugyot in Paraphrase II: Argument and Mercy</option>
 </optgroup>
 <optgroup label="The Talmud · Grades 9–10">
-<option value="talmud-course.html">The Talmud · Course contents</option>
-<option value="tal-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Reading Real Passages: Berakhot and Shabbat</option>
-<option value="tal-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Reading Real Passages: Bava Metzia and Sanhedrin</option>
-<option value="tal-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Law and Story Together</option>
 </optgroup>
 <optgroup label="The Talmud · Grades 11–12">
-<option value="talmud-course.html">The Talmud · Course contents</option>
-<option value="tal-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Talmudic Reasoning and Halakhah</option>
-<option value="tal-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · The Talmud in History</option>
-<option value="tal-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Great Debates and Capstone</option>
 </optgroup>
 <optgroup label="Chinese Classics · Grades K–2">
-<option value="chinese-classics-course.html">Chinese Classics · Course contents</option>
-<option value="chn-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Stories of Confucius</option>
-<option value="chn-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Stories of Laozi and Zhuangzi</option>
-<option value="chn-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Family, Friends and Harmony</option>
 </optgroup>
 <optgroup label="Chinese Classics · Grades 3–5">
-<option value="chinese-classics-course.html">Chinese Classics · Course contents</option>
-<option value="chn-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · What the Classics Are</option>
-<option value="chn-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Key Teachings of Confucius</option>
-<option value="chn-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Key Teachings of the Dao</option>
-<option value="chn-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Festivals and Everyday Life</option>
 </optgroup>
 <optgroup label="Chinese Classics · Grades 6–8">
-<option value="chinese-classics-course.html">Chinese Classics · Course contents</option>
-<option value="chn-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · The Age of Philosophers</option>
-<option value="chn-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · The Confucian Classics</option>
-<option value="chn-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The Daoist Texts</option>
-<option value="chn-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · The Classics Through History</option>
 </optgroup>
 <optgroup label="Chinese Classics · Grades 9–10">
-<option value="chinese-classics-course.html">Chinese Classics · Course contents</option>
-<option value="chn-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Close Reading the Analects</option>
-<option value="chn-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Close Reading the Daodejing</option>
-<option value="chn-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Mencius and Zhuangzi Close Up</option>
 </optgroup>
 <optgroup label="Chinese Classics · Grades 11–12">
-<option value="chinese-classics-course.html">Chinese Classics · Course contents</option>
-<option value="chn-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Interpreters Across the Centuries</option>
-<option value="chn-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Comparison and Debate</option>
-<option value="chn-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · The Classics Today, and Capstone</option>
 </optgroup>
 <optgroup label="Hindu Texts · Grades K–2">
-<option value="hindu-texts-course.html">Hindu Texts · Course contents</option>
-<option value="hin-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Rama, Sita and Hanuman</option>
-<option value="hin-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Krishna, Ganesha and the Stories Families Tell</option>
-<option value="hin-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Lights, Colors and Kindness</option>
 </optgroup>
 <optgroup label="Hindu Texts · Grades 3–5">
-<option value="hindu-texts-course.html">Hindu Texts · Course contents</option>
-<option value="hin-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · What the Hindu Texts Are</option>
-<option value="hin-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · The Ramayana</option>
-<option value="hin-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · The Mahabharata and the Gita</option>
-<option value="hin-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Key Teachings and Festivals</option>
 </optgroup>
 <optgroup label="Hindu Texts · Grades 6–8">
-<option value="hindu-texts-course.html">Hindu Texts · Course contents</option>
-<option value="hin-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · The Vedas</option>
-<option value="hin-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · The Upanishads</option>
-<option value="hin-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Epics, Puranas and Poets</option>
-<option value="hin-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Hindu Texts in History</option>
 </optgroup>
 <optgroup label="Hindu Texts · Grades 9–10">
-<option value="hindu-texts-course.html">Hindu Texts · Course contents</option>
-<option value="hin-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Close Reading the Bhagavad Gita</option>
-<option value="hin-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Devotion, Vision and the Upanishads</option>
-<option value="hin-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Hymns and Hard Cases</option>
 </optgroup>
 <optgroup label="Hindu Texts · Grades 11–12">
-<option value="hindu-texts-course.html">Hindu Texts · Course contents</option>
-<option value="hin-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Interpreters Across the Centuries</option>
-<option value="hin-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Comparison and Critique</option>
-<option value="hin-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · The Texts in Life, and Capstone</option>
 </optgroup>
 <optgroup label="Buddhist Texts · Grades K–2">
-<option value="buddhist-texts-course.html">Buddhist Texts · Course contents</option>
-<option value="bud-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · The Prince Who Asked Why</option>
-<option value="bud-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Jataka Tales</option>
-<option value="bud-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Calm and Kindness</option>
 </optgroup>
 <optgroup label="Buddhist Texts · Grades 3–5">
-<option value="buddhist-texts-course.html">Buddhist Texts · Course contents</option>
-<option value="bud-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · What the Buddhist Texts Are</option>
-<option value="bud-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · The Buddha's Life as the Texts Tell It</option>
-<option value="bud-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Key Teachings</option>
-<option value="bud-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Festivals and Communities</option>
 </optgroup>
 <optgroup label="Buddhist Texts · Grades 6–8">
-<option value="buddhist-texts-course.html">Buddhist Texts · Course contents</option>
-<option value="bud-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · From India Across Asia</option>
-<option value="bud-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Genres of the Pali Canon</option>
-<option value="bud-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Mahayana Sutras, Zen and Tibet</option>
-<option value="bud-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Buddhist Texts Come to America</option>
 </optgroup>
 <optgroup label="Buddhist Texts · Grades 9–10">
-<option value="buddhist-texts-course.html">Buddhist Texts · Course contents</option>
-<option value="bud-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Close Reading the Suttas</option>
-<option value="bud-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Close Reading the Dhammapada</option>
-<option value="bud-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Jatakas and Hard Questions</option>
 </optgroup>
 <optgroup label="Buddhist Texts · Grades 11–12">
-<option value="buddhist-texts-course.html">Buddhist Texts · Course contents</option>
-<option value="bud-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Interpreters Across the Centuries</option>
-<option value="bud-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Comparison</option>
-<option value="bud-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · The Texts in Life, and Capstone</option>
 </optgroup>
 <optgroup label="World Cultures · Grades K–2">
-<option value="world-cultures-course.html">World Cultures · Course contents</option>
-<option value="wcs-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Families and Homes Around the World</option>
-<option value="wcs-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Food, Clothes, Words and Holidays</option>
-<option value="wcs-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Rules, Fairness and Leaders</option>
 </optgroup>
 <optgroup label="World Cultures · Grades 3–5">
-<option value="world-cultures-course.html">World Cultures · Course contents</option>
-<option value="wcs-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Continents and Cultures</option>
-<option value="wcs-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Rich and Poor, Then and Now</option>
-<option value="wcs-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · How Countries Are Governed</option>
-<option value="wcs-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Festivals, Arts and Everyday Life</option>
 </optgroup>
 <optgroup label="World Cultures · Grades 6–8">
-<option value="world-cultures-course.html">World Cultures · Course contents</option>
-<option value="wcs-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Social Class in Europe</option>
-<option value="wcs-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Social Order in Asia</option>
-<option value="wcs-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Societies of the Americas</option>
-<option value="wcs-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Left, Right and the Kinds of Government</option>
 </optgroup>
 <optgroup label="World Cultures · Grades 9–10">
-<option value="world-cultures-course.html">World Cultures · Course contents</option>
-<option value="wcs-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · The Political Spectrum in Depth</option>
-<option value="wcs-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · The Extremes: Communism and Fascism</option>
-<option value="wcs-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Class and Culture Today</option>
 </optgroup>
 <optgroup label="World Cultures · Grades 11–12">
-<option value="world-cultures-course.html">World Cultures · Course contents</option>
-<option value="wcs-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Comparing Systems</option>
-<option value="wcs-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Propaganda, Extremism and Civic Life</option>
-<option value="wcs-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · World Cultures Today, and Capstone</option>
 </optgroup>
 <optgroup label="Medicine and Health · Grades K–2">
-<option value="medicine-health-course.html">Medicine and Health · Course contents</option>
-<option value="med-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · My Healthy Body</option>
-<option value="med-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Helpers Who Keep Us Well</option>
-<option value="med-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Healthy Ways Around the World</option>
 </optgroup>
 <optgroup label="Medicine and Health · Grades 3–5">
-<option value="medicine-health-course.html">Medicine and Health · Course contents</option>
-<option value="med-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · How the Body Works</option>
-<option value="med-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Germs, Vaccines and First Aid</option>
-<option value="med-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Medicine East and West</option>
-<option value="med-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Mind and Body</option>
 </optgroup>
 <optgroup label="Medicine and Health · Grades 6–8">
-<option value="medicine-health-course.html">Medicine and Health · Course contents</option>
-<option value="med-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Ancient Medicine</option>
-<option value="med-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · From the Islamic Golden Age to the Renaissance</option>
-<option value="med-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The Germ Revolution</option>
-<option value="med-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Your Body's Defenses and Choices</option>
 </optgroup>
 <optgroup label="Medicine and Health · Grades 9–10">
-<option value="medicine-health-course.html">Medicine and Health · Course contents</option>
-<option value="med-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · How Medicine Knows</option>
-<option value="med-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Traditional Medicine and the Evidence</option>
-<option value="med-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Global Health</option>
 </optgroup>
 <optgroup label="Medicine and Health · Grades 11–12">
-<option value="medicine-health-course.html">Medicine and Health · Course contents</option>
-<option value="med-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Health Systems Around the World</option>
-<option value="med-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Ethics and the Mind</option>
-<option value="med-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · The Future of Medicine, and Capstone</option>
 </optgroup>
 <optgroup label="Sports History · Grades K–2">
-<option value="sports-course.html">Sports History · Course contents</option>
-<option value="spt-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Play Has Kinds</option>
-<option value="spt-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Our Field</option>
-<option value="spt-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Many Games, One Book</option>
 </optgroup>
 <optgroup label="Sports History · Grades 3–5">
-<option value="sports-course.html">Sports History · Course contents</option>
-<option value="spt-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · How a Diamond Got Lines</option>
-<option value="spt-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · An Indoor Winter Game</option>
-<option value="spt-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · School Fields and World Pitches</option>
-<option value="spt-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Time, Water, a Line</option>
 </optgroup>
 <optgroup label="Sports History · Grades 6–8">
-<option value="sports-course.html">Sports History · Course contents</option>
-<option value="spt-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Who Was Written Out</option>
-<option value="spt-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · City Rooms and Civic Nights</option>
-<option value="spt-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Nations and New Rosters</option>
-<option value="spt-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Other Institutions, Same State</option>
 </optgroup>
 <optgroup label="Sports History · Grades 9–10">
-<option value="sports-course.html">Sports History · Course contents</option>
-<option value="spt-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · School, Work, and the Clip</option>
-<option value="spt-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Numbers and Squares</option>
-<option value="spt-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Field as Square</option>
 </optgroup>
 <optgroup label="Sports History · Grades 11–12">
-<option value="sports-course.html">Sports History · Course contents</option>
-<option value="spt-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · What a League Is</option>
-<option value="spt-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Bodies, Data, and the State</option>
-<option value="spt-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Capstone</option>
 </optgroup>
 <optgroup label="The Measured Step · Grades K–2">
-<option value="martial-arts-course.html">The Measured Step · Course contents</option>
-<option value="mar-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · The Circle on the Floor</option>
-<option value="mar-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Jacket and Belt</option>
-<option value="mar-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Fair Start</option>
 </optgroup>
 <optgroup label="The Measured Step · Grades 3–5">
-<option value="martial-arts-course.html">The Measured Step · Course contents</option>
-<option value="mar-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Wrestling Older Than the League</option>
-<option value="mar-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · A School with a Rulebook</option>
-<option value="mar-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Okinawa and Korea</option>
-<option value="mar-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Circle and Ring</option>
 </optgroup>
 <optgroup label="The Measured Step · Grades 6–8">
-<option value="martial-arts-course.html">The Measured Step · Course contents</option>
-<option value="mar-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · China Is Not One Kung Fu</option>
-<option value="mar-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Southeast Asia and Travel</option>
-<option value="mar-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Who May Stand on the Mat</option>
-<option value="mar-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Illinois Storefronts</option>
 </optgroup>
 <optgroup label="The Measured Step · Grades 9–10">
-<option value="martial-arts-course.html">The Measured Step · Course contents</option>
-<option value="mar-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Who Hangs the Sign</option>
-<option value="mar-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Film and the New League</option>
-<option value="mar-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · What PE Flattens</option>
 </optgroup>
 <optgroup label="The Measured Step · Grades 11–12">
-<option value="martial-arts-course.html">The Measured Step · Course contents</option>
-<option value="mar-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Ownership</option>
-<option value="mar-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Compare Without Ranking</option>
-<option value="mar-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Object and Plan</option>
 </optgroup>
 <optgroup label="The Unseen Realm · Grades K–2">
-<option value="unseen-realm-course.html">The Unseen Realm · Course contents</option>
-<option value="unr-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · God's Family in Heaven</option>
-<option value="unr-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Big Choices Go Wrong</option>
-<option value="unr-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Everyone Invited Home</option>
 </optgroup>
 <optgroup label="The Unseen Realm · Grades 3–5">
-<option value="unseen-realm-course.html">The Unseen Realm · Course contents</option>
-<option value="unr-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Old Books and God's Council</option>
-<option value="unr-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Three Rebellions</option>
-<option value="unr-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Babel and the Nations</option>
-<option value="unr-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Angels and the Angel of the LORD</option>
 </optgroup>
 <optgroup label="The Unseen Realm · Grades 6–8">
-<option value="unseen-realm-course.html">The Unseen Realm · Course contents</option>
-<option value="unr-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Enoch and the Watchers</option>
-<option value="unr-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Giants in the Land</option>
-<option value="unr-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The Gods of the Nations</option>
-<option value="unr-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · The Satan, Demons and Dark Powers</option>
 </optgroup>
 <optgroup label="The Unseen Realm · Grades 9–10">
-<option value="unseen-realm-course.html">The Unseen Realm · Course contents</option>
-<option value="unr-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Reversing Hermon: The Forgotten Mission</option>
-<option value="unr-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Enoch in the New Testament</option>
-<option value="unr-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Angels Up Close</option>
 </optgroup>
 <optgroup label="The Unseen Realm · Grades 11–12">
-<option value="unseen-realm-course.html">The Unseen Realm · Course contents</option>
-<option value="unr-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · The Primary Documents and the Scholars</option>
-<option value="unr-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Destiny: God's Family and the Nations Restored</option>
-<option value="unr-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · How the Story Was Received, and Capstone</option>
 </optgroup>
 <optgroup label="Secret Societies · Grades K–2">
-<option value="secret-societies-course.html">Secret Societies · Course contents</option>
-<option value="sec-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Clubs, Secrets and Staying Safe</option>
-<option value="sec-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Signs, Symbols and Secret Codes</option>
-<option value="sec-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Builders and Helpers</option>
 </optgroup>
 <optgroup label="Secret Societies · Grades 3–5">
-<option value="secret-societies-course.html">Secret Societies · Course contents</option>
-<option value="sec-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Mystery Rites of the Ancient World</option>
-<option value="sec-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · The Knights Templar</option>
-<option value="sec-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Lodges and Orders in America</option>
-<option value="sec-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Codebreakers</option>
 </optgroup>
 <optgroup label="Secret Societies · Grades 6–8">
-<option value="secret-societies-course.html">Secret Societies · Course contents</option>
-<option value="sec-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · From Stonemasons to Freemasons</option>
-<option value="sec-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Orders Around the World</option>
-<option value="sec-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · America Fears the Secret Societies</option>
-<option value="sec-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · The Black Hand and the Chicago Outfit</option>
 </optgroup>
 <optgroup label="Secret Societies · Grades 9–10">
-<option value="secret-societies-course.html">Secret Societies · Course contents</option>
-<option value="sec-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · The Real Illuminati and the Legend After</option>
-<option value="sec-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · The Klan and the People Who Fought It</option>
-<option value="sec-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · The Mafia on Trial</option>
 </optgroup>
 <optgroup label="Secret Societies · Grades 11–12">
-<option value="secret-societies-course.html">Secret Societies · Course contents</option>
-<option value="sec-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Forgeries and Fakes</option>
-<option value="sec-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Real Government Secrets</option>
-<option value="sec-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Bill Cooper and the Conspiracy Age, and Capstone</option>
 </optgroup>
 <optgroup label="Skateboarding · Grades K–2">
-<option value="skateboarding-course.html">Skateboarding · Course contents</option>
-<option value="skt-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · A Board With Wheels</option>
-<option value="skt-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Safe and Steady</option>
-<option value="skt-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Push, Roll, Stop</option>
 </optgroup>
 <optgroup label="Skateboarding · Grades 3–5">
-<option value="skateboarding-course.html">Skateboarding · Course contents</option>
-<option value="skt-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · From Clay Wheels to Urethane</option>
-<option value="skt-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Forces on Four Wheels</option>
-<option value="skt-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · First Tricks</option>
 </optgroup>
 <optgroup label="Skateboarding · Grades 6–8">
-<option value="skateboarding-course.html">Skateboarding · Course contents</option>
-<option value="skt-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Pools, Parks and the Ollie</option>
-<option value="skt-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · The Physics of the Ollie</option>
-<option value="skt-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Ollies and Flip Tricks</option>
 </optgroup>
 <optgroup label="Skateboarding · Grades 9–10">
-<option value="skateboarding-course.html">Skateboarding · Course contents</option>
-<option value="skt-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Street, Video and the World Stage</option>
-<option value="skt-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Grinds and Slides</option>
-<option value="skt-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Balance, Turning and Spin</option>
 </optgroup>
 <optgroup label="Skateboarding · Grades 11–12">
-<option value="skateboarding-course.html">Skateboarding · Course contents</option>
-<option value="skt-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Skateboarding, the City and the World</option>
-<option value="skt-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Engineering the Board and the Ramp</option>
-<option value="skt-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Advanced Tricks and How Skill Is Built</option>
 </optgroup>
 <optgroup label="Skateboarding · Adult">
-<option value="skateboarding-course.html">Skateboarding · Course contents</option>
-<option value="skt-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Culture, Art and Who Skates</option>
-<option value="skt-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Starting or Returning as an Adult</option>
-<option value="skt-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Capstone: Science and Community</option>
 </optgroup>
 </select></label></div>
 <nav class="rail no-print" aria-label="Units"><div class="in"><span class="k"><span data-en="Unit" data-es="Unidad">Unit</span></span><a href="mth-u1.html" title="Counting and Numbers">1</a><a href="mth-u2.html" title="Adding and Subtracting">2</a><a href="mth-u3.html" title="Place Value to 1,000">3</a><a href="mth-u4.html" title="Measuring, Time and Money">4</a><a href="mth-u5.html" aria-current="page" title="Shapes and Equal Shares">5</a><span class="sp"></span><button type="button" class="drawerbtn" id="drawerBtn" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="3.5" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="3.5" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg><span data-en="Contents" data-es="Contenido">Contents</span></button></div></nav>
 
 <section class="spread" aria-labelledby="ut">
-  <div class="scene" aria-hidden="true" data-aog-render="mth-u5" data-aog-style="pencil"><picture style="display:block;width:100%;height:100%"><source type="image/webp" srcset="img/banners/mth-u5-pencil-900.webp 900w, img/banners/mth-u5-pencil-1600.webp 1600w" sizes="(max-width: 720px) 860px, min(100vw, 1200px)"><img src="img/banners/mth-u5-pencil-900.jpg" srcset="img/banners/mth-u5-pencil-900.jpg 900w" sizes="(max-width: 720px) 860px, min(100vw, 1200px)" width="1600" height="560" alt="A pencil drawing of four solid shapes on a table: a square pyramid, a wooden cube, a tall cone and a ball" decoding="async" fetchpriority="high" style="display:block;width:100%;height:100%;object-fit:cover;object-position:85%% 45%%"></picture><span class="pencil-veil" aria-hidden="true"></span></div>
-  <div class="credit">Pencil drawing, not a photograph: four solid shapes on a table: a square pyramid, a wooden cube, a tall cone and a ball</div>
+  <div class="scene" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawn scene: a block city of cubes, cylinders, cones and a triangle roof built on a striped rug in window light, with a sandwich cut in halves on a plate in front" focusable="false"><defs><linearGradient id="mb5-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDE4D2"/><stop offset="1" stop-color="#D9CDB6"/></linearGradient><linearGradient id="mb5-rug" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E6D5E"/><stop offset="1" stop-color="#5F4438"/></linearGradient><linearGradient id="mb5-light" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6D8" stop-opacity="0.55"/><stop offset="1" stop-color="#FFF6D8" stop-opacity="0"/></linearGradient><linearGradient id="mb5-pane" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFDCEF"/><stop offset="1" stop-color="#E8F2F8"/></linearGradient><pattern id="mb5-stripe" width="1200" height="30" patternUnits="userSpaceOnUse"><rect width="1200" height="30" fill="none"/><rect width="1200" height="6" fill="#C9A98A" opacity=".5"/><rect y="16" width="1200" height="3" fill="#3F6FA8" opacity=".35"/></pattern></defs>
+<rect width="1200" height="420" fill="url(#mb5-wall)"/>
+<rect x="40" y="0" width="14" height="240" fill="#B8A88E"/><rect x="0" y="230" width="1200" height="12" fill="#B8A88E"/>
+<rect x="80" y="30" width="250" height="190" fill="#7A6A52"/><rect x="90" y="40" width="230" height="170" fill="url(#mb5-pane)"/>
+<g fill="#7A6A52"><rect x="200" y="40" width="8" height="170"/><rect x="90" y="120" width="230" height="8"/></g>
+<g fill="#FFFFFF" opacity=".7"><ellipse cx="150" cy="80" rx="40" ry="8"/><ellipse cx="260" cy="70" rx="30" ry="6"/></g>
+<path d="M0 242 H1200 V420 H0z" fill="url(#mb5-rug)"/><rect x="0" y="242" width="1200" height="178" fill="url(#mb5-stripe)"/>
+<path d="M120 242 L330 242 L1000 420 L420 420z" fill="url(#mb5-light)"/>
+<g fill="#000" opacity=".12"><ellipse cx="500" cy="300" rx="130" ry="14"/><ellipse cx="760" cy="290" rx="120" ry="12"/><ellipse cx="960" cy="280" rx="80" ry="10"/></g>
+<path d="M430 250 l46 -23 l46 23 l-46 23z" fill="#E06A58"/><path d="M430 250 l46 23 v46 l-46 -23z" fill="#9E3C2E"/><path d="M476 273 l46 -23 v46 l-46 23z" fill="#C7503F"/>
+<path d="M430 204 l46 -23 l46 23 l-46 23z" fill="#E06A58"/><path d="M430 204 l46 23 v46 l-46 -23z" fill="#9E3C2E"/><path d="M476 227 l46 -23 v46 l-46 23z" fill="#C7503F"/>
+<path d="M522 250 l46 -23 l46 23 l-46 23z" fill="#5F8FC9"/><path d="M522 250 l46 23 v46 l-46 -23z" fill="#2E4F80"/><path d="M568 273 l46 -23 v46 l-46 23z" fill="#3F6FA8"/>
+<path d="M476 274 l46 -23 l46 23 l-46 23z" fill="#F0CE5A"/><path d="M476 274 l46 23 v46 l-46 -23z" fill="#B08A2A"/><path d="M522 297 l46 -23 v46 l-46 23z" fill="#E2B93B"/>
+<path d="M666 200 v90 a34 12 0 0 0 68 0 v-90z" fill="#3F6FA8"/><ellipse cx="700" cy="200" rx="34" ry="12" fill="#7FA6DA"/>
+<path d="M678 160 v40 a22 8 0 0 0 44 0 v-40z" fill="#2E4F80"/><ellipse cx="700" cy="160" rx="22" ry="8" fill="#7FA6DA"/>
+<ellipse cx="700" cy="154" rx="22" ry="8" fill="#B08A2A"/><path d="M678 154 L700 94 L722 154z" fill="#E2B93B"/>
+<path d="M770 262 l40 -20 l40 20 l-40 20z" fill="#7CB35A"/><path d="M770 262 l40 20 v40 l-40 -20z" fill="#3E6E2A"/><path d="M810 282 l40 -20 v40 l-40 20z" fill="#5A9440"/>
+<path d="M770 222 l40 -20 l40 20 l-40 20z" fill="#7CB35A"/><path d="M770 222 l40 20 v40 l-40 -20z" fill="#3E6E2A"/><path d="M810 242 l40 -20 v40 l-40 20z" fill="#5A9440"/>
+<path d="M770 222 l40 -20 l40 20 l-40 20z" fill="#7CB35A"/><path d="M768 214 l42 -60 l42 60z" fill="#C7503F"/><path d="M810 154 l42 60 l-6 3 l-36 -52z" fill="#9E3C2E"/>
+<path d="M854 250 v40 a26 9 0 0 0 52 0 v-40z" fill="#E2B93B"/><ellipse cx="880" cy="250" rx="26" ry="9" fill="#F0CE5A"/>
+<path d="M920 250 l34 -17 l34 17 l-34 17z" fill="#5F8FC9"/><path d="M920 250 l34 17 v34 l-34 -17z" fill="#2E4F80"/><path d="M954 267 l34 -17 v34 l-34 17z" fill="#3F6FA8"/>
+<ellipse cx="970" cy="244" rx="26" ry="9" fill="#9E3C2E"/><path d="M944 244 L970 174 L996 244z" fill="#C7503F"/>
+<path d="M1040 262 l38 -19 l38 19 l-38 19z" fill="#F0CE5A"/><path d="M1040 262 l38 19 v38 l-38 -19z" fill="#B08A2A"/><path d="M1078 281 l38 -19 v38 l-38 19z" fill="#E2B93B"/>
+<path d="M600 284 q0 -34 40 -34 h20 q40 0 40 34 v6 h-100z" fill="#5F8FC9"/><rect x="592" y="280" width="116" height="12" rx="3" fill="#2E4F80"/>
+<path d="M560 226 h40 l-8 24 h-24z" fill="#E2B93B"/>
+<g transform="translate(0 -22)"><ellipse cx="300" cy="330" rx="120" ry="30" fill="#F4F1E8"/><ellipse cx="300" cy="330" rx="120" ry="30" fill="none" stroke="#C9C2B0" stroke-width="2"/><ellipse cx="300" cy="330" rx="96" ry="22" fill="none" stroke="#3F6FA8" stroke-width="1.5" opacity=".5"/>
+<g><path d="M226 322 l72 -26 l-6 44 h-52z" fill="#E4B36E"/><path d="M228 320 l70 -26 l-2 16 l-66 24z" fill="#F1CE93"/><path d="M234 330 l60 -22" stroke="#7CB35A" stroke-width="3"/><path d="M238 336 l54 -20" stroke="#D94F3A" stroke-width="2"/></g>
+<g><path d="M310 296 l72 26 l-14 22 h-52z" fill="#E4B36E"/><path d="M312 296 l70 26 l-8 4 l-64 -22z" fill="#F1CE93"/><path d="M318 306 l58 22" stroke="#7CB35A" stroke-width="3"/><path d="M314 312 l54 20" stroke="#D94F3A" stroke-width="2"/></g></g>
+</svg></div>
+  <div class="credit">Drawn scene: a block city of cubes, cylinders, cones and a triangle roof built on a striped rug in window light, with a sandwich cut in halves on a plate in front</div>
   <div class="txt">
     <div class="unum"><b>5</b><span data-en="Unit" data-es="Unidad">Unit</span></div>
     <h2 class="ut" id="ut">Shapes and Equal Shares</h2>
@@ -1459,6 +984,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>Count the Sides</h5><p class="sc">Picture a yield sign on the road. It has three straight sides. Now picture a stop sign next to it. Count its sides in your head. It has eight. A stop sign is not a triangle. It is a shape called an octagon.</p><p class="prompt">How many corners does the yield sign have? How do you know without counting them?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>side</dt><dd>one straight edge of a flat shape</dd><dt>corner</dt><dd>the point where two sides of a shape meet</dd><dt>triangle</dt><dd>a flat shape with three straight sides and three corners</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> A shape has 3 straight sides. What is it called?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Count the sides. Three straight sides have a special name.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a triangle</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> How many corners does a square have?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Each pair of sides meets at a corner. Count those meeting points.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>4</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A shape has 4 sides. Two are long and two are short. What is it?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Four sides is not enough by itself. Look at the lengths.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a rectangle</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A yield sign has 3 straight sides. How many corners does it have?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> On a triangle, the number of corners matches the number of sides.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>3 corners</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> How many sides does a triangle have?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>3</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> How many sides does a square have?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>4</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A door has 4 sides, two long and two short. What shape is it?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a rectangle</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Where two sides meet, what do we call that point?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a corner</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> Does a triangle have curved sides or straight sides?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>straight sides</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> How many corners does a rectangle have?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>4</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> Which has more sides, a triangle or a square?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a square</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A slice of pizza with 3 straight edges is what shape?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a triangle</p></details></li></ol></div>
     <div class="checks" data-lesson="l9-1">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l9-1-c0" data-a="0"><p class="qq"><span class="qn">1.</span> A shape has three straight sides. What is it?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>a triangle</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>a square</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>a circle</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Three straight sides make a triangle. A square has four sides. A circle has no straight sides.</div></div><div class="q" data-q="l9-1-c1" data-a="1"><p class="qq"><span class="qn">2.</span> How many corners does a square have?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>3</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>4</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>5</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A square has four sides, and each pair of sides meets at a corner. That makes 4 corners.</div></div><div class="q" data-q="l9-1-c2" data-a="2"><p class="qq"><span class="qn">3.</span> A shape has four sides. Two are long and two are short. What is it?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>a triangle</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>a circle</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>a rectangle</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Four sides with two long and two short make a rectangle. A triangle has three sides. A circle has none.</div></div>
@@ -1479,6 +1005,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look data"><div class="k"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="15" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg><span data-en="Read the numbers" data-es="Lee los números">Read the numbers</span></div><h5>Sides on Each Shape</h5><svg class="chart" viewBox="0 0 520 240" role="img" aria-label="Sides on Each Shape"><line class="ax" x1="44" y1="206.0" x2="512" y2="206.0"/><rect class="bar" x="44.0" y="118.0" width="84.8" height="88.0" rx="3"/><text class="val" x="86.4" y="113.0" text-anchor="middle">3</text><text x="86.4" y="222" text-anchor="middle">triangle</text><rect class="bar" x="138.8" y="88.7" width="84.8" height="117.3" rx="3"/><text class="val" x="181.2" y="83.7" text-anchor="middle">4</text><text x="181.2" y="222" text-anchor="middle">square</text><rect class="bar" x="233.6" y="88.7" width="84.8" height="117.3" rx="3"/><text class="val" x="276.0" y="83.7" text-anchor="middle">4</text><text x="276.0" y="222" text-anchor="middle">rectangle</text><rect class="bar" x="328.4" y="30.0" width="84.8" height="176.0" rx="3"/><text class="val" x="370.8" y="25.0" text-anchor="middle">6</text><text x="370.8" y="222" text-anchor="middle">hexagon</text><rect class="bar" x="423.2" y="206.0" width="84.8" height="0.0" rx="3"/><text class="val" x="465.6" y="201.0" text-anchor="middle">0</text><text x="465.6" y="222" text-anchor="middle">circle</text><text x="44" y="236" text-anchor="start" font-size="10">sides</text></svg><p class="cite">standard counts of straight sides for each flat shape</p><p class="prompt">Which two shapes have the same number of sides? How can you tell them apart?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>hexagon</dt><dd>a flat shape with six straight sides and six corners</dd><dt>circle</dt><dd>a round flat shape with no straight sides and no corners</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> How many sides does a hexagon have?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Think of one room in a honeycomb.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>6</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Which shape has no corners: a circle, a triangle, or a hexagon?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Look for the shape with no straight sides.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a circle</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A tiny triangle and a huge triangle. Are they the same kind of shape?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Size does not change the name. Count the sides.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes. Both have 3 sides and 3 corners.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A square and a rectangle both have 4 sides. How can you tell a square from a rectangle that is not a square?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Compare the side lengths.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A square has all 4 sides the same length. That rectangle has two long sides and two short sides.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> How many corners does a hexagon have?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>6</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> How many straight sides does a circle have?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>0</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> What shape is a coin?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a circle</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> What shape has 6 sides?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a hexagon</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> Does a big circle have corners?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> Which has more sides, a hexagon or a square?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a hexagon</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> A stop sign has 8 sides. Is it a hexagon?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No. A hexagon has 6 sides.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> Name a shape with no corners.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a circle</p></details></li></ol></div>
     <div class="checks" data-lesson="l9-2">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l9-2-c0" data-a="2"><p class="qq"><span class="qn">1.</span> How many sides does a hexagon have?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>4</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>5</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>6</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A hexagon has six sides and six corners, like one room in a honeycomb.</div></div><div class="q" data-q="l9-2-c1" data-a="0"><p class="qq"><span class="qn">2.</span> Which shape has no corners?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>a circle</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>a triangle</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>a hexagon</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A circle is round with no straight sides, so it has no corners. Triangles have 3 and hexagons have 6.</div></div><div class="q" data-q="l9-2-c2" data-a="1"><p class="qq"><span class="qn">3.</span> A tiny triangle and a huge triangle. Are they the same shape?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>No, the big one is a square</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Yes, both have three sides</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>No, size changes the name</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Both have three straight sides and three corners. Size does not change a shape&#x27;s name.</div></div>
@@ -1499,6 +1026,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>Roll or Stack?</h5><p class="sc">Picture a cube and a sphere on a table. Push the cube. It slides and stops. Push the sphere. It rolls away. Now try to put a cube on top of another cube. It stays. Try to put a sphere on top of a sphere. It falls off.</p><p class="prompt">Why does a cube stack but a sphere does not? What part of each shape makes the difference?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>solid</dt><dd>a shape that takes up space, not flat, like a block or a ball</dd><dt>cube</dt><dd>a solid shape with 6 flat square faces, like a dice</dd><dt>sphere</dt><dd>a solid shape that is round all over, like a ball</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> How many faces does a cube have?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Count top, bottom, front, back, left, and right.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>6</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Which solid is round all over: a cube, a square, or a sphere?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> A solid that rolls every way has no flat faces.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a sphere</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> What shape is each face of a cube?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Look at one side of a dice.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a square</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Why can you stack cubes but not spheres?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Compare the faces. One shape has flat faces and one does not.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>A cube has flat square faces, so one cube can sit on another. A sphere is round all over and rolls off.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Is a ball a cube or a sphere?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a sphere</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Is a dice flat or solid?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>solid</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> How many square faces does a cube have?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>6</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Does a sphere have corners?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> Can a cube roll any way you push it, like a ball?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No. It slides on its flat faces.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> What solid shape is a block with 6 square faces?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a cube</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> Is a square a solid or a flat shape?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a flat shape</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> Name one solid shape that is round all over.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a sphere</p></details></li></ol></div>
     <div class="checks" data-lesson="l9-3">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l9-3-c0" data-a="1"><p class="qq"><span class="qn">1.</span> How many faces does a cube have?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>4</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>6</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>8</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A cube has 6 faces: top, bottom, front, back, left and right. Each face is a square.</div></div><div class="q" data-q="l9-3-c1" data-a="2"><p class="qq"><span class="qn">2.</span> Which solid shape is round all over?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>a cube</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>a square</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>a sphere</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A sphere is round all over, like a ball. A cube has flat faces. A square is flat, not solid.</div></div><div class="q" data-q="l9-3-c2" data-a="0"><p class="qq"><span class="qn">3.</span> What shape is each face of a cube?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>a square</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>a circle</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>a triangle</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Every face of a cube is a square with four equal sides. That is what makes it a cube.</div></div>
@@ -1519,6 +1047,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look data"><div class="k"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="15" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg><span data-en="Read the numbers" data-es="Lee los números">Read the numbers</span></div><h5>Flat Faces on Solids</h5><svg class="chart" viewBox="0 0 520 240" role="img" aria-label="Flat Faces on Solids"><line class="ax" x1="44" y1="206.0" x2="512" y2="206.0"/><rect class="bar" x="44.0" y="30.0" width="108.5" height="176.0" rx="3"/><text class="val" x="98.2" y="25.0" text-anchor="middle">6</text><text x="98.2" y="222" text-anchor="middle">cube</text><rect class="bar" x="162.5" y="147.3" width="108.5" height="58.7" rx="3"/><text class="val" x="216.8" y="142.3" text-anchor="middle">2</text><text x="216.8" y="222" text-anchor="middle">cylinder</text><rect class="bar" x="281.0" y="176.7" width="108.5" height="29.3" rx="3"/><text class="val" x="335.2" y="171.7" text-anchor="middle">1</text><text x="335.2" y="222" text-anchor="middle">cone</text><rect class="bar" x="399.5" y="206.0" width="108.5" height="0.0" rx="3"/><text class="val" x="453.8" y="201.0" text-anchor="middle">0</text><text x="453.8" y="222" text-anchor="middle">sphere</text><text x="44" y="236" text-anchor="start" font-size="10">flat faces</text></svg><p class="cite">standard counts of flat faces on each solid shape</p><p class="prompt">Which solid has the most flat faces? Which has none? Which one could you not stand a cup on?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>cylinder</dt><dd>a solid shape with two flat circle ends and a curved side, like a can</dd><dt>cone</dt><dd>a solid shape with one flat circle and a point, like a party hat</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Which solid has two flat circle ends: a cone, a cube, or a cylinder?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> A can has a circle on top and a circle on the bottom.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a cylinder</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> A party hat has one circle and a point. What solid is it?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Count the flat circle faces and look for a point.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a cone</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> How many flat faces does a cone have?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The part it stands on is the only flat face.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>1</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A can has 2 flat circle faces. A ball has 0. A cube has 6. Which of these can roll on its side?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> A curved side lets a solid roll.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The can, which is a cylinder. A ball rolls too, but it has no flat faces. The cube does not roll on a face.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> What solid is a soup can?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a cylinder</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> How many flat faces does a cylinder have?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>2</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> How many flat faces does a sphere have?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>0</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Can a cone stack on its point?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> Which has more flat faces, a cylinder or a cone?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a cylinder</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> An ice cream cone shape is a cone. How many circle faces does it have?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>1</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> Does a cylinder have a point?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> Name the solid with two circle ends.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a cylinder</p></details></li></ol></div>
     <div class="checks" data-lesson="l9-4">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l9-4-c0" data-a="2"><p class="qq"><span class="qn">1.</span> Which solid shape has two flat circle ends?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>a cone</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>a cube</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>a cylinder</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A cylinder has a circle on top and a circle on the bottom, like a can. A cone has only one.</div></div><div class="q" data-q="l9-4-c1" data-a="0"><p class="qq"><span class="qn">2.</span> A party hat has one circle and a point. What shape is it?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>a cone</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>a sphere</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>a cylinder</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> One flat circle plus a point on top makes a cone. A sphere has no flat face. A cylinder has two.</div></div><div class="q" data-q="l9-4-c2" data-a="1"><p class="qq"><span class="qn">3.</span> How many flat faces does a cone have?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>0</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>1</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>2</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A cone has just 1 flat face, the circle it stands on. The rest is curved and ends at a point.</div></div>
@@ -1539,6 +1068,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>Two Triangles</h5><p class="sc">Picture two triangles that are the same size. Each one looks like half a square. Put the two long sides together. What do you see? Now turn one of them around. Put the short sides together. You get a different shape. Same two pieces, two different results.</p><p class="prompt">What shape do two of these triangles make when the long sides touch? What new shape could you make with four of them?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>join</dt><dd>to put two or more shapes together to make a new shape</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Two same-size squares are put side by side. What shape do they make?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Count the outer sides of the new shape.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a rectangle</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> You cut a square from one corner to the opposite corner. What two shapes do you get?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Each piece has 3 sides.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>two triangles</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Six same-size triangles meet at a point in the middle. What shape is the outside?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Count the outside edges.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a hexagon</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Two triangles that are halves of a square are joined along their long sides. What shape comes back?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Putting the halves back undoes the cut.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a square</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Two same squares in a row. How many squares did you join?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>2</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> If you join the two triangle halves of a square, what whole do you get?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a square</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Does joining shapes make a new bigger shape?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A rectangle made from 2 squares. How many square corners does it still have?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>4</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> Cut a rectangle down the middle into 2 equal squares, if it was made of 2 squares. How many squares do you get?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>2</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> Can 2 triangles join to make a bigger triangle? Give one way.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes. Join two matching sides so three outer sides remain.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> How many sides does the hexagon made from 6 triangles have?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>6</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> If you take one square away from a rectangle made of 2 squares, what shape is left?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a square</p></details></li></ol></div>
     <div class="checks" data-lesson="l9-5">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l9-5-c0" data-a="1"><p class="qq"><span class="qn">1.</span> Two same-size squares side by side make what shape?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>a triangle</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>a rectangle</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>a circle</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Two squares in a row make a shape with two long sides and two short sides. That is a rectangle.</div></div><div class="q" data-q="l9-5-c1" data-a="0"><p class="qq"><span class="qn">2.</span> Cut a square from corner to corner. What do you get?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>two triangles</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>two circles</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>two hexagons</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> The cut makes two shapes with three sides each. Each one is a triangle.</div></div><div class="q" data-q="l9-5-c2" data-a="2"><p class="qq"><span class="qn">3.</span> Six triangles with points in the middle make what shape?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>a square</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>a rectangle</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>a hexagon</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> The six outside edges become six sides. Six sides make a hexagon.</div></div>
@@ -1559,6 +1089,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>Follow the Rule</h5><p class="sc">Jon drew a shape with four straight sides. All the sides are the same length. All the corners are square. Ava drew a shape with four straight sides too. Two sides are longer than the others. Both followed the rule &quot;four sides.&quot; But they drew different shapes.</p><p class="prompt">What did Jon draw? What did Ava draw? Could both drawings be right?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>rule</dt><dd>what a shape must have, like four sides or three corners</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> The rule is three sides. Which shape fits: a square, a hexagon, or a triangle?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Count sides and keep only the shape that matches the rule.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a triangle</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Which shape fits the rule four sides: a rectangle, a circle, or a triangle?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Reject shapes that do not have four straight sides.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a rectangle</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A shape has 4 sides, but one side is curved. Is it a square?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> A square needs every side to be straight and the same length.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No. The sides must be straight.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Jon draws 4 equal straight sides and 4 square corners. Ava draws 4 straight sides with two longer than the others. What did each person draw?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Use the side lengths to name each four-sided shape.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Jon drew a square. Ava drew a rectangle.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> The rule is six straight sides. What shape should you draw?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a hexagon</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> The rule is no corners. What shape should you draw?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a circle</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Can a tall triangle and a short triangle both follow the rule three corners?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Is a shape with 4 straight equal sides always a square if the corners are square?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> You draw 5 straight sides. Is it a rectangle?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No. A rectangle has 4 sides.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> Must the sides of a triangle be straight?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> The rule is four corners. Name one shape you can draw.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a square or a rectangle</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A circle follows the rule three sides. True or false?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>False. A circle has no straight sides.</p></details></li></ol></div>
     <div class="checks" data-lesson="l9-6">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l9-6-c0" data-a="2"><p class="qq"><span class="qn">1.</span> The rule is &quot;three sides.&quot; Which shape fits?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>a square</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>a hexagon</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>a triangle</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A triangle has three sides. A square has four and a hexagon has six.</div></div><div class="q" data-q="l9-6-c1" data-a="0"><p class="qq"><span class="qn">2.</span> Which shape fits the rule &quot;four sides&quot;?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>a rectangle</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>a circle</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>a triangle</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A rectangle has four straight sides. A circle has none. A triangle has three.</div></div><div class="q" data-q="l9-6-c2" data-a="1"><p class="qq"><span class="qn">3.</span> A shape has four sides, but one side is curved. Is it a square?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Yes, it has four sides</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>No, the sides must be straight</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Yes, if it is big</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A square needs four straight sides. A curved side breaks the rule, so it is not a square.</div></div>
@@ -1579,6 +1110,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>A Walk to School</h5><p class="sc">Picture your walk to school. You pass a red stop sign with eight sides. You pass a house with a door. The door has four sides. The roof comes to a point with three sides. At school the clock on the wall is round. The tiles on the floor are squares.</p><p class="prompt">Name the shape of the door, the roof and the clock. Which solid shape is a trash can?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>tile</dt><dd>a flat shape used to cover a floor or wall with no gaps</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> A window has 4 sides, two long and two short. What shape is the window?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Count the sides and compare the lengths.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a rectangle</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> A trash can has a round top and a round bottom. What solid is it?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Two circle ends and a curved side name this solid.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a cylinder</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Why do square tiles cover a floor with no gaps?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Look at the corners where four tiles meet.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Their square corners fit together and fill the space.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> On a walk you see a door, a pointed roof with 3 sides, and a round clock. Name those three shapes.</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Count sides for the flat shapes. A round clock has no corners.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>The door is a rectangle, the roof is a triangle, and the clock is a circle.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> What shape is a round manhole cover?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a circle</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> A stop sign has 8 sides. How many corners does it have?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>8</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Floor tiles are squares. How many sides does each tile have?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>4</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A ball in the park is what solid?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a sphere</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> A party hat is what solid?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a cone</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> A building side that is a tall rectangle has how many corners?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>4</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> Hexagon tiles have how many sides each?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>6</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> Does a square tile have gaps inside itself? What shape are its corners?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No gaps inside the tile. Its corners are square.</p></details></li></ol></div>
     <div class="checks" data-lesson="l9-7">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l9-7-c0" data-a="0"><p class="qq"><span class="qn">1.</span> A window with four sides, two long and two short, is what shape?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>a rectangle</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>a triangle</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>a hexagon</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Four sides with two long and two short make a rectangle.</div></div><div class="q" data-q="l9-7-c1" data-a="2"><p class="qq"><span class="qn">2.</span> A trash can with a round top and bottom is what solid?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>a cone</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>a sphere</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>a cylinder</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A round top, a round bottom and a curved side make a cylinder, like a can.</div></div><div class="q" data-q="l9-7-c2" data-a="1"><p class="qq"><span class="qn">3.</span> Why do square tiles cover a floor with no gaps?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>They are round</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Their corners are square and fit together</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>They have three sides</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Four square corners meet at a point and fill the space, so square tiles leave no gaps.</div></div>
@@ -1619,6 +1151,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>Fold and Check</h5><p class="sc">Picture a square piece of paper. Fold it so the top edge lands right on the bottom edge. Press the fold. Open it. You see two parts. Put one part on top of the other in your mind. They match. That is how you know they are equal.</p><p class="prompt">What is each part called? If you fold the paper the other way, from left to right, are the parts still halves?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>equal</dt><dd>the same size or the same amount</dd><dt>half</dt><dd>one of two equal parts of a whole</dd><dt>whole</dt><dd>the full thing before it is cut into parts</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> A circle is cut into 2 equal parts. What is each part called?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Two equal parts of one whole have a name.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a half</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> A square is cut into one big piece and one small piece. Are the pieces halves?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Check whether the two pieces are the same size.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No. Halves must be equal.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> How many halves make one whole?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Put the equal parts back together and count them.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>2</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> You fold a square so the edges match. What is each part called? If you fold it the other way and the parts match, are they still halves?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Equal parts, two of them, are halves no matter which way you fold.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Each part is a half. Yes, they are still halves.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> One half and one half make what?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>one whole</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> A pizza is cut into 2 equal slices. What fraction word names one slice?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a half</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Is an empty plate a half?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No. A half is one of two equal parts of a whole.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Two unequal pieces of a sandwich. Is the share fair halves?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> How many equal parts are in one whole cut into halves?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>2</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> You eat one half of a cracker. How many halves are left?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>1 half</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> Write the word for one of two equal parts.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>half</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A paper is folded into 2 parts that do not match. Are they halves?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No</p></details></li></ol></div>
     <div class="checks" data-lesson="l10-1">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l10-1-c0" data-a="1"><p class="qq"><span class="qn">1.</span> A circle is cut into two equal parts. What is each part called?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>a whole</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>a half</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>a fourth</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Two equal parts of a whole are halves. Each part is one half.</div></div><div class="q" data-q="l10-1-c1" data-a="0"><p class="qq"><span class="qn">2.</span> A square is cut into one big piece and one small piece. Are they halves?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>No, halves must be equal</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Yes, there are two pieces</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Yes, if the square is big</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Halves are two equal parts. A big piece and a small piece are not equal, so they are not halves.</div></div><div class="q" data-q="l10-1-c2" data-a="2"><p class="qq"><span class="qn">3.</span> How many halves make one whole?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>4</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>3</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>2</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> One half and one half make one whole. That is 2 halves.</div></div>
@@ -1639,6 +1172,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>Two Ways to Cut</h5><p class="sc">Picture a square brownie. Mia cuts hers straight across. Her two halves are rectangles. Jon cuts his from corner to corner. His two halves are triangles. Both brownies were the same size to start. Mia takes one of her halves. Jon takes one of his.</p><p class="prompt">Who has more brownie, Mia or Jon? How do you know?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>shape</dt><dd>the outline of a part, like a triangle or a rectangle</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> A square is cut from corner to corner into halves. What shape is each half?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Each piece has 3 sides.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a triangle</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> A rectangle half and a triangle half come from the same square. Which is bigger?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> They are both one half of the same whole.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>They are the same size.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Can two halves of one whole be different shapes?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The rule is equal size, not the same outline.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes, if they are the same size.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Mia cuts a brownie into 2 rectangle halves. Jon cuts a same-size brownie into 2 triangle halves. Who has more if each takes one half?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Compare the size of one half, not the shape.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>They have the same amount.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Cut a square down the middle. What shape can the two halves be?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>two rectangles</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Are the two triangle halves of one square equal?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Does a half have to look like the other half&#x27;s shape?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No. It must be the same size.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Two halves of the same pancake. Are they equal?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> A big half and a small piece. Is that a real half?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> If you put the two different-shaped halves of the same square back, what do you get?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>the whole square</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> Which is more: one half of a square or the other half of that same square?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>They are the same.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> Name two shapes a half of a square can look like.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a rectangle and a triangle</p></details></li></ol></div>
     <div class="checks" data-lesson="l10-2">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l10-2-c0" data-a="2"><p class="qq"><span class="qn">1.</span> A square cut corner to corner makes two halves. What shape are they?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>circles</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>rectangles</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>triangles</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A corner-to-corner cut makes two pieces with three sides each. They are triangles.</div></div><div class="q" data-q="l10-2-c1" data-a="0"><p class="qq"><span class="qn">2.</span> A rectangle half and a triangle half come from the same square. Which is bigger?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>They are the same size</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>the rectangle</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>the triangle</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Both are one half of the same square, so they are the same size even though they look different.</div></div><div class="q" data-q="l10-2-c2" data-a="1"><p class="qq"><span class="qn">3.</span> Can two halves of one whole be different shapes?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>No, halves must match</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>Yes, if they are the same size</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>No, only circles have halves</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Halves must be equal in size, not in shape. A square can be halved into rectangles or into triangles.</div></div>
@@ -1659,6 +1193,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look data"><div class="k"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="15" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg><span data-en="Read the numbers" data-es="Lee los números">Read the numbers</span></div><h5>Cuts and Pieces</h5><svg class="chart" viewBox="0 0 520 240" role="img" aria-label="Cuts and Pieces"><line class="ax" x1="44" y1="206.0" x2="512" y2="206.0"/><rect class="bar" x="44.0" y="118.0" width="148.0" height="88.0" rx="3"/><text class="val" x="118.0" y="113.0" text-anchor="middle">2</text><text x="118.0" y="222" text-anchor="middle">1 cut</text><rect class="bar" x="202.0" y="74.0" width="148.0" height="132.0" rx="3"/><text class="val" x="276.0" y="69.0" text-anchor="middle">3</text><text x="276.0" y="222" text-anchor="middle">2 cuts</text><rect class="bar" x="360.0" y="30.0" width="148.0" height="176.0" rx="3"/><text class="val" x="434.0" y="25.0" text-anchor="middle">4</text><text x="434.0" y="222" text-anchor="middle">3 cuts</text><text x="44" y="236" text-anchor="start" font-size="10">pieces</text></svg><p class="cite">cutting a bar straight across, one cut at a time</p><p class="prompt">How many cuts make thirds? How many cuts would you need for five equal pieces?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>third</dt><dd>one of three equal parts of a whole</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> A bar is cut into 3 equal parts. What is each part called?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Three equal parts have their own name.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a third</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> How many cuts across a bar make 3 pieces?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The bar starts as 1 piece. Each cut adds one piece.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>2 cuts</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> How many thirds make one whole?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Count the equal parts that rebuild the bar.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>3</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Three friends share one granola bar fairly. What does each friend get?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The number of people tells the number of equal parts.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>one third</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> One third and one third and one third make what?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>one whole</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Are 3 unequal pieces called thirds?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No. Thirds must be equal.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> How many equal pieces are in one whole cut into thirds?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>3</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> You eat 1 third of a bar. How many thirds are left?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>2 thirds</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> To get 4 equal pieces, how many cuts across a bar do you need?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>3 cuts</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> Two cuts that make equal pieces give what kind of parts?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>thirds</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> Is one third bigger or smaller than one half of the same bar?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>smaller</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> Write how many people can each get one third of one bar.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>3 people</p></details></li></ol></div>
     <div class="checks" data-lesson="l10-3">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l10-3-c0" data-a="2"><p class="qq"><span class="qn">1.</span> A bar is cut into three equal parts. What is each part called?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>a half</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>a fourth</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>a third</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Three equal parts of a whole are thirds. Each part is one third.</div></div><div class="q" data-q="l10-3-c1" data-a="1"><p class="qq"><span class="qn">2.</span> How many cuts across a bar make three pieces?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>3</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>2</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>1</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Each cut adds one piece. Start with 1 piece. Two cuts make 1 + 2 = 3 pieces.</div></div><div class="q" data-q="l10-3-c2" data-a="0"><p class="qq"><span class="qn">3.</span> How many thirds make one whole?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>3</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>2</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>4</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> One third plus one third plus one third makes one whole. That is 3 thirds.</div></div>
@@ -1679,6 +1214,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look data"><div class="k"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="15" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg><span data-en="Read the numbers" data-es="Lee los números">Read the numbers</span></div><h5>Slices in One Pizza</h5><svg class="chart" viewBox="0 0 520 240" role="img" aria-label="Slices in One Pizza"><line class="ax" x1="44" y1="206.0" x2="512" y2="206.0"/><rect class="bar" x="44.0" y="118.0" width="148.0" height="88.0" rx="3"/><text class="val" x="118.0" y="113.0" text-anchor="middle">2</text><text x="118.0" y="222" text-anchor="middle">halves</text><rect class="bar" x="202.0" y="74.0" width="148.0" height="132.0" rx="3"/><text class="val" x="276.0" y="69.0" text-anchor="middle">3</text><text x="276.0" y="222" text-anchor="middle">thirds</text><rect class="bar" x="360.0" y="30.0" width="148.0" height="176.0" rx="3"/><text class="val" x="434.0" y="25.0" text-anchor="middle">4</text><text x="434.0" y="222" text-anchor="middle">fourths</text><text x="44" y="236" text-anchor="start" font-size="10">slices</text></svg><p class="cite">one whole pizza cut into equal slices</p><p class="prompt">Which cut gives the smallest slice? Which cut gives the biggest? Why?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>fourth</dt><dd>one of four equal parts of a whole</dd><dt>quarter</dt><dd>another name for one fourth, like a quarter coin is one fourth of a dollar</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> What is another name for one fourth?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The coin worth 25 cents uses this other name.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>one quarter</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> How many fourths make one whole?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Count the equal parts.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>4</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Which is smaller, one half of a pizza or one fourth of the same pizza?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> More equal parts means each part is smaller.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>one fourth</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> You fold a square in half and in half again. How many equal parts do you see?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The second fold splits both halves.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>4 equal parts, called fourths</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Four kids each get one equal slice. What is each slice called?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a fourth, or a quarter</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> How many quarters make one whole?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>4</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Is one fourth of a pizza bigger than one half of the same pizza?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No. One fourth is smaller.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Two fourths of the same pizza make what?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>one half</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> Is a quarter the same as a fourth?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> One whole pizza cut into fourths has how many slices?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>4</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> You eat 1 fourth. How many fourths are left?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>3 fourths</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> Which gives smaller slices of the same cake: halves or fourths?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>fourths</p></details></li></ol></div>
     <div class="checks" data-lesson="l10-4">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l10-4-c0" data-a="1"><p class="qq"><span class="qn">1.</span> What is another name for one fourth?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>one third</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>one quarter</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>one half</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> One fourth and one quarter both mean one of four equal parts.</div></div><div class="q" data-q="l10-4-c1" data-a="2"><p class="qq"><span class="qn">2.</span> How many fourths make one whole?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>2</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>3</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>4</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Four equal parts put together make the whole. So 4 fourths make one whole.</div></div><div class="q" data-q="l10-4-c2" data-a="0"><p class="qq"><span class="qn">3.</span> Which is smaller, one half of a pizza or one fourth of the same pizza?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>one fourth</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>one half</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>they are the same</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Cutting into more parts makes smaller parts. Four parts are smaller than two, so one fourth is smaller.</div></div>
@@ -1699,6 +1235,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look data"><div class="k"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="15" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg><span data-en="Read the numbers" data-es="Lee los números">Read the numbers</span></div><h5>Squares in a Bar</h5><svg class="chart" viewBox="0 0 520 240" role="img" aria-label="Squares in a Bar"><line class="ax" x1="44" y1="206.0" x2="512" y2="206.0"/><rect class="bar" x="44.0" y="162.0" width="108.5" height="44.0" rx="3"/><text class="val" x="98.2" y="157.0" text-anchor="middle">4</text><text x="98.2" y="222" text-anchor="middle">1 row of 4</text><rect class="bar" x="162.5" y="118.0" width="108.5" height="88.0" rx="3"/><text class="val" x="216.8" y="113.0" text-anchor="middle">8</text><text x="216.8" y="222" text-anchor="middle">2 rows of 4</text><rect class="bar" x="281.0" y="74.0" width="108.5" height="132.0" rx="3"/><text class="val" x="335.2" y="69.0" text-anchor="middle">12</text><text x="335.2" y="222" text-anchor="middle">3 rows of 4</text><rect class="bar" x="399.5" y="30.0" width="108.5" height="176.0" rx="3"/><text class="val" x="453.8" y="25.0" text-anchor="middle">16</text><text x="453.8" y="222" text-anchor="middle">4 rows of 4</text><text x="44" y="236" text-anchor="start" font-size="10">squares</text></svg><p class="cite">a chocolate bar with 4 squares in each row</p><p class="prompt">What pattern do you see as you add a row? How many squares would 5 rows of 4 have?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>row</dt><dd>a line of squares that goes across, from left to right</dd><dt>column</dt><dd>a line of squares that goes up and down</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> A bar has 2 rows. Each row has 3 squares. How many squares in all?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Add the squares in each row.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>6</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> A bar has 3 rows of 4 squares. How many squares in all?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Add 4 three times.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>12</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A line of squares going across is called what?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Across means left to right, not up and down.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a row</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A bar has 4 squares in each row. How many squares are in 5 rows?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Use the pattern 4, 8, 12, 16, and one more row.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>20</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> 1 row of 4 squares. How many squares?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>4</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> 2 rows of 4. How many squares?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>8</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> 4 rows of 4. How many squares?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>16</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> A column has 3 squares. How many squares are in that column?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>3</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> 3 rows of 2 squares. How many in all?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>6</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> Is a column across or up and down?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>up and down</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> 2 rows of 5. How many squares?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>10</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> There are 3 columns with 2 squares each. How many squares?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>6</p></details></li></ol></div>
     <div class="checks" data-lesson="l10-5">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l10-5-c0" data-a="1"><p class="qq"><span class="qn">1.</span> A bar has 2 rows. Each row has 3 squares. How many squares in all?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>5</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>6</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>8</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Add the rows: 3 + 3 = 6 squares. Adding 2 + 3 = 5 is a mistake, since that mixes rows and squares.</div></div><div class="q" data-q="l10-5-c1" data-a="2"><p class="qq"><span class="qn">2.</span> A bar has 3 rows of 4 squares. How many squares in all?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>7</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>9</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>12</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Add 4 three times: 4 + 4 + 4 = 12. Adding 3 + 4 = 7 is the common mistake.</div></div><div class="q" data-q="l10-5-c2" data-a="0"><p class="qq"><span class="qn">3.</span> A line of squares going across a bar is called what?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>a row</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>a column</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>a corner</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> A row goes across, left to right. A column goes up and down.</div></div>
@@ -1719,6 +1256,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>The Birthday Cake</h5><p class="sc">Picture a square birthday cake. Four cousins want cake. Their aunt cuts it once down the middle. Then she cuts it once across the middle. Now there are four equal squares. Each cousin gets one. Then a fifth cousin walks in. Everyone looks at the cake.</p><p class="prompt">What is each cousin&#x27;s share called? What could the aunt have done if she knew five cousins were coming?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>fair share</dt><dd>a part that is the same size as everyone else&#x27;s part</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Three kids share one pancake fairly. What does each kid get?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Count the people. Cut that many equal parts.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>one third</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Four kids share one cake. How many equal pieces should it have?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Each kid needs one piece of the same size.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>4</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> A pancake is cut into 3 pieces. Two are big and one is small. Is that fair for 3 kids?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Fair shares have to be equal, not just the right count of pieces.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No. The pieces are not equal.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Four cousins each get one equal square of a cake. What is each share called? A fifth cousin arrives before any cake is eaten. Can the four pieces still be a fair share for five cousins?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Match the number of equal pieces to the number of people.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Each of the four shares is one fourth. No. Five cousins need five equal pieces.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Two kids share one sandwich fairly. What does each get?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>one half</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Five kids share one bar fairly. How many equal pieces do you cut?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>5</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Is 4 equal pieces a fair share for 4 kids?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes. Each kid gets one fourth.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> One kid gets half and another gets a small piece. Is that a fair share for 2 kids?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> Six friends share a cake fairly. How many equal pieces?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>6</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> Two equal pieces for 2 kids. What is each piece called?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>a half</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> Three equal pieces. One kid takes two pieces and the others take one each. Is that fair?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No. The shares are not equal.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> One whole shared by 4 kids as fourths. How many fourths does each kid get?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>1 fourth</p></details></li></ol></div>
     <div class="checks" data-lesson="l10-6">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l10-6-c0" data-a="2"><p class="qq"><span class="qn">1.</span> Three kids share one pancake fairly. What does each kid get?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>one half</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>one fourth</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>one third</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Three people means three equal parts. Each part is one third.</div></div><div class="q" data-q="l10-6-c1" data-a="0"><p class="qq"><span class="qn">2.</span> Four kids share one cake. How many equal pieces should it have?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>4</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>2</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>3</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> One piece for each of the 4 kids. So the cake needs 4 equal pieces, or fourths.</div></div><div class="q" data-q="l10-6-c2" data-a="1"><p class="qq"><span class="qn">3.</span> A pancake is cut into three pieces. Two are big and one is small. Is that fair for three kids?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>Yes, there are three pieces</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>No, the pieces are not equal</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>Yes, if the pancake is round</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Fair shares must be equal. Three pieces of different sizes are not thirds, so it is not fair.</div></div>

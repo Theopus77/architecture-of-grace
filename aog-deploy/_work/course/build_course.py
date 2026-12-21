@@ -388,6 +388,16 @@ a{color:var(--navy-2)}
 .chart line.ax{stroke:var(--rule); stroke-width:1}
 
 /* checks */
+.gradual{grid-column:1/-1; margin-top:4px; padding:4px 2px 2px; border-top:1px solid var(--rule-soft)}
+.gradual .k{font:700 .7rem var(--sans); letter-spacing:.18em; text-transform:uppercase; color:var(--navy-2); margin:12px 0 6px}
+.gradual .ido-note{margin:0 0 4px; font-size:.95rem; color:var(--ink-soft)}
+.plist{margin:.2em 0 .4em; padding-left:1.3em}
+.pitem{margin:0 0 .75em}
+.pitem .pq{margin:0}
+.phint{margin:.2em 0 0; font-size:.92rem; color:var(--ink-soft)}
+.pans{margin-top:.2em}
+.pans summary{cursor:pointer; font:700 .82rem var(--sans); color:var(--navy-2)}
+.pans p{margin:.25em 0 0}
 .checks{margin-top:14px; padding:12px 14px 6px; border-top:1px solid var(--rule-soft); grid-column:1/-1}
 .checks .k{font:700 .7rem var(--sans); letter-spacing:.18em; text-transform:uppercase; color:var(--navy-2); margin-bottom:8px; display:flex; justify-content:space-between; gap:8px; align-items:center}
 .checks .score{font:800 .9rem var(--cond); letter-spacing:.06em; color:var(--good); min-width:3ch; text-align:right}
@@ -621,6 +631,39 @@ def try_link(l):
     if not t: return ""
     return '<a class="lbtn try" href="%s">%s ›</a>' % (E(t["href"]), span(t["en"], t["es"]))
 
+
+def practice_html(l):
+    """I Do is the reading. We Do and You Do render when the lesson has them."""
+    wedo = l.get("weDo") or []
+    youdo = l.get("youDo") or []
+    if not wedo and not youdo:
+        return ""
+    def item(p, i):
+        hint = ""
+        if p.get("hint"):
+            hint = '<p class="phint"><b>%s</b> %s</p>' % (span("Hint:","Pista:"), E(p["hint"]))
+        ans = E(p.get("answer",""))
+        return ('<li class="pitem"><p class="pq"><span class="qn">%d.</span> %s</p>%s'
+                '<details class="pans"><summary>%s</summary><p>%s</p></details></li>'
+                % (i+1, E(p.get("q","")), hint, span("Answer","Respuesta"), ans))
+    w = "".join(item(p, i) for i, p in enumerate(wedo))
+    y = "".join(item(p, i) for i, p in enumerate(youdo))
+    return (
+        '<div class="gradual">'
+        '<div class="k">%s</div><p class="ido-note">%s</p>'
+        '<div class="k">%s</div><ol class="plist">%s</ol>'
+        '<div class="k">%s</div><ol class="plist">%s</ol>'
+        '</div>'
+    ) % (
+        span("I Do","Yo lo hago"),
+        span("The reading above is the model. Work it out loud, one step at a time.",
+             "La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez."),
+        span("We Do","Lo hacemos"),
+        w,
+        span("You Do","Tú lo haces"),
+        y,
+    )
+
 def lesson_html(u, c, li, sec_i, l, num):
     lid = "l%d-%d" % (c["n"], num)
     words = l.get("words", [])
@@ -642,6 +685,7 @@ def lesson_html(u, c, li, sec_i, l, num):
       {look_panel(l["look"])}
       <div class="words"><div class="k">{span("Words to know","Palabras clave")}</div><dl>{wl}</dl></div>
     </div>
+    {practice_html(l)}
     <div class="checks" data-lesson="{lid}">
       <div class="k">{span("Check yourself","Compruébalo")}<span class="score" data-score aria-live="polite"></span></div>
       {checks}

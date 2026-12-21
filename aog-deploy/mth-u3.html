@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><style id="aog-first-paint">/* AOG-ONE-PAINT-V1 (2026-09-27) — Jimmy: moving between units was "very choppy, makes me sick". The page now shows once, fully built: it waits on its paper colour until the shared scripts and fonts are in (aog-sketch.js adds .aog-ready), and never longer than ~1 s even if a script fails. No fade, no motion. */html{background:#F7F2E6}html[data-theme="dark"]{background:#0A1E33}html:not(.aog-ready) body{visibility:hidden;animation:aogOnePaint 0s linear 1.1s forwards}@keyframes aogOnePaint{to{visibility:visible}}@media print{html:not(.aog-ready) body{visibility:visible;animation:none}}</style><script>/* AOG-LIGHT-START-V1 — Jimmy: "All pages should start in light mode." Light unless this site was switched to dark. */(function(){var h=document.documentElement;if(!h.getAttribute("data-theme"))h.setAttribute("data-theme","light");})();</script>
+<meta charset="utf-8">
+<style id="aog-first-paint">/* AOG-ONE-PAINT-V1 (2026-09-27) — Jimmy: moving between units was "very choppy, makes me sick". The page now shows once, fully built: it waits on its paper colour until the shared scripts and fonts are in (aog-sketch.js adds .aog-ready), and never longer than ~1 s even if a script fails. No fade, no motion. */html{background:#F7F2E6}html[data-theme="dark"]{background:#0A1E33}html:not(.aog-ready) body{visibility:hidden;animation:aogOnePaint 0s linear 1.1s forwards}@keyframes aogOnePaint{to{visibility:visible}}@media print{html:not(.aog-ready) body{visibility:visible;animation:none}}</style><script>/* AOG-LIGHT-START-V1 — Jimmy: "All pages should start in light mode." Light unless this site was switched to dark. */(function(){var h=document.documentElement;if(!h.getAttribute("data-theme"))h.setAttribute("data-theme","light");})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* .30eg: begin in light. Dark only when this device chose it - the stored choice, never the OS setting, decides. Same key as every Interior page. */
 (function(){var t="light";try{if(localStorage.getItem("aog.theme.lightstart.v1")==="1"&&localStorage.getItem("aog.interior.ws.v1.theme")==="dark")t="dark";}catch(e){}document.documentElement.setAttribute("data-theme",t);})();</script>
@@ -209,6 +210,7 @@ a{color:var(--navy-2)}
 .lbtn{min-height:44px; padding:8px 14px; border-radius:999px; border:1px solid var(--rule); background:var(--field); cursor:pointer; font-weight:700; font-size:.88rem; display:inline-flex; align-items:center; gap:8px}
 .lbtn svg{width:16px; height:16px}
 .lbtn[aria-pressed="true"]{background:var(--navy); color:var(--on-navy); border-color:var(--navy)}
+.lbtn.try{color:inherit; text-decoration:none}
 :root[data-theme="dark"] .lbtn[aria-pressed="true"]{background:var(--gold); color:#12161C; border-color:var(--gold)}
 
 /* the look panel: a source on parchment, a bar chart, a scenario */
@@ -236,6 +238,16 @@ a{color:var(--navy-2)}
 .chart line.ax{stroke:var(--rule); stroke-width:1}
 
 /* checks */
+.gradual{grid-column:1/-1; margin-top:4px; padding:4px 2px 2px; border-top:1px solid var(--rule-soft)}
+.gradual .k{font:700 .7rem var(--sans); letter-spacing:.18em; text-transform:uppercase; color:var(--navy-2); margin:12px 0 6px}
+.gradual .ido-note{margin:0 0 4px; font-size:.95rem; color:var(--ink-soft)}
+.plist{margin:.2em 0 .4em; padding-left:1.3em}
+.pitem{margin:0 0 .75em}
+.pitem .pq{margin:0}
+.phint{margin:.2em 0 0; font-size:.92rem; color:var(--ink-soft)}
+.pans{margin-top:.2em}
+.pans summary{cursor:pointer; font:700 .82rem var(--sans); color:var(--navy-2)}
+.pans p{margin:.25em 0 0}
 .checks{margin-top:14px; padding:12px 14px 6px; border-top:1px solid var(--rule-soft); grid-column:1/-1}
 .checks .k{font:700 .7rem var(--sans); letter-spacing:.18em; text-transform:uppercase; color:var(--navy-2); margin-bottom:8px; display:flex; justify-content:space-between; gap:8px; align-items:center}
 .checks .score{font:800 .9rem var(--cond); letter-spacing:.06em; color:var(--good); min-width:3ch; text-align:right}
@@ -402,7 +414,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 
 
 </style>
-<style id="aog-pencil-veil">.spread .scene .pencil-veil{position:absolute;inset:0;display:block;pointer-events:none;background:linear-gradient(90deg,rgba(10,30,51,.93) 0%,rgba(10,30,51,.86) 28%,rgba(10,30,51,.6) 42%,rgba(10,30,51,.22) 53%,rgba(10,30,51,0) 61%),linear-gradient(180deg,rgba(10,30,51,0) 42%,rgba(10,30,51,.86) 78%,rgba(10,30,51,.95) 100%)}@media (max-width:720px){.spread .scene .pencil-veil{background:linear-gradient(180deg,rgba(10,30,51,.06) 0%,rgba(10,30,51,.16) 22%,rgba(10,30,51,.76) 35%,rgba(10,30,51,.93) 44%,rgba(10,30,51,.97) 100%)}}</style></head>
+</head>
 <body>
 <script src="/aog-topbar.js"></script>
 <script src="/aog-grace.js" defer></script>
@@ -424,11 +436,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <div class="jump no-print"><label><span data-en="Jump to another unit" data-es="Ir a otra unidad">Jump to another unit</span>
 <select id="jumpSel">
 <optgroup label="Social Studies · Grades K–2">
-<option value="social-studies-course.html">Social Studies · Course contents</option>
-<option value="ssc-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Me, My Family, My School</option>
-<option value="ssc-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Our Community</option>
-<option value="ssc-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Maps and Places</option>
-<option value="ssc-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Then and Now, and Our Country</option>
 <option value="s7-me-family-class.html">Me, My Family, My Class</option>
 <option value="s8-rules-fair-choices.html">Rules and Fair Choices</option>
 <option value="s9-maps-where-things-are.html">Maps: Where Things Are</option>
@@ -437,12 +444,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="s12-symbols-stories.html">Symbols and Stories of Our Country</option>
 </optgroup>
 <optgroup label="Social Studies · Grades 3–5">
-<option value="social-studies-course.html">Social Studies · Course contents</option>
-<option value="ssc-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Illinois: Land and People</option>
-<option value="ssc-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · The First Peoples of North America</option>
-<option value="ssc-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Colonies to a New Nation</option>
-<option value="ssc-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Government: Local, State, National</option>
-<option value="ssc-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Money, Markets and Regions</option>
 <option value="s1-government.html">Government: Local, State, National</option>
 <option value="s2-communities-illinois.html">Communities and Illinois</option>
 <option value="s3-first-peoples.html">The First Peoples</option>
@@ -451,23 +452,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="s6-maps-us-regions.html">Maps and Regions of the United States</option>
 </optgroup>
 <optgroup label="Social Studies · Grades 6–8">
-<option value="social-studies-course.html">Social Studies · Course contents</option>
-<option value="ssc-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The First Civilizations</option>
-<option value="ssc-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Classical Worlds</option>
-<option value="ssc-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Faiths, Empires and Exchange</option>
-<option value="ssc-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Geography of the World</option>
-<option value="ssc-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Citizens of Illinois</option>
-<option value="us-history.html">U.S. History · Course contents</option>
-<option value="ush-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Early Encounters</option>
-<option value="ush-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · English Settlement</option>
-<option value="ush-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · A New Nation</option>
-<option value="ush-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · The Early Republic</option>
-<option value="ush-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Pushing National Boundaries</option>
-<option value="ush-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Civil War and Reconstruction</option>
-<option value="ush-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · America on the Move</option>
-<option value="ush-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Twentieth-Century Crises</option>
-<option value="ush-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Postwar America</option>
-<option value="ush-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · America in a Changing World</option>
 <option value="b9-new-nation.html">A More Perfect Union</option>
 <option value="b9-new-nation.html?mod=founding">&nbsp;&nbsp;&nbsp;&nbsp;The Founding · 1776–1791</option>
 <option value="b9-new-nation.html?mod=branches">&nbsp;&nbsp;&nbsp;&nbsp;Civics · The Three Branches</option>
@@ -478,24 +462,12 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="s15-reconstruction-to-present.html">Reconstruction to the Present</option>
 </optgroup>
 <optgroup label="Social Studies · Grades 9–10">
-<option value="social-studies-course.html">Social Studies · Course contents</option>
-<option value="ssc-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · World History: Empires and Exchange</option>
-<option value="ssc-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Revolutions and the Modern World</option>
-<option value="ssc-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · The Twentieth-Century World</option>
-<option value="ssc-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Human Geography</option>
-<option value="ssc-u19.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 19 · Civics: Rights, Power and Participation</option>
 <option value="s16-empires-and-exchange.html">Empires and Exchange</option>
 <option value="s17-revolutions-modern-world.html">Revolutions and the Modern World</option>
 <option value="s18-human-geography.html">Human Geography</option>
 <option value="s19-civics-rights-power.html">Civics: Rights, Power and Participation</option>
 </optgroup>
 <optgroup label="Social Studies · Grades 11–12">
-<option value="social-studies-course.html">Social Studies · Course contents</option>
-<option value="ssc-u20.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 20 · U.S. History: Industry to the Progressive Era</option>
-<option value="ssc-u21.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 21 · U.S. History: World Wars and the Cold War</option>
-<option value="ssc-u22.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 22 · U.S. History: Civil Rights to Today</option>
-<option value="ssc-u23.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 23 · Government and Economics</option>
-<option value="ssc-u24.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 24 · Capstone: Inquiry from the Sources</option>
 <option value="s20-industry-progressive-era.html">Industry to the Progressive Era</option>
 <option value="s21-world-wars-cold-war.html">The World Wars and the Cold War</option>
 <option value="s22-civil-rights-to-today.html">Civil Rights to Today</option>
@@ -613,11 +585,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="m52-capstone-model-it.html">Capstone: model it</option>
 </optgroup>
 <optgroup label="Science · Grades K–2">
-<option value="science-course.html">Science · Course contents</option>
-<option value="sci-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Pushes, Pulls and Stuff</option>
-<option value="sci-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Light, Sound and Waves</option>
-<option value="sci-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Living Things and Where They Live</option>
-<option value="sci-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Earth, Sky and Weather</option>
 <option value="b26-pushes-pulls.html">Pushes and Pulls</option>
 <option value="b27-sun-moon-sky.html">Sun, Moon and Sky</option>
 <option value="b28-living-things-need.html">What Living Things Need</option>
@@ -626,12 +593,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="b31-materials-change.html">Materials and How They Change</option>
 </optgroup>
 <optgroup label="Science · Grades 3–5">
-<option value="science-course.html">Science · Course contents</option>
-<option value="sci-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Forces, Motion and Energy</option>
-<option value="sci-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Matter and Waves</option>
-<option value="sci-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Life: Cycles, Traits and Survival</option>
-<option value="sci-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Ecosystems and the Flow of Energy</option>
-<option value="sci-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Earth, Weather and Space</option>
 <option value="b18-forces-motion.html">Forces and Motion</option>
 <option value="b19-life-cycles-traits.html">Life Cycles and Traits</option>
 <option value="b20-weather-climate.html">Weather and Climate</option>
@@ -642,14 +603,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="b25-earth-in-space.html">Earth in Space</option>
 </optgroup>
 <optgroup label="Science · Grades 6–8">
-<option value="science-course.html">Science · Course contents</option>
-<option value="sci-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Matter and Its Interactions</option>
-<option value="sci-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Forces, Motion and Energy</option>
-<option value="sci-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Waves and Information</option>
-<option value="sci-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Cells, Bodies and Reproduction</option>
-<option value="sci-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Ecosystems and Heredity</option>
-<option value="sci-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Earth and Space Systems</option>
-<option value="sci-u28.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 28 · Sound, Rhythm and Recorded Music</option>
 <option value="b1-living-things.html">Science 1 · Living Things in the Biosphere</option>
 <option value="b2-cell-system.html">Science 2 · The Cell System</option>
 <option value="b3-body-systems.html">Science 3 · Human Body Systems</option>
@@ -663,13 +616,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="b17-space-systems.html">Space Systems</option>
 </optgroup>
 <optgroup label="Science · Grades 9–10">
-<option value="science-course.html">Science · Course contents</option>
-<option value="sci-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Biology: Cells and Energy</option>
-<option value="sci-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Biology: Genetics and Inheritance</option>
-<option value="sci-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Biology: Ecosystems and Human Impact</option>
-<option value="sci-u19.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 19 · Physical Science: Matter and Reactions</option>
-<option value="sci-u20.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 20 · Physical Science: Forces, Energy and Waves</option>
-<option value="sci-u21.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 21 · Earth and Space</option>
 <option value="b32-cells-energy.html">Biology: Cells and Energy</option>
 <option value="b34-ecosystems-human-impact.html">Biology: Ecosystems and Human Impact</option>
 <option value="b35-matter-reactions.html">Physical Science: Matter and Reactions</option>
@@ -677,13 +623,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="b37-earth-space-hs.html">Earth and Space</option>
 </optgroup>
 <optgroup label="Science · Grades 11–12">
-<option value="science-course.html">Science · Course contents</option>
-<option value="sci-u22.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 22 · Chemistry: Atoms, Bonding and Reactions</option>
-<option value="sci-u23.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 23 · Chemistry: Stoichiometry, Solutions and Energy</option>
-<option value="sci-u24.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 24 · Physics: Motion and Forces</option>
-<option value="sci-u25.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 25 · Physics: Energy, Waves and Electricity</option>
-<option value="sci-u26.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 26 · Environmental Science</option>
-<option value="sci-u27.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 27 · Capstone: Argue From Evidence</option>
 <option value="b38-chem-atoms-bonding.html">Chemistry: Atoms, Bonding, Reactions</option>
 <option value="b39-chem-stoich-solutions.html">Chemistry: Stoichiometry and Solutions</option>
 <option value="b40-physics-motion-forces.html">Physics: Motion and Forces</option>
@@ -692,52 +631,24 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="b43-capstone-evidence.html">Capstone: Argue From Evidence</option>
 </optgroup>
 <optgroup label="Economics · Grades K–2">
-<option value="economics-course.html">Economics · Course contents</option>
-<option value="eco-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Wants, Needs and Choices</option>
-<option value="eco-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Money, Saving and Spending</option>
-<option value="eco-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Workers, Makers and Markets</option>
 </optgroup>
 <optgroup label="Economics · Grades 3–5">
-<option value="economics-course.html">Economics · Course contents</option>
-<option value="eco-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Scarcity and the Choices People Make</option>
-<option value="eco-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Markets, Prices and Money</option>
-<option value="eco-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Trade, Government and the Community</option>
 </optgroup>
 <optgroup label="Economics · Grades 6–8">
-<option value="economics-course.html">Economics · Course contents</option>
-<option value="eco-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · The Economic Way of Thinking</option>
-<option value="eco-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Markets in Action</option>
-<option value="eco-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Personal Finance</option>
-<option value="eco-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The Nation and the World</option>
 </optgroup>
 <optgroup label="Economics · Grades 9–10">
-<option value="economics-course.html">Economics · Course contents</option>
-<option value="eco-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Scarcity, Choice and Opportunity Cost</option>
-<option value="eco-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Supply, Demand and the Market</option>
-<option value="eco-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Prices, Controls and Market Failure</option>
-<option value="eco-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Competition, Firms and Market Structure</option>
 <option value="ec1-scarcity-and-choice.html">Scarcity, Choice and Opportunity Cost</option>
 <option value="ec2-supply-and-demand.html">Supply, Demand and the Market</option>
 <option value="ec3-prices-and-market-failure.html">Prices, Controls and Market Failure</option>
 <option value="ec4-competition-and-firms.html">Competition, Firms and Market Structure</option>
 </optgroup>
 <optgroup label="Economics · Grades 11–12">
-<option value="economics-course.html">Economics · Course contents</option>
-<option value="eco-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Measuring the Economy</option>
-<option value="eco-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · The Business Cycle and Fiscal Policy</option>
-<option value="eco-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Money, Banking and the Federal Reserve</option>
-<option value="eco-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Trade, Taxes and the World Economy</option>
 <option value="ec5-measuring-the-economy.html">Measuring the Economy</option>
 <option value="ec6-business-cycle-and-fiscal.html">The Business Cycle and Fiscal Policy</option>
 <option value="ec7-money-banking-and-the-fed.html">Money, Banking and the Federal Reserve</option>
 <option value="ec8-trade-taxes-and-the-world.html">Trade, Taxes and the World Economy</option>
 </optgroup>
 <optgroup label="English · Grades K–2">
-<option value="english-course.html">English · Course contents</option>
-<option value="ela-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Sounds and Letters</option>
-<option value="ela-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Words and Sentences</option>
-<option value="ela-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Stories and True Books</option>
-<option value="ela-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Writing and Telling</option>
 <option value="e1-sounds-and-letters.html">Sounds and Letters</option>
 <option value="e2-sight-words.html">Words You Know by Sight</option>
 <option value="e3-a-whole-thought.html">A Sentence Is a Whole Thought</option>
@@ -746,12 +657,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="e6-true-books-story-books.html">True Books and Story Books</option>
 </optgroup>
 <optgroup label="English · Grades 3–5">
-<option value="english-course.html">English · Course contents</option>
-<option value="ela-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Word Power</option>
-<option value="ela-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Reading Stories</option>
-<option value="ela-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Reading to Learn</option>
-<option value="ela-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Writing</option>
-<option value="ela-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Grammar, Speaking and Listening</option>
 <option value="e7-word-parts.html">Word Parts: Prefixes, Suffixes, Roots</option>
 <option value="e8-context-clues.html">Context Clues</option>
 <option value="e9-main-idea.html">Main Idea and Details</option>
@@ -760,22 +665,10 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="e12-the-paragraph.html">The Paragraph: a Claim and Reasons</option>
 </optgroup>
 <optgroup label="English · Grades 6–8">
-<option value="english-course.html">English · Course contents</option>
-<option value="ela-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The Novel</option>
-<option value="ela-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Nonfiction and Argument</option>
-<option value="ela-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Words: Stems and Meaning</option>
-<option value="ela-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Grammar and Style</option>
-<option value="ela-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Writing Across Forms</option>
 <option value="n1-the-outsiders.html">The Outsiders (novel study)</option>
 <option value="b11-grammar.html">Grammar · 16 Modules</option>
 </optgroup>
 <optgroup label="English · Grades 9–10">
-<option value="english-course.html">English · Course contents</option>
-<option value="ela-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Literature: Close Reading</option>
-<option value="ela-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · The Language of Persuasion</option>
-<option value="ela-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Words and Structure</option>
-<option value="ela-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Grammar for Writers</option>
-<option value="ela-u19.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 19 · Research and Writing</option>
 <option value="e13-clues-and-word-parts.html">Context Clues and Word Parts</option>
 <option value="e14-figurative-language.html">Figurative Language</option>
 <option value="e15-tone-and-voice.html">Tone and Voice</option>
@@ -784,12 +677,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="e18-clauses-parallel-usage.html">Clauses, Parallel Structure and Usage</option>
 </optgroup>
 <optgroup label="English · Grades 11–12">
-<option value="english-course.html">English · Course contents</option>
-<option value="ela-u20.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 20 · Literary Devices and American Voices</option>
-<option value="ela-u21.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 21 · Diction, Syntax and Style</option>
-<option value="ela-u22.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 22 · Reasoning and Argument</option>
-<option value="ela-u23.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 23 · Advanced Grammar and Usage</option>
-<option value="ela-u24.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 24 · Capstone: Research, Cite, Defend</option>
 <option value="e19-literary-devices.html">Literary Devices</option>
 <option value="e20-diction-and-syntax.html">Diction and Syntax</option>
 <option value="e21-reasoning-and-fallacies.html">Reasoning and Fallacies</option>
@@ -798,144 +685,72 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="e24-capstone.html">Capstone — Research, Cite, Defend</option>
 </optgroup>
 <optgroup label="Spanish · Grades K–2">
-<option value="spanish-course.html">Spanish · Course contents</option>
-<option value="spa-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Sounds of Spanish</option>
-<option value="spa-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Colors and Numbers</option>
-<option value="spa-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · El and La: Naming Things</option>
-<option value="spa-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · One and Many, Big and Little</option>
 <option value="sp13-five-vowels.html">Five Vowels That Never Change</option>
 <option value="sp14-colors-numbers.html">Colors and Counting to Twenty</option>
 <option value="sp15-el-and-la.html">El and La — Naming What Is Here</option>
 <option value="sp16-one-and-many.html">One and Many, Big and Little</option>
 </optgroup>
 <optgroup label="Spanish · Grades 3–5">
-<option value="spanish-course.html">Spanish · Course contents</option>
-<option value="spa-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · A Whole Thought in Spanish</option>
-<option value="spa-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Soy and Estoy</option>
-<option value="spa-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Who, Where, When, Why</option>
-<option value="spa-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · First, Then, Last: Telling a Day</option>
 <option value="sp17-whole-thought.html">A Whole Thought in Spanish</option>
 <option value="sp18-soy-estoy.html">Soy and Estoy — Who I Am, How I Am</option>
 <option value="sp19-who-where-when.html">Who, Where, When, Why</option>
 <option value="sp20-first-then-last.html">First, Then, Last — Telling a Day</option>
 </optgroup>
 <optgroup label="Spanish · Grades 6–8">
-<option value="spanish-course.html">Spanish · Course contents</option>
-<option value="spa-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Greetings and Introductions</option>
-<option value="spa-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Numbers, Time and Dates</option>
-<option value="spa-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · The Classroom: Nouns and Articles</option>
-<option value="spa-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Ser, Estar and Describing People</option>
 <option value="sp1-greetings.html">Greetings and Introductions</option>
 <option value="sp2-numbers-time.html">Numbers, Time and Dates</option>
 <option value="sp3-classroom-nouns.html">The Classroom — Nouns and Articles</option>
 <option value="sp4-ser-estar.html">Ser, Estar and Describing People</option>
 </optgroup>
 <optgroup label="Spanish · Grades 9–10">
-<option value="spanish-course.html">Spanish · Course contents</option>
-<option value="spa-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · The Present Tense</option>
-<option value="spa-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Tener, Gustar and Stem Changes</option>
-<option value="spa-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · The Preterite: What Happened</option>
-<option value="spa-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · The Imperfect and Telling a Story</option>
 <option value="sp5-present-tense.html">The Present Tense</option>
 <option value="sp6-tener-gustar.html">Tener, Gustar and Stem Changes</option>
 <option value="sp7-preterite.html">The Preterite</option>
 <option value="sp8-imperfect.html">The Imperfect and Telling a Story</option>
 </optgroup>
 <optgroup label="Spanish · Grades 11–12">
-<option value="spanish-course.html">Spanish · Course contents</option>
-<option value="spa-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Pronouns, Reflexives and Commands</option>
-<option value="spa-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · The Subjunctive</option>
-<option value="spa-u19.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 19 · The Spanish-Speaking World and Register</option>
-<option value="spa-u20.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 20 · Capstone: Present and Defend</option>
 <option value="sp9-pronouns-commands.html">Pronouns, Reflexives and Commands</option>
 <option value="sp10-subjunctive.html">The Subjunctive</option>
 <option value="sp11-world-register.html">The Spanish-Speaking World and Register</option>
 <option value="sp12-capstone.html">Capstone — Present and Defend</option>
 </optgroup>
 <optgroup label="Family &amp; Consumer Sciences · Grades K–2">
-<option value="facs-course.html">FACS · Course contents</option>
-<option value="fcs-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Clean Hands</option>
-<option value="fcs-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Hot, Cold and Sharp</option>
-<option value="fcs-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Everyday Food and Sometimes Food</option>
-<option value="fcs-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · A Job Done to the End</option>
 <option value="fc13-clean-hands.html">Clean Hands</option>
 <option value="fc14-hot-cold-sharp.html">Hot, Cold and Sharp</option>
 <option value="fc15-everyday-sometimes.html">Everyday Food and Sometimes Food</option>
 <option value="fc16-job-to-the-end.html">A Job Done to the End</option>
 </optgroup>
 <optgroup label="Family &amp; Consumer Sciences · Grades 3–5">
-<option value="facs-course.html">FACS · Course contents</option>
-<option value="fcs-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Measure It Right</option>
-<option value="fcs-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · The Needle and the Button</option>
-<option value="fcs-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Money and Choices</option>
-<option value="fcs-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Plan It, Cook It, Clean It Up</option>
 <option value="fc17-measure-it-right.html">Measure It Right</option>
 <option value="fc18-needle-and-button.html">The Needle and the Button</option>
 <option value="fc19-money-and-choices.html">Money and Choices</option>
 <option value="fc20-plan-cook-clean.html">Plan It, Cook It, Clean It Up</option>
 </optgroup>
 <optgroup label="Family &amp; Consumer Sciences · Grades 6–8">
-<option value="facs-course.html">FACS · Course contents</option>
-<option value="fcs-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Kitchen Safety and Sanitation</option>
-<option value="fcs-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Knife Skills</option>
-<option value="fcs-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Measuring and Reading a Recipe</option>
-<option value="fcs-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Hand Sewing</option>
 <option value="fc1-kitchen-safety.html">Kitchen Safety and Sanitation</option>
 <option value="fc2-knife-skills.html">Knife Skills</option>
 <option value="fc3-measuring-recipes.html">Measuring and Reading a Recipe</option>
 <option value="fc4-hand-sewing.html">Hand Sewing</option>
 </optgroup>
 <optgroup label="Family &amp; Consumer Sciences · Grades 9–10">
-<option value="facs-course.html">FACS · Course contents</option>
-<option value="fcs-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · The Sewing Machine</option>
-<option value="fcs-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Fabric, Fibers and Patterns</option>
-<option value="fcs-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Cooking Methods and Heat</option>
-<option value="fcs-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Nutrition and Meal Planning</option>
 <option value="fc5-sewing-machine.html">The Sewing Machine</option>
 <option value="fc6-fabric-patterns.html">Fabric, Fibers and Patterns</option>
 <option value="fc7-cooking-methods.html">Cooking Methods and Heat</option>
 <option value="fc8-nutrition.html">Nutrition and Meal Planning</option>
 </optgroup>
 <optgroup label="Family &amp; Consumer Sciences · Grades 11–12">
-<option value="facs-course.html">FACS · Course contents</option>
-<option value="fcs-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Food Science: What Happens When You Cook</option>
-<option value="fcs-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Child Development and Care</option>
-<option value="fcs-u19.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 19 · Independent Living and Money</option>
-<option value="fcs-u20.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 20 · Capstone: Plan, Cost, Produce</option>
 <option value="fc9-food-science.html">Food Science</option>
 <option value="fc10-child-development.html">Child Development and Care</option>
 <option value="fc11-independent-living.html">Independent Living and Money</option>
 <option value="fc12-capstone.html">Capstone — Plan, Cost, Produce</option>
 </optgroup>
 <optgroup label="World Religions · Grades K–2">
-<option value="religions-course.html">World Religions · Course contents</option>
-<option value="rel-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Families and Their Special Days</option>
-<option value="rel-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Stories People Keep</option>
-<option value="rel-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Being Kind, Being Fair</option>
 </optgroup>
 <optgroup label="World Religions · Grades 3–5">
-<option value="religions-course.html">World Religions · Course contents</option>
-<option value="rel-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · What Is a Religion?</option>
-<option value="rel-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Judaism, Christianity and Islam</option>
-<option value="rel-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Traditions of India and East Asia</option>
-<option value="rel-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Religion in Our Community</option>
 </optgroup>
 <optgroup label="World Religions · Grades 6–8">
-<option value="religions-course.html">World Religions · Course contents</option>
-<option value="rel-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Studying Religion Like a Historian</option>
-<option value="rel-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Judaism and Christianity in History</option>
-<option value="rel-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Islam in History</option>
-<option value="rel-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · South and East Asian Traditions</option>
-<option value="rel-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Traditions Without One Book, and Religion Today</option>
 </optgroup>
 <optgroup label="World Religions · Grades 9–10">
-<option value="religions-course.html">World Religions · Course contents</option>
-<option value="rel-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · How to Read a Sacred Text</option>
-<option value="rel-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · The Biblical Lens I: The Hebrew Bible</option>
-<option value="rel-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · The Biblical Lens II: The New Testament</option>
-<option value="rel-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Judaism: Torah, Talmud and a People</option>
-<option value="rel-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Islam: The Qur'an and the Five Pillars</option>
-<option value="rel-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Hinduism: Dharma, Karma and the Gita</option>
 <option value="r1-reading-sacred-texts.html">How to Read a Sacred Text</option>
 <option value="r2-hebrew-bible.html">The Hebrew Bible</option>
 <option value="r3-new-testament.html">The New Testament</option>
@@ -944,13 +759,6 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="r6-hinduism.html">Hinduism</option>
 </optgroup>
 <optgroup label="World Religions · Grades 11–12">
-<option value="religions-course.html">World Religions · Course contents</option>
-<option value="rel-u19.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 19 · Buddhism: The Four Noble Truths</option>
-<option value="rel-u20.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 20 · Confucianism and Daoism</option>
-<option value="rel-u21.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 21 · Sikhism, Jainism, and the Traditions of Africa and the Americas</option>
-<option value="rel-u22.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 22 · Religion and the World</option>
-<option value="rel-u23.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 23 · One Question, Many Lenses</option>
-<option value="rel-u24.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 24 · Capstone: The Sources Speak</option>
 <option value="r7-buddhism.html">Buddhism</option>
 <option value="r8-confucianism-daoism.html">Confucianism and Daoism</option>
 <option value="r9-sikhism-jainism-africa-americas.html">Sikhism, Jainism, Africa and the Americas</option>
@@ -959,464 +767,174 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
 <option value="r12-capstone.html">Capstone</option>
 </optgroup>
 <optgroup label="The Bible · Grades K–2">
-<option value="bible-course.html">The Bible · Course contents</option>
-<option value="bib-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Beginnings</option>
-<option value="bib-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Abraham's Family</option>
-<option value="bib-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Moses and the Way Out</option>
-<option value="bib-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Kings, Prophets and a Teacher</option>
 </optgroup>
 <optgroup label="The Bible · Grades 3–5">
-<option value="bible-course.html">The Bible · Course contents</option>
-<option value="bib-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · What the Bible Is</option>
-<option value="bib-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · The Land, the Judges and the Kings</option>
-<option value="bib-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Prophets, Exile and Return</option>
-<option value="bib-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · The New Testament Story</option>
 </optgroup>
 <optgroup label="The Bible · Grades 6–8">
-<option value="bible-course.html">The Bible · Course contents</option>
-<option value="bib-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Genres and How to Read Them</option>
-<option value="bib-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The Pentateuch as Literature and History</option>
-<option value="bib-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · The History Books and the Ancient Near East</option>
-<option value="bib-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Poetry and Wisdom</option>
-<option value="bib-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · The New Testament in Its World</option>
 </optgroup>
 <optgroup label="The Bible · Grades 9–10">
-<option value="bible-course.html">The Bible · Course contents</option>
-<option value="bib-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Close Reading the Torah</option>
-<option value="bib-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Prophets and Poets Close Up</option>
-<option value="bib-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Reading the Gospels Closely</option>
 </optgroup>
 <optgroup label="The Bible · Grades 11–12">
-<option value="bible-course.html">The Bible · Course contents</option>
-<option value="bib-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Paul, Interpretation and the Making of the Canon</option>
-<option value="bib-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · The Bible in Culture and Capstone</option>
 </optgroup>
 <optgroup label="The Hebrew Bible · Grades K–2">
-<option value="hebrew-bible-course.html">The Hebrew Bible · Course contents</option>
-<option value="heb-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · In the Beginning</option>
-<option value="heb-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Abraham, Sarah and Their Family</option>
-<option value="heb-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Moses and the Torah</option>
 </optgroup>
 <optgroup label="The Hebrew Bible · Grades 3–5">
-<option value="hebrew-bible-course.html">The Hebrew Bible · Course contents</option>
-<option value="heb-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · What the Tanakh Is</option>
-<option value="heb-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Into the Land</option>
-<option value="heb-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Kings and Prophets</option>
-<option value="heb-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Songs, Sayings and Scrolls</option>
 </optgroup>
 <optgroup label="The Hebrew Bible · Grades 6–8">
-<option value="hebrew-bible-course.html">The Hebrew Bible · Course contents</option>
-<option value="heb-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · The Shape of the Tanakh</option>
-<option value="heb-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Torah: Genesis and Exodus</option>
-<option value="heb-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Torah: Leviticus to Deuteronomy, and the Former Prophets</option>
-<option value="heb-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · The Latter Prophets and the Writings</option>
 </optgroup>
 <optgroup label="The Hebrew Bible · Grades 9–10">
-<option value="hebrew-bible-course.html">The Hebrew Bible · Course contents</option>
-<option value="heb-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Close Reading Genesis</option>
-<option value="heb-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Law, Covenant and the Prophetic Voice</option>
-<option value="heb-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Poetry, Wisdom and the Scroll of Esther</option>
 </optgroup>
 <optgroup label="The Hebrew Bible · Grades 11–12">
-<option value="hebrew-bible-course.html">The Hebrew Bible · Course contents</option>
-<option value="heb-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Text, Transmission and Translation</option>
-<option value="heb-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Interpretation Across the Centuries</option>
-<option value="heb-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · The Tanakh in Jewish Life and Capstone</option>
 </optgroup>
 <optgroup label="The Qur’an · Grades K–2">
-<option value="quran-course.html">The Qur’an · Course contents</option>
-<option value="qur-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · A Book Called the Qur'an</option>
-<option value="qur-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Muhammad and the First Words</option>
-<option value="qur-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Words Muslims Say Every Day</option>
 </optgroup>
 <optgroup label="The Qur’an · Grades 3–5">
-<option value="quran-course.html">The Qur’an · Course contents</option>
-<option value="qur-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · The Shape of the Qur'an</option>
-<option value="qur-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · The Life of the Prophet as Context</option>
-<option value="qur-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Prophets in the Qur'an</option>
-<option value="qur-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · What the Qur'an Teaches</option>
 </optgroup>
 <optgroup label="The Qur’an · Grades 6–8">
-<option value="quran-course.html">The Qur’an · Course contents</option>
-<option value="qur-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Structure, Style and Recitation</option>
-<option value="qur-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Seerah: Mecca, Medina and the Occasions of Revelation</option>
-<option value="qur-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Major Themes</option>
-<option value="qur-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Reading with the Tradition</option>
 </optgroup>
 <optgroup label="The Qur’an · Grades 9–10">
-<option value="quran-course.html">The Qur’an · Course contents</option>
-<option value="qur-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Close Reading Meccan Surahs</option>
-<option value="qur-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Close Reading Medinan Surahs</option>
-<option value="qur-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · The Qur'an and the Bible</option>
 </optgroup>
 <optgroup label="The Qur’an · Grades 11–12">
-<option value="quran-course.html">The Qur’an · Course contents</option>
-<option value="qur-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Interpretation: Classical and Modern</option>
-<option value="qur-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Law, Ethics and Society</option>
-<option value="qur-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Recitation as Art, and Capstone</option>
 </optgroup>
 <optgroup label="The Talmud · Grades K–2">
-<option value="talmud-course.html">The Talmud · Course contents</option>
-<option value="tal-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · A Very Big Book of Questions</option>
-<option value="tal-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Rabbis Who Told Stories</option>
-<option value="tal-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Learning Together</option>
 </optgroup>
 <optgroup label="The Talmud · Grades 3–5">
-<option value="talmud-course.html">The Talmud · Course contents</option>
-<option value="tal-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · From Sinai to the Mishnah</option>
-<option value="tal-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · The Gemara and the Two Talmuds</option>
-<option value="tal-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Famous Stories from the Talmud</option>
-<option value="tal-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Fair and Kind: Talmud in Everyday Life</option>
 </optgroup>
 <optgroup label="The Talmud · Grades 6–8">
-<option value="talmud-course.html">The Talmud · Course contents</option>
-<option value="tal-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · How a Page Is Read</option>
-<option value="tal-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · The Rabbis and Their World</option>
-<option value="tal-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Sugyot in Paraphrase I: Time and Damages</option>
-<option value="tal-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Sugyot in Paraphrase II: Argument and Mercy</option>
 </optgroup>
 <optgroup label="The Talmud · Grades 9–10">
-<option value="talmud-course.html">The Talmud · Course contents</option>
-<option value="tal-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Reading Real Passages: Berakhot and Shabbat</option>
-<option value="tal-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Reading Real Passages: Bava Metzia and Sanhedrin</option>
-<option value="tal-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Law and Story Together</option>
 </optgroup>
 <optgroup label="The Talmud · Grades 11–12">
-<option value="talmud-course.html">The Talmud · Course contents</option>
-<option value="tal-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Talmudic Reasoning and Halakhah</option>
-<option value="tal-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · The Talmud in History</option>
-<option value="tal-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Great Debates and Capstone</option>
 </optgroup>
 <optgroup label="Chinese Classics · Grades K–2">
-<option value="chinese-classics-course.html">Chinese Classics · Course contents</option>
-<option value="chn-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Stories of Confucius</option>
-<option value="chn-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Stories of Laozi and Zhuangzi</option>
-<option value="chn-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Family, Friends and Harmony</option>
 </optgroup>
 <optgroup label="Chinese Classics · Grades 3–5">
-<option value="chinese-classics-course.html">Chinese Classics · Course contents</option>
-<option value="chn-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · What the Classics Are</option>
-<option value="chn-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Key Teachings of Confucius</option>
-<option value="chn-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Key Teachings of the Dao</option>
-<option value="chn-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Festivals and Everyday Life</option>
 </optgroup>
 <optgroup label="Chinese Classics · Grades 6–8">
-<option value="chinese-classics-course.html">Chinese Classics · Course contents</option>
-<option value="chn-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · The Age of Philosophers</option>
-<option value="chn-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · The Confucian Classics</option>
-<option value="chn-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The Daoist Texts</option>
-<option value="chn-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · The Classics Through History</option>
 </optgroup>
 <optgroup label="Chinese Classics · Grades 9–10">
-<option value="chinese-classics-course.html">Chinese Classics · Course contents</option>
-<option value="chn-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Close Reading the Analects</option>
-<option value="chn-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Close Reading the Daodejing</option>
-<option value="chn-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Mencius and Zhuangzi Close Up</option>
 </optgroup>
 <optgroup label="Chinese Classics · Grades 11–12">
-<option value="chinese-classics-course.html">Chinese Classics · Course contents</option>
-<option value="chn-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Interpreters Across the Centuries</option>
-<option value="chn-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Comparison and Debate</option>
-<option value="chn-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · The Classics Today, and Capstone</option>
 </optgroup>
 <optgroup label="Hindu Texts · Grades K–2">
-<option value="hindu-texts-course.html">Hindu Texts · Course contents</option>
-<option value="hin-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Rama, Sita and Hanuman</option>
-<option value="hin-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Krishna, Ganesha and the Stories Families Tell</option>
-<option value="hin-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Lights, Colors and Kindness</option>
 </optgroup>
 <optgroup label="Hindu Texts · Grades 3–5">
-<option value="hindu-texts-course.html">Hindu Texts · Course contents</option>
-<option value="hin-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · What the Hindu Texts Are</option>
-<option value="hin-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · The Ramayana</option>
-<option value="hin-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · The Mahabharata and the Gita</option>
-<option value="hin-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Key Teachings and Festivals</option>
 </optgroup>
 <optgroup label="Hindu Texts · Grades 6–8">
-<option value="hindu-texts-course.html">Hindu Texts · Course contents</option>
-<option value="hin-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · The Vedas</option>
-<option value="hin-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · The Upanishads</option>
-<option value="hin-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Epics, Puranas and Poets</option>
-<option value="hin-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Hindu Texts in History</option>
 </optgroup>
 <optgroup label="Hindu Texts · Grades 9–10">
-<option value="hindu-texts-course.html">Hindu Texts · Course contents</option>
-<option value="hin-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Close Reading the Bhagavad Gita</option>
-<option value="hin-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Devotion, Vision and the Upanishads</option>
-<option value="hin-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Hymns and Hard Cases</option>
 </optgroup>
 <optgroup label="Hindu Texts · Grades 11–12">
-<option value="hindu-texts-course.html">Hindu Texts · Course contents</option>
-<option value="hin-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Interpreters Across the Centuries</option>
-<option value="hin-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Comparison and Critique</option>
-<option value="hin-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · The Texts in Life, and Capstone</option>
 </optgroup>
 <optgroup label="Buddhist Texts · Grades K–2">
-<option value="buddhist-texts-course.html">Buddhist Texts · Course contents</option>
-<option value="bud-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · The Prince Who Asked Why</option>
-<option value="bud-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Jataka Tales</option>
-<option value="bud-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Calm and Kindness</option>
 </optgroup>
 <optgroup label="Buddhist Texts · Grades 3–5">
-<option value="buddhist-texts-course.html">Buddhist Texts · Course contents</option>
-<option value="bud-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · What the Buddhist Texts Are</option>
-<option value="bud-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · The Buddha's Life as the Texts Tell It</option>
-<option value="bud-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Key Teachings</option>
-<option value="bud-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Festivals and Communities</option>
 </optgroup>
 <optgroup label="Buddhist Texts · Grades 6–8">
-<option value="buddhist-texts-course.html">Buddhist Texts · Course contents</option>
-<option value="bud-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · From India Across Asia</option>
-<option value="bud-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Genres of the Pali Canon</option>
-<option value="bud-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Mahayana Sutras, Zen and Tibet</option>
-<option value="bud-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Buddhist Texts Come to America</option>
 </optgroup>
 <optgroup label="Buddhist Texts · Grades 9–10">
-<option value="buddhist-texts-course.html">Buddhist Texts · Course contents</option>
-<option value="bud-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Close Reading the Suttas</option>
-<option value="bud-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Close Reading the Dhammapada</option>
-<option value="bud-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Jatakas and Hard Questions</option>
 </optgroup>
 <optgroup label="Buddhist Texts · Grades 11–12">
-<option value="buddhist-texts-course.html">Buddhist Texts · Course contents</option>
-<option value="bud-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Interpreters Across the Centuries</option>
-<option value="bud-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Comparison</option>
-<option value="bud-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · The Texts in Life, and Capstone</option>
 </optgroup>
 <optgroup label="World Cultures · Grades K–2">
-<option value="world-cultures-course.html">World Cultures · Course contents</option>
-<option value="wcs-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Families and Homes Around the World</option>
-<option value="wcs-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Food, Clothes, Words and Holidays</option>
-<option value="wcs-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Rules, Fairness and Leaders</option>
 </optgroup>
 <optgroup label="World Cultures · Grades 3–5">
-<option value="world-cultures-course.html">World Cultures · Course contents</option>
-<option value="wcs-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Continents and Cultures</option>
-<option value="wcs-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Rich and Poor, Then and Now</option>
-<option value="wcs-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · How Countries Are Governed</option>
-<option value="wcs-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Festivals, Arts and Everyday Life</option>
 </optgroup>
 <optgroup label="World Cultures · Grades 6–8">
-<option value="world-cultures-course.html">World Cultures · Course contents</option>
-<option value="wcs-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Social Class in Europe</option>
-<option value="wcs-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Social Order in Asia</option>
-<option value="wcs-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Societies of the Americas</option>
-<option value="wcs-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Left, Right and the Kinds of Government</option>
 </optgroup>
 <optgroup label="World Cultures · Grades 9–10">
-<option value="world-cultures-course.html">World Cultures · Course contents</option>
-<option value="wcs-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · The Political Spectrum in Depth</option>
-<option value="wcs-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · The Extremes: Communism and Fascism</option>
-<option value="wcs-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Class and Culture Today</option>
 </optgroup>
 <optgroup label="World Cultures · Grades 11–12">
-<option value="world-cultures-course.html">World Cultures · Course contents</option>
-<option value="wcs-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Comparing Systems</option>
-<option value="wcs-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Propaganda, Extremism and Civic Life</option>
-<option value="wcs-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · World Cultures Today, and Capstone</option>
 </optgroup>
 <optgroup label="Medicine and Health · Grades K–2">
-<option value="medicine-health-course.html">Medicine and Health · Course contents</option>
-<option value="med-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · My Healthy Body</option>
-<option value="med-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Helpers Who Keep Us Well</option>
-<option value="med-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Healthy Ways Around the World</option>
 </optgroup>
 <optgroup label="Medicine and Health · Grades 3–5">
-<option value="medicine-health-course.html">Medicine and Health · Course contents</option>
-<option value="med-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · How the Body Works</option>
-<option value="med-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Germs, Vaccines and First Aid</option>
-<option value="med-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Medicine East and West</option>
-<option value="med-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Mind and Body</option>
 </optgroup>
 <optgroup label="Medicine and Health · Grades 6–8">
-<option value="medicine-health-course.html">Medicine and Health · Course contents</option>
-<option value="med-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Ancient Medicine</option>
-<option value="med-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · From the Islamic Golden Age to the Renaissance</option>
-<option value="med-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The Germ Revolution</option>
-<option value="med-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Your Body's Defenses and Choices</option>
 </optgroup>
 <optgroup label="Medicine and Health · Grades 9–10">
-<option value="medicine-health-course.html">Medicine and Health · Course contents</option>
-<option value="med-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · How Medicine Knows</option>
-<option value="med-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Traditional Medicine and the Evidence</option>
-<option value="med-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Global Health</option>
 </optgroup>
 <optgroup label="Medicine and Health · Grades 11–12">
-<option value="medicine-health-course.html">Medicine and Health · Course contents</option>
-<option value="med-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Health Systems Around the World</option>
-<option value="med-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Ethics and the Mind</option>
-<option value="med-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · The Future of Medicine, and Capstone</option>
 </optgroup>
 <optgroup label="Sports History · Grades K–2">
-<option value="sports-course.html">Sports History · Course contents</option>
-<option value="spt-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Play Has Kinds</option>
-<option value="spt-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Our Field</option>
-<option value="spt-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Many Games, One Book</option>
 </optgroup>
 <optgroup label="Sports History · Grades 3–5">
-<option value="sports-course.html">Sports History · Course contents</option>
-<option value="spt-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · How a Diamond Got Lines</option>
-<option value="spt-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · An Indoor Winter Game</option>
-<option value="spt-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · School Fields and World Pitches</option>
-<option value="spt-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Time, Water, a Line</option>
 </optgroup>
 <optgroup label="Sports History · Grades 6–8">
-<option value="sports-course.html">Sports History · Course contents</option>
-<option value="spt-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Who Was Written Out</option>
-<option value="spt-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · City Rooms and Civic Nights</option>
-<option value="spt-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Nations and New Rosters</option>
-<option value="spt-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Other Institutions, Same State</option>
 </optgroup>
 <optgroup label="Sports History · Grades 9–10">
-<option value="sports-course.html">Sports History · Course contents</option>
-<option value="spt-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · School, Work, and the Clip</option>
-<option value="spt-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Numbers and Squares</option>
-<option value="spt-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Field as Square</option>
 </optgroup>
 <optgroup label="Sports History · Grades 11–12">
-<option value="sports-course.html">Sports History · Course contents</option>
-<option value="spt-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · What a League Is</option>
-<option value="spt-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Bodies, Data, and the State</option>
-<option value="spt-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Capstone</option>
 </optgroup>
 <optgroup label="The Measured Step · Grades K–2">
-<option value="martial-arts-course.html">The Measured Step · Course contents</option>
-<option value="mar-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · The Circle on the Floor</option>
-<option value="mar-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Jacket and Belt</option>
-<option value="mar-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Fair Start</option>
 </optgroup>
 <optgroup label="The Measured Step · Grades 3–5">
-<option value="martial-arts-course.html">The Measured Step · Course contents</option>
-<option value="mar-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Wrestling Older Than the League</option>
-<option value="mar-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · A School with a Rulebook</option>
-<option value="mar-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Okinawa and Korea</option>
-<option value="mar-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Circle and Ring</option>
 </optgroup>
 <optgroup label="The Measured Step · Grades 6–8">
-<option value="martial-arts-course.html">The Measured Step · Course contents</option>
-<option value="mar-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · China Is Not One Kung Fu</option>
-<option value="mar-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Southeast Asia and Travel</option>
-<option value="mar-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Who May Stand on the Mat</option>
-<option value="mar-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Illinois Storefronts</option>
 </optgroup>
 <optgroup label="The Measured Step · Grades 9–10">
-<option value="martial-arts-course.html">The Measured Step · Course contents</option>
-<option value="mar-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Who Hangs the Sign</option>
-<option value="mar-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Film and the New League</option>
-<option value="mar-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · What PE Flattens</option>
 </optgroup>
 <optgroup label="The Measured Step · Grades 11–12">
-<option value="martial-arts-course.html">The Measured Step · Course contents</option>
-<option value="mar-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Ownership</option>
-<option value="mar-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Compare Without Ranking</option>
-<option value="mar-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Object and Plan</option>
 </optgroup>
 <optgroup label="The Unseen Realm · Grades K–2">
-<option value="unseen-realm-course.html">The Unseen Realm · Course contents</option>
-<option value="unr-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · God's Family in Heaven</option>
-<option value="unr-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Big Choices Go Wrong</option>
-<option value="unr-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Everyone Invited Home</option>
 </optgroup>
 <optgroup label="The Unseen Realm · Grades 3–5">
-<option value="unseen-realm-course.html">The Unseen Realm · Course contents</option>
-<option value="unr-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Old Books and God's Council</option>
-<option value="unr-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Three Rebellions</option>
-<option value="unr-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Babel and the Nations</option>
-<option value="unr-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Angels and the Angel of the LORD</option>
 </optgroup>
 <optgroup label="The Unseen Realm · Grades 6–8">
-<option value="unseen-realm-course.html">The Unseen Realm · Course contents</option>
-<option value="unr-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · Enoch and the Watchers</option>
-<option value="unr-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Giants in the Land</option>
-<option value="unr-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · The Gods of the Nations</option>
-<option value="unr-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · The Satan, Demons and Dark Powers</option>
 </optgroup>
 <optgroup label="The Unseen Realm · Grades 9–10">
-<option value="unseen-realm-course.html">The Unseen Realm · Course contents</option>
-<option value="unr-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Reversing Hermon: The Forgotten Mission</option>
-<option value="unr-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Enoch in the New Testament</option>
-<option value="unr-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Angels Up Close</option>
 </optgroup>
 <optgroup label="The Unseen Realm · Grades 11–12">
-<option value="unseen-realm-course.html">The Unseen Realm · Course contents</option>
-<option value="unr-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · The Primary Documents and the Scholars</option>
-<option value="unr-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Destiny: God's Family and the Nations Restored</option>
-<option value="unr-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · How the Story Was Received, and Capstone</option>
 </optgroup>
 <optgroup label="Secret Societies · Grades K–2">
-<option value="secret-societies-course.html">Secret Societies · Course contents</option>
-<option value="sec-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · Clubs, Secrets and Staying Safe</option>
-<option value="sec-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Signs, Symbols and Secret Codes</option>
-<option value="sec-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Builders and Helpers</option>
 </optgroup>
 <optgroup label="Secret Societies · Grades 3–5">
-<option value="secret-societies-course.html">Secret Societies · Course contents</option>
-<option value="sec-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · Mystery Rites of the Ancient World</option>
-<option value="sec-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · The Knights Templar</option>
-<option value="sec-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · Lodges and Orders in America</option>
-<option value="sec-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Codebreakers</option>
 </optgroup>
 <optgroup label="Secret Societies · Grades 6–8">
-<option value="secret-societies-course.html">Secret Societies · Course contents</option>
-<option value="sec-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · From Stonemasons to Freemasons</option>
-<option value="sec-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Orders Around the World</option>
-<option value="sec-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · America Fears the Secret Societies</option>
-<option value="sec-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · The Black Hand and the Chicago Outfit</option>
 </optgroup>
 <optgroup label="Secret Societies · Grades 9–10">
-<option value="secret-societies-course.html">Secret Societies · Course contents</option>
-<option value="sec-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · The Real Illuminati and the Legend After</option>
-<option value="sec-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · The Klan and the People Who Fought It</option>
-<option value="sec-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · The Mafia on Trial</option>
 </optgroup>
 <optgroup label="Secret Societies · Grades 11–12">
-<option value="secret-societies-course.html">Secret Societies · Course contents</option>
-<option value="sec-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Forgeries and Fakes</option>
-<option value="sec-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Real Government Secrets</option>
-<option value="sec-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Bill Cooper and the Conspiracy Age, and Capstone</option>
 </optgroup>
 <optgroup label="Skateboarding · Grades K–2">
-<option value="skateboarding-course.html">Skateboarding · Course contents</option>
-<option value="skt-u1.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 1 · A Board With Wheels</option>
-<option value="skt-u2.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 2 · Safe and Steady</option>
-<option value="skt-u3.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 3 · Push, Roll, Stop</option>
 </optgroup>
 <optgroup label="Skateboarding · Grades 3–5">
-<option value="skateboarding-course.html">Skateboarding · Course contents</option>
-<option value="skt-u4.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 4 · From Clay Wheels to Urethane</option>
-<option value="skt-u5.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 5 · Forces on Four Wheels</option>
-<option value="skt-u6.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 6 · First Tricks</option>
 </optgroup>
 <optgroup label="Skateboarding · Grades 6–8">
-<option value="skateboarding-course.html">Skateboarding · Course contents</option>
-<option value="skt-u7.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 7 · Pools, Parks and the Ollie</option>
-<option value="skt-u8.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 8 · The Physics of the Ollie</option>
-<option value="skt-u9.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 9 · Ollies and Flip Tricks</option>
 </optgroup>
 <optgroup label="Skateboarding · Grades 9–10">
-<option value="skateboarding-course.html">Skateboarding · Course contents</option>
-<option value="skt-u10.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 10 · Street, Video and the World Stage</option>
-<option value="skt-u11.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 11 · Grinds and Slides</option>
-<option value="skt-u12.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 12 · Balance, Turning and Spin</option>
 </optgroup>
 <optgroup label="Skateboarding · Grades 11–12">
-<option value="skateboarding-course.html">Skateboarding · Course contents</option>
-<option value="skt-u13.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 13 · Skateboarding, the City and the World</option>
-<option value="skt-u14.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 14 · Engineering the Board and the Ramp</option>
-<option value="skt-u15.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 15 · Advanced Tricks and How Skill Is Built</option>
 </optgroup>
 <optgroup label="Skateboarding · Adult">
-<option value="skateboarding-course.html">Skateboarding · Course contents</option>
-<option value="skt-u16.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 16 · Culture, Art and Who Skates</option>
-<option value="skt-u17.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 17 · Starting or Returning as an Adult</option>
-<option value="skt-u18.html">&nbsp;&nbsp;&nbsp;&nbsp;Unit 18 · Capstone: Science and Community</option>
 </optgroup>
 </select></label></div>
 <nav class="rail no-print" aria-label="Units"><div class="in"><span class="k"><span data-en="Unit" data-es="Unidad">Unit</span></span><a href="mth-u1.html" title="Counting and Numbers">1</a><a href="mth-u2.html" title="Adding and Subtracting">2</a><a href="mth-u3.html" aria-current="page" title="Place Value to 1,000">3</a><a href="mth-u4.html" title="Measuring, Time and Money">4</a><a href="mth-u5.html" title="Shapes and Equal Shares">5</a><span class="sp"></span><button type="button" class="drawerbtn" id="drawerBtn" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="3.5" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="3.5" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg><span data-en="Contents" data-es="Contenido">Contents</span></button></div></nav>
 
 <section class="spread" aria-labelledby="ut">
-  <div class="scene" aria-hidden="true" data-aog-render="mth-u3" data-aog-style="pencil"><picture style="display:block;width:100%;height:100%"><source type="image/webp" srcset="img/banners/mth-u3-pencil-900.webp 900w, img/banners/mth-u3-pencil-1600.webp 1600w" sizes="(max-width: 720px) 860px, min(100vw, 1200px)"><img src="img/banners/mth-u3-pencil-900.jpg" srcset="img/banners/mth-u3-pencil-900.jpg 900w" sizes="(max-width: 720px) 860px, min(100vw, 1200px)" width="1600" height="560" alt="A pencil drawing of base-ten blocks: a hundreds flat marked in a ten-by-ten grid standing on edge, two tens rods lying in front of it and four small ones cubes" decoding="async" fetchpriority="high" style="display:block;width:100%;height:100%;object-fit:cover;object-position:85%% 45%%"></picture><span class="pencil-veil" aria-hidden="true"></span></div>
-  <div class="credit">Pencil drawing, not a photograph: base-ten blocks: a hundreds flat marked in a ten-by-ten grid standing on edge, two tens rods lying in front of it and four small ones cubes</div>
+  <div class="scene" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawn scene: a lemonade stand at the end of a driveway under a shady tree, with stacks of paper cups in tens and a big glass jar of buttons on the table" focusable="false"><defs><linearGradient id="mb3-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4E9EDD"/><stop offset="0.6" stop-color="#A8D6F2"/><stop offset="1" stop-color="#E6F2F8"/></linearGradient><linearGradient id="mb3-lawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8CC352"/><stop offset="1" stop-color="#4F8A2E"/></linearGradient><linearGradient id="mb3-drive" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9C3B4"/><stop offset="1" stop-color="#8E887A"/></linearGradient><radialGradient id="mb3-leaf" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#7DB94A" stop-opacity="1"/><stop offset="0.7" stop-color="#4E8A2E" stop-opacity="1"/><stop offset="1" stop-color="#2F5E1C" stop-opacity="1"/></radialGradient><linearGradient id="mb3-jar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DDEFF5" stop-opacity="0.55"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.25"/><stop offset="1" stop-color="#B9D5DD" stop-opacity="0.6"/></linearGradient><pattern id="mb3-cloth" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#FFF7D6"/><rect width="14" height="28" fill="#F5D94A"/></pattern><linearGradient id="mb3-lem" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0A0"/><stop offset="1" stop-color="#F2C43C"/></linearGradient><pattern id="mb3-awn" width="44" height="28" patternUnits="userSpaceOnUse"><rect width="44" height="28" fill="#F5D94A"/><rect width="22" height="28" fill="#FFF7D6"/></pattern></defs>
+<rect width="1200" height="420" fill="url(#mb3-sky)"/>
+<circle cx="560" cy="60" r="28" fill="#FFF7CC" opacity=".9"/>
+<g fill="#FFFFFF" opacity=".8"><ellipse cx="820" cy="60" rx="110" ry="12"/><ellipse cx="860" cy="48" rx="50" ry="16"/><ellipse cx="300" cy="90" rx="80" ry="8"/></g>
+<g fill="#C9D9E6"><path d="M300 236 v-70 l70 -46 l70 46 v70z"/><path d="M1000 236 v-60 l50 -36 l50 36 v60z"/></g><g fill="#8AA0B4"><path d="M300 166 l70 -46 l70 46 h-10 l-60 -38 l-60 38z"/><rect x="350" y="184" width="16" height="22"/><rect x="392" y="184" width="16" height="22"/><rect x="1036" y="196" width="14" height="18"/></g>
+<g fill="#6EA84A"><ellipse cx="520" cy="228" rx="70" ry="30"/><ellipse cx="1130" cy="222" rx="90" ry="34"/></g>
+<path d="M0 236 H1200 V420 H0z" fill="url(#mb3-lawn)"/>
+<path d="M560 236 h190 l100 184 H420z" fill="url(#mb3-drive)"/><path d="M560 236 h190" stroke="#8E887A" stroke-width="2"/>
+<path d="M0 236 q120 -30 200 40 q60 60 20 144 H0z" fill="#2E5A1A" opacity=".35"/>
+<rect x="128" y="150" width="34" height="100" fill="#5A3A22"/><path d="M128 250 q-20 -6 -34 -2 h102 q-14 -4 -34 2z" fill="#4A2E18"/>
+<g fill="url(#mb3-leaf)"><circle cx="150" cy="110" r="110"/><circle cx="70" cy="150" r="74"/><circle cx="250" cy="150" r="70"/><circle cx="200" cy="60" r="60"/></g>
+<g fill="#A6D46A" opacity=".5"><circle cx="120" cy="60" r="30"/><circle cx="220" cy="100" r="22"/></g>
+<g fill="#5A3A22"><rect x="628" y="128" width="8" height="108"/><rect x="980" y="128" width="8" height="108"/></g>
+<rect x="620" y="100" width="380" height="28" fill="url(#mb3-awn)"/><path d="M620 128 q11 14 22 0z" fill="#FFF7D6"/><path d="M642 128 q11 14 22 0z" fill="#F5D94A"/><path d="M664 128 q11 14 22 0z" fill="#FFF7D6"/><path d="M686 128 q11 14 22 0z" fill="#F5D94A"/><path d="M708 128 q11 14 22 0z" fill="#FFF7D6"/><path d="M730 128 q11 14 22 0z" fill="#F5D94A"/><path d="M752 128 q11 14 22 0z" fill="#FFF7D6"/><path d="M774 128 q11 14 22 0z" fill="#F5D94A"/><path d="M796 128 q11 14 22 0z" fill="#FFF7D6"/><path d="M818 128 q11 14 22 0z" fill="#F5D94A"/><path d="M840 128 q11 14 22 0z" fill="#FFF7D6"/><path d="M862 128 q11 14 22 0z" fill="#F5D94A"/><path d="M884 128 q11 14 22 0z" fill="#FFF7D6"/><path d="M906 128 q11 14 22 0z" fill="#F5D94A"/><path d="M928 128 q11 14 22 0z" fill="#FFF7D6"/><path d="M950 128 q11 14 22 0z" fill="#F5D94A"/><path d="M972 128 q11 14 22 0z" fill="#FFF7D6"/><path d="M994 128 q11 14 22 0z" fill="#F5D94A"/><path d="M612 96 h392 v8 h-392z" fill="#5A3A22"/>
+<rect x="640" y="236" width="340" height="60" fill="url(#mb3-cloth)"/><rect x="640" y="236" width="340" height="8" fill="#5A3A22" opacity=".25"/><path d="M640 296 h340 l6 10 h-352z" fill="#5A3A22" opacity=".3"/>
+<path d="M664 236 v-56 h26 v56z" fill="#F3F0E6"/><path d="M664 236 v-56 h26 v56" fill="none" stroke="#C9C2B0" stroke-width="1"/><path d="M666 231 h22 M666 226 h22 M666 221 h22 M666 216 h22 M666 211 h22 M666 206 h22 M666 201 h22 M666 196 h22 M666 191 h22" stroke="#C9C2B0" stroke-width="1"/><path d="M700 236 v-56 h26 v56z" fill="#F3F0E6"/><path d="M700 236 v-56 h26 v56" fill="none" stroke="#C9C2B0" stroke-width="1"/><path d="M702 231 h22 M702 226 h22 M702 221 h22 M702 216 h22 M702 211 h22 M702 206 h22 M702 201 h22 M702 196 h22 M702 191 h22" stroke="#C9C2B0" stroke-width="1"/><path d="M736 236 v-56 h26 v56z" fill="#F3F0E6"/><path d="M736 236 v-56 h26 v56" fill="none" stroke="#C9C2B0" stroke-width="1"/><path d="M738 231 h22 M738 226 h22 M738 221 h22 M738 216 h22 M738 211 h22 M738 206 h22 M738 201 h22 M738 196 h22 M738 191 h22" stroke="#C9C2B0" stroke-width="1"/><path d="M772 236 v-56 h26 v56z" fill="#F3F0E6"/><path d="M772 236 v-56 h26 v56" fill="none" stroke="#C9C2B0" stroke-width="1"/><path d="M774 231 h22 M774 226 h22 M774 221 h22 M774 216 h22 M774 211 h22 M774 206 h22 M774 201 h22 M774 196 h22 M774 191 h22" stroke="#C9C2B0" stroke-width="1"/><path d="M808 236 v-26 h26 v26z" fill="#F3F0E6"/><path d="M808 236 v-26 h26 v26" fill="none" stroke="#C9C2B0" stroke-width="1"/><path d="M810 231 h22 M810 226 h22 M810 221 h22" stroke="#C9C2B0" stroke-width="1"/>
+<rect x="852" y="164" width="16" height="10" fill="#F3F0E6"/>
+<path d="M880 236 v-72 q0 -10 10 -10 h60 q10 0 10 10 v72z" fill="#FFFFFF" opacity=".35"/><circle cx="892" cy="232" r="6" fill="#E1573A"/><circle cx="909" cy="221" r="6" fill="#3D6FA6"/><circle cx="926" cy="210" r="6" fill="#F2C43C"/><circle cx="943" cy="199" r="6" fill="#4E8A2E"/><circle cx="900" cy="188" r="6" fill="#F0F0F0"/><circle cx="917" cy="177" r="6" fill="#8B4A9E"/><circle cx="934" cy="232" r="6" fill="#E1573A"/><circle cx="951" cy="221" r="6" fill="#3D6FA6"/><circle cx="908" cy="210" r="6" fill="#F2C43C"/><circle cx="925" cy="199" r="6" fill="#4E8A2E"/><circle cx="942" cy="188" r="6" fill="#F0F0F0"/><circle cx="899" cy="177" r="6" fill="#8B4A9E"/><circle cx="916" cy="232" r="6" fill="#E1573A"/><circle cx="933" cy="221" r="6" fill="#3D6FA6"/><circle cx="950" cy="210" r="6" fill="#F2C43C"/><circle cx="907" cy="199" r="6" fill="#4E8A2E"/><circle cx="924" cy="188" r="6" fill="#F0F0F0"/><circle cx="941" cy="177" r="6" fill="#8B4A9E"/><circle cx="898" cy="232" r="6" fill="#E1573A"/><circle cx="915" cy="221" r="6" fill="#3D6FA6"/><circle cx="932" cy="210" r="6" fill="#F2C43C"/><circle cx="949" cy="199" r="6" fill="#4E8A2E"/><path d="M880 236 v-72 q0 -10 10 -10 h60 q10 0 10 10 v72z" fill="url(#mb3-jar)"/><rect x="884" y="148" width="72" height="10" rx="3" fill="#8E887A"/><path d="M884 168 v66" stroke="#FFFFFF" stroke-width="3" opacity=".5"/>
+<g><path d="M700 172 h50 l-6 64 h-38z" fill="#FFF4B0" opacity=".85"/><path d="M700 172 h50 v6 h-50z" fill="#C9C2B0"/><path d="M750 186 q18 4 12 30" stroke="#C9C2B0" stroke-width="4" fill="none"/><circle cx="716" cy="200" r="9" fill="url(#mb3-lem)"/><circle cx="736" cy="220" r="8" fill="url(#mb3-lem)"/></g>
+<g fill="url(#mb3-lem)"><ellipse cx="830" cy="228" rx="16" ry="12"/><ellipse cx="856" cy="230" rx="14" ry="11"/><ellipse cx="612" cy="212" rx="14" ry="11"/></g>
+<g fill="#F5D94A"><circle cx="658" cy="206" r="14"/></g><circle cx="658" cy="206" r="9" fill="#FFF7D6"/><path d="M658 197 v18 M649 206 h18 M652 200 l12 12 M664 200 l-12 12" stroke="#F2C43C" stroke-width="1"/>
+</svg></div>
+  <div class="credit">Drawn scene: a lemonade stand at the end of a driveway under a shady tree, with stacks of paper cups in tens and a big glass jar of buttons on the table</div>
   <div class="txt">
     <div class="unum"><b>3</b><span data-en="Unit" data-es="Unidad">Unit</span></div>
     <h2 class="ut" id="ut">Place Value to 1,000</h2>
@@ -1459,6 +977,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>Blocks on the Table</h5><p class="sc">Picture 2 flat hundreds on the table. Next to them are 5 rods of ten. Next to the rods are 6 little cubes. Count the hundreds. Count the tens. Count the ones. Say the number the blocks show.</p><p class="prompt">What number do the blocks show? Say how many hundreds, tens and ones.</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>hundred</dt><dd>a group of ten tens, or 100 ones</dd><dt>ten</dt><dd>a group of ten ones</dd><dt>place</dt><dd>the spot a digit sits in, which tells its value</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Picture 2 hundred flats, 5 ten rods, and 6 cubes. What number do the blocks show?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Say the hundreds, then the tens, then the ones.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>256</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> In 582, what does the 5 stand for?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The left digit of a three-digit number is hundreds.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>5 hundreds, or 500</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> How many tens make one hundred?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> A hundred flat is made of ten rods.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>10 tens</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Which number has 4 hundreds, 0 tens, and 9 ones: 49, 409, or 490?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Write a digit for each place, including the empty tens place.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>409</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> What number is 3 hundreds, 4 tens, and 7 ones?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>347</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> In 260, what does the 2 stand for?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>2 hundreds, or 200</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> What number is 7 hundreds, 0 tens, and 5 ones?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>705</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> In 914, what does the 1 stand for?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>1 ten, or 10</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> How many ones are in one hundred?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>100</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> What number is 1 hundred, 8 tens, and 0 ones?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>180</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> In 406, which digit is in the tens place?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>0</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> What number is 9 hundreds, 9 tens, and 9 ones?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>999</p></details></li></ol></div>
     <div class="checks" data-lesson="l5-1">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l5-1-c0" data-a="2"><p class="qq"><span class="qn">1.</span> In 582, what does the 5 stand for?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>5 ones</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>5 tens</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>5 hundreds</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> The 5 is in the hundreds place. It means 5 hundreds, or 500.</div></div><div class="q" data-q="l5-1-c1" data-a="0"><p class="qq"><span class="qn">2.</span> How many tens make one hundred?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>10</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>100</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>5</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Ten rods of ten make one flat hundred. 10 tens = 100.</div></div><div class="q" data-q="l5-1-c2" data-a="1"><p class="qq"><span class="qn">3.</span> Which number has 4 hundreds, 0 tens and 9 ones?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>49</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>409</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>490</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> 4 hundreds is 400. 0 tens is 0. 9 ones is 9. 400 + 0 + 9 = 409.</div></div>
@@ -1479,6 +998,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>Stretch It Out</h5><p class="sc">Rosa has 263 buttons. She puts 2 hundreds in cups. She puts 6 tens in rows. She keeps 3 loose. Write the cups, the rows and the loose buttons as an adding sentence.</p><p class="prompt">What is 263 in expanded form?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>expanded form</dt><dd>a number written as hundreds plus tens plus ones, like 300 + 40 + 7</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Write 347 in expanded form.</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Write the value of the hundreds, then the tens, then the ones.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>300 + 40 + 7</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> What number is 400 + 50 + 1?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Add the hundreds and the tens first, then the ones.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>451</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Write 306 in expanded form.</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The tens digit is 0, so that place adds nothing.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>300 + 6</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Rosa has 263 buttons: 2 hundreds, 6 tens, and 3 ones. Write the expanded form.</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Turn each place into its value.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>200 + 60 + 3</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Write 729 in expanded form.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>700 + 20 + 9</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> What number is 600 + 10 + 5?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>615</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Write 450 in expanded form.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>400 + 50</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> What number is 800 + 7?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>807</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> Write 190 in expanded form.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>100 + 90</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> What number is 200 + 40 + 9?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>249</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> Write 500 in expanded form.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>500</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> What number is 300 + 80?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>380</p></details></li></ol></div>
     <div class="checks" data-lesson="l5-2">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l5-2-c0" data-a="0"><p class="qq"><span class="qn">1.</span> What is 729 in expanded form?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>700 + 20 + 9</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>700 + 2 + 9</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>70 + 20 + 9</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> 7 hundreds is 700. 2 tens is 20. 9 ones is 9. So 700 + 20 + 9.</div></div><div class="q" data-q="l5-2-c1" data-a="1"><p class="qq"><span class="qn">2.</span> What number is 400 + 50 + 1?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>4,051</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>451</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>415</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> 400 + 50 = 450. Then 450 + 1 = 451.</div></div><div class="q" data-q="l5-2-c2" data-a="2"><p class="qq"><span class="qn">3.</span> What is 306 in expanded form?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>300 + 60</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>30 + 6</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>300 + 6</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> 306 has 3 hundreds, 0 tens and 6 ones. So 300 + 6.</div></div>
@@ -1499,6 +1019,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look data"><div class="k"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="15" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg><span data-en="Read the numbers" data-es="Lee los números">Read the numbers</span></div><h5>Numbers in Words</h5><svg class="chart" viewBox="0 0 520 240" role="img" aria-label="Numbers in Words"><line class="ax" x1="44" y1="206.0" x2="512" y2="206.0"/><rect class="bar" x="44.0" y="169.4" width="108.5" height="36.6" rx="3"/><text class="val" x="98.2" y="164.4" text-anchor="middle">206</text><text x="98.2" y="222" text-anchor="middle">two hundred six</text><rect class="bar" x="162.5" y="129.6" width="108.5" height="76.4" rx="3"/><text class="val" x="216.8" y="124.6" text-anchor="middle">430</text><text x="216.8" y="222" text-anchor="middle">four hundred thirty</text><rect class="bar" x="281.0" y="78.9" width="108.5" height="127.1" rx="3"/><text class="val" x="335.2" y="73.9" text-anchor="middle">715</text><text x="335.2" y="222" text-anchor="middle">seven hundred fifteen</text><rect class="bar" x="399.5" y="30.0" width="108.5" height="176.0" rx="3"/><text class="val" x="453.8" y="25.0" text-anchor="middle">990</text><text x="453.8" y="222" text-anchor="middle">nine hundred ninety</text><text x="44" y="236" text-anchor="start" font-size="10">value</text></svg><p class="cite">Number names and the digits that write them</p><p class="prompt">Which number in the table has a 0 in the tens place? Which have a 0 in the ones place?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>digit</dt><dd>one of the symbols 0 to 9 used to write numbers</dd><dt>thousand</dt><dd>ten hundreds, written 1,000</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> How do you write six hundred forty-two?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Six hundred is 600. Forty-two fills the tens and ones.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>642</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> How do you say 803?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Read the hundreds, then the rest. A 0 in the tens place means you do not say a tens word.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>eight hundred three</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> What number comes right after 999?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> 999 is the biggest three-digit number. Add 1.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>1,000</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Which number in this list has a 0 in the tens place: 206, 430, 715, or 990?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The tens digit is the middle digit of a three-digit number.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>206</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Write four hundred thirty in digits.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>430</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> How do you say 512?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>five hundred twelve</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Write nine hundred ninety in digits.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>990</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> How do you say 206?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>two hundred six</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> Write one thousand in digits.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>1,000</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> What number is ten hundreds?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>1,000</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> Write seven hundred fifteen in digits.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>715</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> How do you say 640?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>six hundred forty</p></details></li></ol></div>
     <div class="checks" data-lesson="l5-3">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l5-3-c0" data-a="1"><p class="qq"><span class="qn">1.</span> How do you write six hundred forty-two?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>6,042</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>642</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>6402</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Six hundred is 600. Forty-two is 42. 600 + 42 = 642.</div></div><div class="q" data-q="l5-3-c1" data-a="2"><p class="qq"><span class="qn">2.</span> How do you say 803?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>eighty-three</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>eight hundred thirty</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>eight hundred three</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> The 8 is 800. Then 0 tens and 3 ones. Eight hundred three.</div></div><div class="q" data-q="l5-3-c2" data-a="0"><p class="qq"><span class="qn">3.</span> What number comes right after 999?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>1,000</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>900</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>1,999</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> 999 + 1 = 1,000. Ten hundreds make one thousand.</div></div>
@@ -1519,6 +1040,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>Two Towers</h5><p class="sc">Look at two towers of blocks. Tower A has 5 hundreds and 1 ten. Tower B has 4 hundreds, 9 tens and 9 ones. Tower B looks busy with all those blocks. But count the hundreds. Which tower is really worth more?</p><p class="prompt">Which tower is worth more, and what place did you check to decide?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>compare</dt><dd>to look at two numbers and tell which is bigger, smaller or the same</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Which is bigger, 476 or 481?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The hundreds match. Compare the tens next.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>481</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Which is smaller, 209 or 190?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Compare the hundreds first.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>190</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> To compare 635 and 638, which place decides it?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The hundreds match and the tens match. Keep going right.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>the ones place. 638 is bigger.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Tower A is 510. Tower B is 499. Which is worth more, and which place tells you?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Compare the hundreds before you look at the busy ones.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Tower A, 510, is worth more. The hundreds place tells you.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Which is bigger, 352 or 348?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>352</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Which is smaller, 700 or 699?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>699</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Which is bigger, 180 or 108?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>180</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Compare 250 and 205. Which is bigger?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>250</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> Are 414 and 414 equal, or is one bigger?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>They are equal.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> Which is smaller, 999 or 1,000?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>999</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> Which is bigger, 640 or 604?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>640</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> Which place decides 428 or 421?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>the ones place. 428 is bigger.</p></details></li></ol></div>
     <div class="checks" data-lesson="l5-4">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l5-4-c0" data-a="1"><p class="qq"><span class="qn">1.</span> Which is bigger, 476 or 481?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>476</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>481</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>they are equal</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Both have 4 hundreds. 8 tens is more than 7 tens. 481 is bigger.</div></div><div class="q" data-q="l5-4-c1" data-a="1"><p class="qq"><span class="qn">2.</span> Which is smaller, 209 or 190?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>209</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>190</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>they are equal</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> 209 has 2 hundreds. 190 has only 1 hundred. 190 is smaller.</div></div><div class="q" data-q="l5-4-c2" data-a="2"><p class="qq"><span class="qn">3.</span> To compare 635 and 638, which place do you need to check last?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>hundreds</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>tens</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>ones</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> The hundreds tie at 6. The tens tie at 3. The ones decide it. 8 is more than 5, so 638 is bigger.</div></div>
@@ -1539,6 +1061,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>Feed the Mouth</h5><p class="sc">Kai writes 720 ? 702. He is not sure which sign goes in the middle. Both have 7 hundreds. Look at the tens. 720 has 2 tens. 702 has 0 tens. Which number is bigger? Which way should the mouth open?</p><p class="prompt">Which sign belongs in 720 ? 702: greater than, less than or equal to?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>greater than</dt><dd>bigger than; the sign is &gt;</dd><dt>less than</dt><dd>smaller than; the sign is &lt;</dd><dt>equal to</dt><dd>the same amount; the sign is =</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Which sign goes in 415 ? 451: &gt;, &lt;, or =?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The hundreds match. Compare the tens.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>&lt;</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> What does 890 &gt; 809 mean?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Read the symbol as greater than or less than.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>890 is greater than 809.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Which is true: 300 + 40 = 340, 300 + 40 &gt; 340, or 300 + 40 &lt; 340?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Add the left side, then compare it to 340.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>300 + 40 = 340</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Which sign belongs in 720 ? 702?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The hundreds match. Compare the tens. Open the sign toward the bigger number.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>720 &gt; 702</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Write the sign: 500 ___ 500.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>500 = 500</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Write the sign: 348 ___ 352.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>348 &lt; 352</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Write the sign: 901 ___ 910.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>901 &lt; 910</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Write the sign: 250 ___ 205.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>250 &gt; 205</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> Is 100 + 6 greater than, less than, or equal to 160?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>less than. 106 &lt; 160.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> Write the sign: 777 ___ 778.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>777 &lt; 778</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> Write the sign: 640 ___ 640.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>640 = 640</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> Which number does the mouth open toward in 29 ? 92 if the true sign is &lt; ?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>92. The sentence is 29 &lt; 92.</p></details></li></ol></div>
     <div class="checks" data-lesson="l5-5">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l5-5-c0" data-a="1"><p class="qq"><span class="qn">1.</span> Which sign goes in 415 ? 451?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>&gt;</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>&lt;</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>=</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> The hundreds tie. 1 ten is less than 5 tens. So 415 &lt; 451.</div></div><div class="q" data-q="l5-5-c1" data-a="2"><p class="qq"><span class="qn">2.</span> What does 890 &gt; 809 mean?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>890 is less than 809</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>890 is equal to 809</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>890 is greater than 809</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> The sign &gt; means greater than. 9 tens beats 0 tens, so 890 is greater.</div></div><div class="q" data-q="l5-5-c2" data-a="0"><p class="qq"><span class="qn">3.</span> Which is true?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>300 + 40 = 340</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>300 + 40 &gt; 340</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>300 + 40 &lt; 340</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> 300 + 40 is 340. So 340 = 340. They are equal.</div></div>
@@ -1559,6 +1082,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look data"><div class="k"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="15" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg><span data-en="Read the numbers" data-es="Lee los números">Read the numbers</span></div><h5>Counting Cups of 100</h5><svg class="chart" viewBox="0 0 520 240" role="img" aria-label="Counting Cups of 100"><line class="ax" x1="44" y1="206.0" x2="512" y2="206.0"/><rect class="bar" x="44.0" y="170.8" width="84.8" height="35.2" rx="3"/><text class="val" x="86.4" y="165.8" text-anchor="middle">100</text><text x="86.4" y="222" text-anchor="middle">1 cup</text><rect class="bar" x="138.8" y="135.6" width="84.8" height="70.4" rx="3"/><text class="val" x="181.2" y="130.6" text-anchor="middle">200</text><text x="181.2" y="222" text-anchor="middle">2 cups</text><rect class="bar" x="233.6" y="100.4" width="84.8" height="105.6" rx="3"/><text class="val" x="276.0" y="95.4" text-anchor="middle">300</text><text x="276.0" y="222" text-anchor="middle">3 cups</text><rect class="bar" x="328.4" y="65.2" width="84.8" height="140.8" rx="3"/><text class="val" x="370.8" y="60.2" text-anchor="middle">400</text><text x="370.8" y="222" text-anchor="middle">4 cups</text><rect class="bar" x="423.2" y="30.0" width="84.8" height="176.0" rx="3"/><text class="val" x="465.6" y="25.0" text-anchor="middle">500</text><text x="465.6" y="222" text-anchor="middle">5 cups</text><text x="44" y="236" text-anchor="start" font-size="10">buttons</text></svg><p class="cite">Rosa&#x27;s button cups, 100 buttons in each cup</p><p class="prompt">How many buttons would 7 cups hold? Keep the pattern going.</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>skip count</dt><dd>to count by jumps of the same size, like 5, 10, 15, 20</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Count by 5s: 35, 40, 45. What comes next?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Add 5 to the last number.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>50</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Count by 10s from 570: 570, 580. What comes next?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Only the tens digit should change by one, unless you cross a hundred.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>590</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Count by 100s: 250, 350, 450. What comes next?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Add 100 to 450.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>550</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Rosa has 6 cups with 100 buttons in each cup. How many buttons?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Count by hundreds six times.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>600 buttons</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Count by 5s: 15, 20, 25. What comes next?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>30</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Count by 10s: 340, 350, 360. What comes next?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>370</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Count by 100s: 100, 200, 300. What comes next?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>400</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> How many buttons are in 7 cups of 100?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>700</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> Start at 80 and count by 5s two times. Where do you land?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>90</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> What is 10 more than 490?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>500</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> Count by 100s from 600: what are the next two numbers?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>700, 800</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> Count by 5s: 90, 95. What comes next?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>100</p></details></li></ol></div>
     <div class="checks" data-lesson="l5-6">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l5-6-c0" data-a="2"><p class="qq"><span class="qn">1.</span> Count by 5s: 35, 40, 45, ___. What comes next?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>55</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>46</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>50</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> 45 + 5 = 50. Each jump adds 5.</div></div><div class="q" data-q="l5-6-c1" data-a="0"><p class="qq"><span class="qn">2.</span> Count by 10s from 570: 570, 580, ___. What comes next?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>590</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>600</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>581</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> 580 + 10 = 590. Only the tens digit changes.</div></div><div class="q" data-q="l5-6-c2" data-a="1"><p class="qq"><span class="qn">3.</span> Count by 100s: 250, 350, 450, ___. What comes next?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>460</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>550</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>500</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> 450 + 100 = 550. The hundreds digit goes up by 1.</div></div>
@@ -1579,6 +1103,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>The Elevator Game</h5><p class="sc">Pretend a tall building has floors numbered like our numbers. You are on floor 384. The up button takes you up 100 floors. The down button takes you down 100 floors. Press up once. Where are you? Now start again at 384 and press down twice.</p><p class="prompt">What floor is 100 more than 384? What floor is 200 less than 384?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>more</dt><dd>a bigger amount; 100 more means add 100</dd><dt>less</dt><dd>a smaller amount; 100 less means take away 100</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> What is 100 more than 738?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Add 1 to the hundreds digit. Leave the other digits.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>838</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> What is 100 less than 520?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Take 1 from the hundreds digit.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>420</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> What is 10 more than 293?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> 9 tens plus 1 ten makes a new hundred.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>303</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> You are on floor 384. What floor is 100 more? What floor is 200 less?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Each hundred changes only the hundreds digit.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>484, and 184</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> What is 100 more than 462?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>562</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> What is 100 less than 462?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>362</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> What is 10 more than 462?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>472</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> What is 10 less than 462?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>452</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> What is 100 more than 909?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>1,009</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> What is 200 more than 150?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>350</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> What is 100 less than 100?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>0</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> What is 10 more than 495?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>505</p></details></li></ol></div>
     <div class="checks" data-lesson="l5-7">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l5-7-c0" data-a="1"><p class="qq"><span class="qn">1.</span> What is 100 more than 738?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>748</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>838</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>739</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> 738 + 100 = 838. Only the hundreds digit changes, from 7 to 8.</div></div><div class="q" data-q="l5-7-c1" data-a="0"><p class="qq"><span class="qn">2.</span> What is 100 less than 520?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>420</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>510</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>620</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> 520 − 100 = 420. The hundreds digit drops from 5 to 4.</div></div><div class="q" data-q="l5-7-c2" data-a="0"><p class="qq"><span class="qn">3.</span> What is 10 more than 293?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>303</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>393</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>294</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> 293 + 10 = 303. 9 tens plus 1 ten is 10 tens, which makes a new hundred.</div></div>
@@ -1599,6 +1124,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>Partners for the Game</h5><p class="sc">Kai&#x27;s class has 23 students. The teacher says: find a partner! Everyone pairs up. Picture the pairs standing in a row. Does someone stand alone? Now picture a class of 24. Does anyone stand alone this time?</p><p class="prompt">Is 23 even or odd? Is 24 even or odd? How do you know?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>even</dt><dd>a number that makes pairs with none left over, like 2, 4, 6</dd><dt>odd</dt><dd>a number that leaves one out when you make pairs, like 1, 3, 5</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Which number is even: 15, 27, or 18?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Look only at the ones digit. Even ones digits are 0, 2, 4, 6, and 8.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>18</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Which number is odd: 31, 40, or 26?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> An odd ones digit is 1, 3, 5, 7, or 9.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>31</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Which number is a double, like 6 = 3 + 3: 9, 14, or 11?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Even numbers split into two equal groups.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>14, because 14 = 7 + 7.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Kai&#x27;s class has 23 students who try to pair up. Does someone stand alone? What about a class of 24?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Try to make pairs and see if one is left.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>23 is odd, so one student stands alone. 24 is even, so everyone has a partner.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Is 8 even or odd?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>even</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Is 7 even or odd?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>odd</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Is 346 even or odd?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>even</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Is 231 even or odd?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>odd</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> Is 100 even or odd?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>even</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> Can 9 split into two equal groups with none left over?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No. 9 is odd. The closest split is 4 and 5.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> Is 45 even or odd?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>odd</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> What is the next even number after 12?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>14</p></details></li></ol></div>
     <div class="checks" data-lesson="l5-8">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l5-8-c0" data-a="2"><p class="qq"><span class="qn">1.</span> Which number is even?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>15</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>27</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>18</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> 18 ends in 8. It makes 9 pairs with none left over. 18 is even.</div></div><div class="q" data-q="l5-8-c1" data-a="0"><p class="qq"><span class="qn">2.</span> Which number is odd?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>31</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>40</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>26</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> 31 ends in 1. Pairs leave one out. 31 is odd.</div></div><div class="q" data-q="l5-8-c2" data-a="1"><p class="qq"><span class="qn">3.</span> Which number is a double, like 6 = 3 + 3?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>9</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>14</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>11</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> 14 = 7 + 7. It is even. 9 and 11 cannot be split into two equal groups.</div></div>
@@ -1639,6 +1165,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>Rods and Cubes</h5><p class="sc">Picture 5 rods of ten and 1 cube. That is 51. Now picture 2 rods and 6 cubes. That is 26. Push all the rods together. Push all the cubes together. Count the rods. Count the cubes.</p><p class="prompt">What is 51 + 26? How many rods and cubes do you end with?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>add</dt><dd>to put amounts together and find the total</dd><dt>sum</dt><dd>the answer you get when you add</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> What is 32 + 45?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Add the tens together, then add the ones together.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>77</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> What is 23 + 54?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Add 2 tens and 5 tens, then add the ones.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>77</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> What is 51 + 26?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Put the rods together and the cubes together.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>77. That is 7 rods and 7 cubes.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> In 62 + 15, which two digits are both tens?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The tens digit is the left digit of each number.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>6 and 1</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> What is 41 + 36?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>77</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> What is 20 + 13?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>33</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> What is 54 + 25?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>79</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> What is 63 + 14?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>77</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> What is 40 + 27?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>67</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> What is 11 + 22?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>33</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> What is 70 + 18?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>88</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> What is 36 + 42?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>78</p></details></li></ol></div>
     <div class="checks" data-lesson="l6-1">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l6-1-c0" data-a="0"><p class="qq"><span class="qn">1.</span> What is 23 + 54?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>77</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>68</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>87</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> 2 tens + 5 tens = 7 tens. 3 + 4 = 7 ones. So 77.</div></div><div class="q" data-q="l6-1-c1" data-a="1"><p class="qq"><span class="qn">2.</span> What is 41 + 36?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>75</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>77</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>47</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> 4 tens + 3 tens = 7 tens. 1 + 6 = 7 ones. So 77.</div></div><div class="q" data-q="l6-1-c2" data-a="2"><p class="qq"><span class="qn">3.</span> In 62 + 15, which two digits are both tens?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>6 and 5</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>2 and 5</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>6 and 1</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> 6 is the tens digit in 62. 1 is the tens digit in 15. Add them to get 7 tens.</div></div>
@@ -1659,6 +1186,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>Too Many Cubes</h5><p class="sc">Picture 2 rods and 7 cubes. Now add 1 rod and 5 cubes. Push the cubes together. You have 12 cubes. Ten of them can snap into a new rod. Now count all the rods. Count the cubes left over.</p><p class="prompt">What is 27 + 15? How many rods did you end with after the trade?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>regroup</dt><dd>to trade ten ones for one ten, or one ten for ten ones</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> What is 48 + 36?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Add the ones first. If they make 10 or more, trade ten ones for a ten.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>84</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> What is 57 + 28?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> 7 + 8 makes a ten and some ones. Add that ten to the tens.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>85</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> What is 39 + 44?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Add the ones, trade, then add the tens including the new ten.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>83</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Kai adds 46 + 27 and gets 63. What did he forget, and what is the right sum?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Check whether the ones made a ten.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>He forgot the traded ten. 6 + 7 = 13, so the sum is 73, not 63.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> What is 27 + 15?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>42</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> What is 18 + 24?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>42</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> What is 56 + 37?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>93</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> What is 45 + 45?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>90</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> What is 29 + 13?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>42</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> What is 68 + 25?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>93</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> What is 37 + 48?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>85</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> What is 19 + 19?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>38</p></details></li></ol></div>
     <div class="checks" data-lesson="l6-2">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l6-2-c0" data-a="1"><p class="qq"><span class="qn">1.</span> What is 57 + 28?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>75</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>85</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>715</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> 7 + 8 = 15. Trade for 1 ten and 5 ones. 5 + 2 + 1 = 8 tens. So 85.</div></div><div class="q" data-q="l6-2-c1" data-a="2"><p class="qq"><span class="qn">2.</span> What is 39 + 44?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>73</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>713</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>83</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> 9 + 4 = 13. Trade ten ones for a ten. 3 + 4 + 1 = 8 tens. So 83.</div></div><div class="q" data-q="l6-2-c2" data-a="1"><p class="qq"><span class="qn">3.</span> Kai adds 46 + 27 and gets 63. What did he forget?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>to add the ones</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>the traded ten</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>to add the tens</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> 6 + 7 = 13 makes a ten. 4 + 2 + 1 = 7 tens. The answer is 73, not 63.</div></div>
@@ -1679,6 +1207,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look data"><div class="k"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="15" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg><span data-en="Read the numbers" data-es="Lee los números">Read the numbers</span></div><h5>Cups Sold in Four Days</h5><svg class="chart" viewBox="0 0 520 240" role="img" aria-label="Cups Sold in Four Days"><line class="ax" x1="44" y1="206.0" x2="512" y2="206.0"/><rect class="bar" x="44.0" y="135.6" width="108.5" height="70.4" rx="3"/><text class="val" x="98.2" y="130.6" text-anchor="middle">14</text><text x="98.2" y="222" text-anchor="middle">Thursday</text><rect class="bar" x="162.5" y="125.5" width="108.5" height="80.5" rx="3"/><text class="val" x="216.8" y="120.5" text-anchor="middle">16</text><text x="216.8" y="222" text-anchor="middle">Friday</text><rect class="bar" x="281.0" y="80.3" width="108.5" height="125.7" rx="3"/><text class="val" x="335.2" y="75.3" text-anchor="middle">25</text><text x="335.2" y="222" text-anchor="middle">Saturday</text><rect class="bar" x="399.5" y="30.0" width="108.5" height="176.0" rx="3"/><text class="val" x="453.8" y="25.0" text-anchor="middle">35</text><text x="453.8" y="222" text-anchor="middle">Sunday</text><text x="44" y="236" text-anchor="start" font-size="10">cups</text></svg><p class="cite">Kai and Rosa&#x27;s lemonade stand, example numbers</p><p class="prompt">How many cups in all four days? Which two numbers make a friendly pair?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>friendly pair</dt><dd>two numbers that are easy to add, like 12 + 18 = 30</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> What is 12 + 25 + 18?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Look for a friendly pair that makes a ten before you add the last number.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>55. 12 + 18 = 30, then 30 + 25 = 55.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> What is 13 + 27 + 20?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Add the pair that makes 40 first.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>60</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Which pair makes a friendly ten: 25 + 15, 23 + 14, or 31 + 25?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Look at the ones. A friendly pair here has ones that make 10.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>25 + 15 = 40</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Cups sold were 14, 16, 25, and 35. How many cups in all?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Pair 14 with 16, and 25 with 35, then add those totals.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>90 cups</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> What is 21 + 19 + 14 + 26?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>80</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> What is 11 + 22 + 33 + 14?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>80</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> What is 15 + 25 + 10?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>50</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> What is 18 + 12 + 30?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>60</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> What is 9 + 16 + 4?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>29</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> What is 22 + 8 + 35?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>65</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> What is 40 + 17 + 13?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>70</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> What is 6 + 14 + 25 + 5?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>50</p></details></li></ol></div>
     <div class="checks" data-lesson="l6-3">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l6-3-c0" data-a="1"><p class="qq"><span class="qn">1.</span> What is 13 + 27 + 20?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>50</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>60</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>40</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> 13 + 27 = 40. Then 40 + 20 = 60.</div></div><div class="q" data-q="l6-3-c1" data-a="0"><p class="qq"><span class="qn">2.</span> Which pair is a friendly pair that makes tens?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>25 + 15</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>23 + 14</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>31 + 25</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> 25 + 15 = 40. The ones 5 + 5 make a ten with none left over.</div></div><div class="q" data-q="l6-3-c2" data-a="2"><p class="qq"><span class="qn">3.</span> What is 11 + 22 + 33 + 14?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>70</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>90</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>80</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> 11 + 22 = 33. 33 + 33 = 66. 66 + 14 = 80.</div></div>
@@ -1699,6 +1228,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>Cups Left</h5><p class="sc">Kai and Rosa start Saturday with 89 empty cups. They sell 48 cups. Picture 8 stacks of ten cups and 9 loose cups. Take away 4 stacks. Take away 8 loose cups. How many stacks and loose cups are left?</p><p class="prompt">How many cups are left? Say the tens and the ones.</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>subtract</dt><dd>to take away part of an amount and find what is left</dd><dt>difference</dt><dd>the answer you get when you subtract</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> What is 68 − 25?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Take tens from tens and ones from ones.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>43</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> What is 79 − 34?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Subtract the tens, then subtract the ones.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>45</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Kai and Rosa start with 89 cups and sell 48. How many cups are left?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Subtract the tens, then the ones.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>41 cups</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Which addition checks 58 − 23 = 35?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Add the difference back to the number you took away.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>35 + 23 = 58</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> What is 96 − 50?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>46</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> What is 47 − 12?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>35</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> What is 85 − 31?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>54</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> What is 70 − 20?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>50</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> What is 99 − 46?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>53</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> What is 64 − 21?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>43</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> What is 58 − 30?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>28</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> Check 76 − 24 = 52 by adding. Does it work?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes. 52 + 24 = 76.</p></details></li></ol></div>
     <div class="checks" data-lesson="l6-4">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l6-4-c0" data-a="0"><p class="qq"><span class="qn">1.</span> What is 79 − 34?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>45</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>55</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>43</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> 7 tens − 3 tens = 4 tens. 9 − 4 = 5. So 45.</div></div><div class="q" data-q="l6-4-c1" data-a="2"><p class="qq"><span class="qn">2.</span> What is 96 − 50?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>91</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>56</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>46</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> 9 tens − 5 tens = 4 tens. The 6 ones stay. So 46.</div></div><div class="q" data-q="l6-4-c2" data-a="0"><p class="qq"><span class="qn">3.</span> Which addition checks 58 − 23 = 35?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>35 + 23 = 58</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>58 + 23 = 81</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>35 − 23 = 12</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Add the answer back: 35 + 23 = 58. It matches the start, so the check works.</div></div>
@@ -1719,6 +1249,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>Breaking a Rod</h5><p class="sc">Picture 4 rods and 3 cubes. That is 43. You need to take away 8 cubes. There are only 3. Break one rod into 10 cubes. Now you have 3 rods and 13 cubes. Take away 8 cubes. Count what is left.</p><p class="prompt">What is 43 − 8? How many rods and cubes are left?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>trade</dt><dd>to swap one ten for ten ones so you can subtract</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> What is 52 − 17?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> There are not enough ones. Trade one ten for ten ones first.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>35</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> What is 63 − 28?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Trade so the ones become 13, then subtract.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>35</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> What is 80 − 46?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> 80 has 0 ones. Trade one ten so you have 10 ones.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>34</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> What is 43 − 8?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Break one ten so you can take 8 ones away.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>35</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> What is 71 − 25?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>46</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> What is 50 − 16?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>34</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> What is 92 − 37?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>55</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> What is 64 − 28?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>36</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> What is 30 − 12?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>18</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> What is 81 − 45?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>36</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> What is 55 − 19?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>36</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> A student does 7 − 2 instead of trading in 52 − 17 and gets 45. Why is 45 wrong?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>You cannot flip the ones. After a trade, 52 − 17 = 35.</p></details></li></ol></div>
     <div class="checks" data-lesson="l6-5">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l6-5-c0" data-a="1"><p class="qq"><span class="qn">1.</span> What is 63 − 28?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>45</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>35</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>41</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Trade: 5 tens and 13 ones. 13 − 8 = 5. 5 − 2 = 3 tens. So 35.</div></div><div class="q" data-q="l6-5-c1" data-a="0"><p class="qq"><span class="qn">2.</span> What is 80 − 46?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>34</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>46</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>44</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Trade: 7 tens and 10 ones. 10 − 6 = 4. 7 − 4 = 3 tens. So 34.</div></div><div class="q" data-q="l6-5-c2" data-a="2"><p class="qq"><span class="qn">3.</span> In 71 − 25, why do you trade a ten?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>because 7 is bigger than 2</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>because 71 is odd</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>because 1 is less than 5</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> You cannot take 5 ones from 1 one. Trade a ten to get 11 ones. 71 − 25 = 46.</div></div>
@@ -1739,6 +1270,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>Draw It Out</h5><p class="sc">Draw 3 squares, 2 lines and 4 dots. That shows 324. Now draw 1 square, 5 lines and 3 dots for 153. Count all the squares. Count all the lines. Count all the dots.</p><p class="prompt">What is 324 + 153? What does your drawing show?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>hundreds place</dt><dd>the third spot from the right in a number; it counts groups of 100</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> What is 235 + 142?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Add hundreds, tens, and ones in their own places.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>377</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> What is 468 − 253?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Subtract each place. No trade is needed.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>215</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> What is 356 + 271?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The tens make 12 tens. Trade ten tens for one hundred.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>627</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> What is 324 + 153?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Count the hundreds, the tens, and the ones from both numbers.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>477</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> What is 412 + 356?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>768</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> What is 589 − 264?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>325</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> What is 340 + 280?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>620</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> What is 700 − 200?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>500</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> What is 128 + 241?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>369</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> What is 860 − 430?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>430</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> What is 255 + 145?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>400</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> What is 903 − 401?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>502</p></details></li></ol></div>
     <div class="checks" data-lesson="l6-6">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l6-6-c0" data-a="0"><p class="qq"><span class="qn">1.</span> What is 412 + 356?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>768</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>778</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>758</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> 4 + 3 = 7 hundreds. 1 + 5 = 6 tens. 2 + 6 = 8 ones. So 768.</div></div><div class="q" data-q="l6-6-c1" data-a="2"><p class="qq"><span class="qn">2.</span> What is 589 − 264?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>335</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>225</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>325</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> 5 − 2 = 3 hundreds. 8 − 6 = 2 tens. 9 − 4 = 5 ones. So 325.</div></div><div class="q" data-q="l6-6-c2" data-a="1"><p class="qq"><span class="qn">3.</span> What is 340 + 280?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>520</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>620</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>5,120</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> 4 tens + 8 tens = 12 tens. That is 1 hundred and 2 tens. 3 + 2 + 1 = 6 hundreds. So 620.</div></div>
@@ -1759,6 +1291,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look data"><div class="k"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="15" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg><span data-en="Read the numbers" data-es="Lee los números">Read the numbers</span></div><h5>Ten More Each Day</h5><svg class="chart" viewBox="0 0 520 240" role="img" aria-label="Ten More Each Day"><line class="ax" x1="44" y1="206.0" x2="512" y2="206.0"/><rect class="bar" x="44.0" y="129.6" width="108.5" height="76.4" rx="3"/><text class="val" x="98.2" y="124.6" text-anchor="middle">23</text><text x="98.2" y="222" text-anchor="middle">Monday</text><rect class="bar" x="162.5" y="96.4" width="108.5" height="109.6" rx="3"/><text class="val" x="216.8" y="91.4" text-anchor="middle">33</text><text x="216.8" y="222" text-anchor="middle">Tuesday</text><rect class="bar" x="281.0" y="63.2" width="108.5" height="142.8" rx="3"/><text class="val" x="335.2" y="58.2" text-anchor="middle">43</text><text x="335.2" y="222" text-anchor="middle">Wednesday</text><rect class="bar" x="399.5" y="30.0" width="108.5" height="176.0" rx="3"/><text class="val" x="453.8" y="25.0" text-anchor="middle">53</text><text x="453.8" y="222" text-anchor="middle">Thursday</text><text x="44" y="236" text-anchor="start" font-size="10">cups</text></svg><p class="cite">Example: cups sold, going up by 10 each day</p><p class="prompt">If the pattern keeps going, how many cups on Friday? What about Saturday?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>mental math</dt><dd>doing math in your head without writing it down</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> What is 76 + 20?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Add two tens to 76. You can count 86, then 96.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>96</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> What is 483 − 100?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Only the hundreds digit changes.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>383</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> What is 250 + 300?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Add the hundreds and leave the tens and ones.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>550</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Cups go up by 10 each day: 23, 33, 43, 53. How many on Friday if Thursday was 53?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> The pattern adds ten.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>63</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> What is 48 + 10?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>58</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> What is 48 + 20?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>68</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> What is 325 + 100?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>425</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> What is 325 − 100?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>225</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> What is 640 − 200?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>440</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> What is 57 + 30?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>87</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> What is 92 − 40?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>52</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> What is 400 + 300?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>700</p></details></li></ol></div>
     <div class="checks" data-lesson="l6-7">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l6-7-c0" data-a="1"><p class="qq"><span class="qn">1.</span> What is 76 + 20?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>78</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>96</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>86</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Two tens more: 86, then 96. So 76 + 20 = 96.</div></div><div class="q" data-q="l6-7-c1" data-a="0"><p class="qq"><span class="qn">2.</span> What is 483 − 100?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>383</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>473</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>583</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> One hundred less. The 4 becomes 3. So 383.</div></div><div class="q" data-q="l6-7-c2" data-a="2"><p class="qq"><span class="qn">3.</span> What is 250 + 300?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>280</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>650</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>550</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Three hundreds more: 350, 450, 550. So 250 + 300 = 550.</div></div>
@@ -1779,6 +1312,7 @@ footer.foot{margin-top:40px; font-size:.86rem; color:var(--ink-faint); max-width
       <aside class="look think"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-en="Think it through" data-es="Piénsalo">Think it through</span></div><h5>Two Ways to 73</h5><p class="sc">Two students add 29 + 44. Mia jumps: 29 + 40 = 69, then 69 + 4 = 73. Leo makes a ten: he moves 1 from 44 to 29. That gives 30 + 43 = 73. Both get 73. Look closely at Leo&#x27;s move.</p><p class="prompt">Why does moving 1 from 44 to 29 keep the total the same?</p></aside>
       <div class="words"><div class="k"><span data-en="Words to know" data-es="Palabras clave">Words to know</span></div><dl><dt>strategy</dt><dd>a plan or way to solve a problem</dd><dt>explain</dt><dd>to tell how you did something and why it works</dd></dl></div>
     </div>
+    <div class="gradual"><div class="k"><span data-en="I Do" data-es="Yo lo hago">I Do</span></div><p class="ido-note"><span data-en="The reading above is the model. Work it out loud, one step at a time." data-es="La lectura de arriba es el modelo. Resuélvela en voz alta, un paso a la vez.">The reading above is the model. Work it out loud, one step at a time.</span></p><div class="k"><span data-en="We Do" data-es="Lo hacemos">We Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Rosa solves 57 + 25 as 60 + 22. Why does this work, and what is the sum?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> See what she moved from one number to the other.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>She moved 3 from 25 onto 57. The total stays the same, so the sum is 82.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Kai adds 64 + 23 by jumping the tens first. What is his first jump, and what is the sum?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> 23 is 20 + 3. Jump the tens before the ones.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>First jump: 64 + 20 = 84. Then 84 + 3 = 87.</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Mia does 29 + 40 = 69, then 69 + 4. Leo moves 1 to make 30 + 43. Do they get the same sum?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Finish both ways and compare.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Yes. Both get 73.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> Kai gets 84 one way and 74 another way for the same problem. What should he do?</p><p class="phint"><b><span data-en="Hint:" data-es="Pista:">Hint:</span></b> Two different answers cannot both be right.</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>He should check both ways again, step by step.</p></details></li></ol><div class="k"><span data-en="You Do" data-es="Tú lo haces">You Do</span></div><ol class="plist"><li class="pitem"><p class="pq"><span class="qn">1.</span> Show 48 + 36 as a jump of 30 and then a jump of 6. What is the sum?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>84. 48 + 30 = 78, then 78 + 6 = 84.</p></details></li><li class="pitem"><p class="pq"><span class="qn">2.</span> Make 29 into 30 to add 29 + 15. What is the new addition, and the sum?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>30 + 14 = 44</p></details></li><li class="pitem"><p class="pq"><span class="qn">3.</span> Why can you add 36 as 30 and then 6?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Because 36 = 30 + 6, so the total does not change.</p></details></li><li class="pitem"><p class="pq"><span class="qn">4.</span> What is 35 + 19 if you first do 35 + 20 and then adjust?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>54. 35 + 20 = 55, then take back 1.</p></details></li><li class="pitem"><p class="pq"><span class="qn">5.</span> What is 46 + 27 by adding tens first?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>73. 46 + 20 = 66, then 66 + 7 = 73.</p></details></li><li class="pitem"><p class="pq"><span class="qn">6.</span> Two ways give 50 and 60 for the same sum. Which should you trust before you check?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>Neither yet. Check both ways again.</p></details></li><li class="pitem"><p class="pq"><span class="qn">7.</span> What is 99 + 15 by making 99 into 100?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>114. 100 + 14 = 114.</p></details></li><li class="pitem"><p class="pq"><span class="qn">8.</span> Does moving 2 from one addend to the other change the total?</p><details class="pans"><summary><span data-en="Answer" data-es="Respuesta">Answer</span></summary><p>No. One number grows by 2 and the other shrinks by 2.</p></details></li></ol></div>
     <div class="checks" data-lesson="l6-8">
       <div class="k"><span data-en="Check yourself" data-es="Compruébalo">Check yourself</span><span class="score" data-score aria-live="polite"></span></div>
       <div class="q" data-q="l6-8-c0" data-a="0"><p class="qq"><span class="qn">1.</span> Rosa solves 57 + 25 as 60 + 22. Why does this work?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>she moved 3 from 25 to 57, so the total stays 82</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>she added 3 extra ones</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>she took 3 away and lost them</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> 57 + 3 = 60 and 25 − 3 = 22. The total is still 82.</div></div><div class="q" data-q="l6-8-c1" data-a="1"><p class="qq"><span class="qn">2.</span> Kai adds 64 + 23 by jumping the tens first. What is his first jump?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>64 + 3 = 67</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>64 + 20 = 84</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>64 + 23 = 87</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Jump the tens first: 64 + 20 = 84. Then 84 + 3 = 87.</div></div><div class="q" data-q="l6-8-c2" data-a="2"><p class="qq"><span class="qn">3.</span> Kai gets 84 one way and 74 another way. What should he do?</p><ul class="opts"><li><button type="button" class="opt" data-i="0"><span class="l">A</span><span>pick the bigger one</span></button></li><li><button type="button" class="opt" data-i="1"><span class="l">B</span><span>add them together</span></button></li><li><button type="button" class="opt" data-i="2"><span class="l">C</span><span>check both ways again</span></button></li></ul><p class="say" aria-live="polite"></p><div class="why" hidden><b><span data-en="Why:" data-es="Por qué:">Why:</span></b> Two different answers means one has a mistake. Check each step of both ways again.</div></div>
