@@ -34,8 +34,9 @@ export function makeStage(o) {
   canvas.style.cssText = "display:block;width:100%;height:100%;touch-action:pan-y;outline:none";
   if (o.host) o.host.insertBefore(canvas, o.before || null);
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance", preserveDrawingBuffer: !!o.preserveDrawingBuffer });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const isSafari = /Apple/.test(navigator.vendor || "") && !/CriOS|FxiOS|EdgiOS|Chrome/.test(navigator.userAgent);
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !isSafari, alpha: false, preserveDrawingBuffer: !!o.preserveDrawingBuffer });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSafari ? 1.5 : 2));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -44,18 +45,27 @@ export function makeStage(o) {
   const camera = new THREE.PerspectiveCamera(o.fov || 35, 16 / 9, 0.05, 200);
   camera.position.set(2.4, 1.55, 4.2); camera.lookAt(0, 0.95, 0);
 
-  // soft image-based light from a room, made once (a dim copy is made the first time the night look is asked for)
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const room = new RoomEnvironment(renderer);
-  const envLight = pmrem.fromScene(room, 0.04).texture;
-  let envDark = null;
+  // Safari WebGL hangs inside PMREMGenerator.fromScene. Lights still work without the room map.
+  let pmrem = null, envLight = null, envDark = null;
   function makeDarkEnv() {
+    if (!pmrem) return;
     const r = new RoomEnvironment(renderer);
     r.traverse(m => { if (m.material) { const mm = m.material; if (mm.color) mm.color.multiplyScalar(pal.dark.env); if (mm.emissive) mm.emissive.multiplyScalar(pal.dark.env); if (mm.emissiveIntensity != null) mm.emissiveIntensity *= pal.dark.env; } if (m.isLight) m.intensity *= pal.dark.env; });
     envDark = pmrem.fromScene(r, 0.04).texture;
     r.traverse(m => { if (m.geometry) m.geometry.dispose(); if (m.material) m.material.dispose(); });
   }
-  room.traverse(m => { if (m.geometry) m.geometry.dispose(); if (m.material) m.material.dispose(); });
+  if (!isSafari) {
+    try {
+      pmrem = new THREE.PMREMGenerator(renderer);
+      const room = new RoomEnvironment(renderer);
+      envLight = pmrem.fromScene(room, 0.04).texture;
+      room.traverse(m => { if (m.geometry) m.geometry.dispose(); if (m.material) m.material.dispose(); });
+    } catch (e) {
+      console.warn("3D env light skipped:", e);
+      try { if (pmrem) if (pmrem) { try { pmrem.dispose(); } catch (e) {} }; } catch (e2) {}
+      pmrem = null; envLight = null;
+    }
+  }
 
   const hemi = new THREE.HemisphereLight("#fff", "#888", 0.3); scene.add(hemi);
   const sun = new THREE.DirectionalLight("#fff", 2); sun.position.set(2.8, 5.5, 3.6); sun.castShadow = true;
@@ -197,7 +207,7 @@ export function makeStage(o) {
       if (m.skeleton) m.skeleton.dispose();
       if (m.isLight && m.shadow && m.shadow.map) m.shadow.map.dispose();
     });
-    ownTex.forEach(t => t.dispose()); envLight.dispose(); if (envDark) envDark.dispose(); pmrem.dispose();
+    ownTex.forEach(t => t.dispose()); envLight.dispose(); if (envDark) envDark.dispose(); if (pmrem) { try { pmrem.dispose(); } catch (e) {} };
     scene.clear();
     renderer.renderLists.dispose(); renderer.dispose(); renderer.forceContextLoss();
     canvas.remove(); alive = false;
