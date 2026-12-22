@@ -131,6 +131,38 @@ Game.prototype = {
     return st;
   }
 };
-var api = { START: START, fromFEN: fromFEN, toFEN: toFEN, legal: legal, apply: apply, inCheck: inCheck, status: status, perft: perft, Game: Game, name: name, idx: idx, describe: describe, NAMES: NAMES };
+function chess960(seed) {
+  /* Shuffled back rank the current engine can castle: king stays on e, rooks on a and h.
+     Bishops on opposite colours. Seed makes a review replay the same board. */
+  var rnd = (seed == null) ? Math.random : (function () {
+    var s = (seed >>> 0) || 1;
+    return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  })();
+  function pick(a) { return a.splice(Math.floor(rnd() * a.length), 1)[0]; }
+  var dark = [1, 3, 5], light = [2, 4, 6];
+  var bd = new Array(8).fill('');
+  bd[0] = 'R'; bd[7] = 'R'; bd[4] = 'K';
+  bd[pick(dark)] = 'B'; bd[pick(light)] = 'B';
+  var rest = [1,2,3,5,6].filter(function (i) { return !bd[i]; });
+  ['Q','N','N'].forEach(function (p) { bd[pick(rest)] = p; });
+  var back = bd.join(''), pawns = 'PPPPPPPP';
+  return back.toLowerCase() + '/pppppppp/8/8/8/8/PPPPPPPP/' + back + ' w KQkq - 0 1';
+}
+function toPGN(moves, result) {
+  var o = [], i;
+  for (i = 0; i < moves.length; i++) {
+    if (i % 2 === 0) o.push((i / 2 + 1) + '.');
+    var m = moves[i], san;
+    if (m.k === 'K') san = 'O-O';
+    else if (m.k === 'Q') san = 'O-O-O';
+    else {
+      san = (m.p.toLowerCase() === 'p' ? '' : m.p.toUpperCase()) + (m.x ? 'x' : '') + name(m.t) + (m.pr ? '=' + m.pr.toUpperCase() : '');
+    }
+    o.push(san);
+  }
+  if (result) o.push(result);
+  return o.join(' ');
+}
+var api = { START: START, fromFEN: fromFEN, toFEN: toFEN, legal: legal, apply: apply, inCheck: inCheck, status: status, perft: perft, Game: Game, name: name, idx: idx, describe: describe, NAMES: NAMES, chess960: chess960, toPGN: toPGN };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else g.AOGChess = api;
 })(typeof self !== 'undefined' ? self : this);
