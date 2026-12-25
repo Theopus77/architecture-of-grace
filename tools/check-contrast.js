@@ -29,7 +29,7 @@ const VIEWS = ["telescope.html#sky","telescope.html#lab","music-drums.html#lesso
      facilitator's-word card that stands in front of Sessions 7-12 */
   "adult-workbook.html?s=2","adult-workbook.html?s=3","adult-workbook.html?s=4","adult-workbook.html?s=5","adult-workbook.html?s=6","adult-workbook.html?s=7",
   /* the Cube Lab's other two views (AOG-CUBE-LAB-V1, 2026-10-10) */
-  "cube-lab.html#solve","cube-lab.html#mine",
+  "cube-lab.html#solve","cube-lab.html#mine","chess-lab.html",
   /* the Band's Licks to try, opened (AOG-BAND-LICKS-V1, 2026-10-19) */
   "music-band.html#licks","music-band.html#gospel",
   /* the thinking-skills checklists (AOG-EF-SLIPS-V1, 2026-10-14): slip.html draws each from /aog-ef-slips.js */
