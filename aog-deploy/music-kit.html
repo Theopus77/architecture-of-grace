@@ -90,6 +90,8 @@ svg.kit{display:block;width:100%;height:auto;border-radius:16px;touch-action:non
 .kp-rec .aogrec-row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
 .kp-big{display:none;min-height:44px;border-radius:12px;border:1px solid #6b7480;background:linear-gradient(#3a3e44,#1c1f23);color:#f3ead8;font:800 .95rem/1.2 var(--sans);padding:0 1rem;align-self:flex-end}
 @media (pointer:coarse) and (min-width:600px) and (min-height:600px){ .kp-big{display:inline-flex;align-items:center} }   /* AOG-PLAY-TABLET-V1 */
+html.aog-pad .kp-big{display:inline-flex;align-items:center}   /* the Studio's frame is often shorter than 600px, so the query above never shows the button on an iPad */
+
 .kp-b{min-height:44px;border-radius:12px;border:1px solid #c4452a;background:linear-gradient(#3a3e44,#1c1f23);color:#ffb1a4;font:800 .95rem/1.2 var(--sans);padding:0 1rem}
 .foot{color:var(--muted);font-size:.9rem;margin:1.5rem 0 1rem}
 .foot a{color:var(--ink)}
@@ -247,7 +249,7 @@ const STR={
   failed:{en:"The kit did not load. Check the internet, then pick the kit again.",es:"La batería no se cargó. Revisa internet y vuelve a elegirla."},
   ready:{en:"Ready. Tap a drum. Near the middle plays louder, near the edge softer.",es:"Lista. Toca un tambor. Cerca del centro suena más fuerte, cerca del borde más suave."},
   turnPhone:{en:"Turn your phone sideways for a bigger kit.",es:"Gira el teléfono de lado para una batería más grande."},
-  turnTablet:{en:"Press ⤢ Play on the whole screen for a bigger kit. Close brings this page back.",es:"Pulsa ⤢ Tocar en toda la pantalla para una batería más grande. Cerrar vuelve a esta página."},
+  turnTablet:{en:"Turn the iPad sideways for a bigger kit. Or press ⤢ Play on the whole screen.",es:"Gira el iPad de lado para una batería más grande. O pulsa ⤢ Tocar en toda la pantalla."},
   big:{en:"⤢ Play on the whole screen",es:"⤢ Tocar en toda la pantalla"},
   light:{en:"Light",es:"Claro"}, dark:{en:"Dark",es:"Oscuro"},
   credit:{en:"Every drum here is a real recording. The synth tom of the 1980s pop kit is made by a synthesizer.",es:"Cada tambor aquí es una grabación de verdad. El tom de sintetizador del kit de pop de los 80 lo hace un sintetizador."}, credits:{en:"Who made them",es:"Quién las hizo"},
@@ -751,9 +753,14 @@ window.addEventListener("pagehide", ()=>{ if(paintFx.t){ clearTimeout(paintFx.t)
 function pickKit(b){ if(KITS().indexOf(b)<0) return; S.bank=b; save(); $("kitSel").value=b; $("dkKitSel").value=b; paintKit(); loadKit(b).then(paintKit); lessonKit(b); applyFx(); paintFx(); }
 /* ══ sideways: the kit fills the screen; the bar keeps ☰ Menu and the kit (AOG-PLAY-GUARD-V1) ══ */
 const PV={on:false, closed:false, forced:false, mq:null};
-/* AOG-PLAY-TABLET-V1 (Jimmy, 2026-10-05: "let us start in the normal mode" on the iPad): a phone turned sideways still opens
-   the whole-screen kit by itself; a tablet (its short side 600 or more) starts in the page and opens it with ⤢. */
+/* AOG-PLAY-TABLET-V1 (Jimmy, 2026-10-05: "let us start in the normal mode" on the iPad).
+   AOG-PLAY-IPAD-V1 (Jimmy, 2026-12-25: "When I turn the iPhone horizontal, the drum kit enters full screen. I would love for the iPad to do the same thing.")
+   A phone or an iPad turned sideways opens the whole-screen kit by itself. Upright, the iPad stays on the page.
+   iPad Safari often reports pointer:fine (a mouse is possible) and the Studio's frame is shorter than 600px, so the old
+   (pointer:coarse) and (min-height:600px) test never showed ⤢ and never opened the kit. Touch is any-pointer:coarse. */
 function pvTablet(){ return Math.min(screen.width||0, screen.height||0)>=600; }
+function coarseTouch(){ return !!(window.matchMedia && (matchMedia("(pointer: coarse)").matches || matchMedia("(any-pointer: coarse)").matches)); }
+function pvWhole(on){ try{ const sh=window.parent!==window && window.parent.AOGStudioShell; if(sh && sh.whole) sh.whole(on, window); }catch(e){} }
 const GUARD={down:new Set(), last:0};
 function playBusy(){ return GUARD.down.size>0 || Date.now()-GUARD.last<700; }
 function drawer(open){ $("dkDrawer").hidden=!open; $("dkMore").setAttribute("aria-expanded", open?"true":"false"); }
@@ -762,9 +769,18 @@ function recPaint(){
   $("dkTake").textContent=$("takeBtn").textContent; $("dkTake").setAttribute("aria-pressed", on?"true":"false");
   $("dkRec").hidden=!on; $("dkRec").textContent=t("stop")+" "+($("takeTime").textContent||"");
 }
+function pvLand(){
+  /* a phone or an iPad on its side (short side under 1200: not a laptop). Same test the phone already used, plus the iPad. */
+  return coarseTouch() && innerWidth>innerHeight && Math.min(screen.width||0, screen.height||0)<1200;
+}
 function pvSync(){
-  const want=PV.forced || !!(PV.mq && PV.mq.matches && !PV.closed && !pvTablet());
-  if(want!==PV.on){ PV.on=want; document.body.classList.toggle("aog-play", want); playZoomLock(want); if(!want){ drawer(false); $("dkKitBox").innerHTML=""; } if(want) LES.mark("big1"); }
+  const want=PV.forced || !!(pvLand() && !PV.closed);
+  document.documentElement.classList.toggle("aog-pad", coarseTouch() && pvTablet());
+  if(want!==PV.on){
+    PV.on=want; document.body.classList.toggle("aog-play", want); playZoomLock(want); pvWhole(want);
+    if(!want){ drawer(false); $("dkKitBox").innerHTML=""; }
+    if(want){ LES.mark("big1"); requestAnimationFrame(()=>requestAnimationFrame(paintKit)); }
+  }
   paintText();
 }
 function init(){
@@ -795,7 +811,13 @@ function init(){
   document.querySelector("#kitView .dk-bar").addEventListener("pointerdown",(e)=>{ if(playBusy() && e.target.closest && e.target.closest("select")) e.preventDefault(); },true);
   if(window.matchMedia){ PV.mq=matchMedia("(orientation: landscape) and (pointer: coarse)"); const ch=()=>{ PV.closed=false; pvSync(); };
     if(PV.mq.addEventListener) PV.mq.addEventListener("change", ch); else if(PV.mq.addListener) PV.mq.addListener(ch); }
-  let rt=0, lastTall=null; window.addEventListener("resize",()=>{ clearTimeout(rt); rt=setTimeout(()=>{ const tl=innerWidth<700 && innerHeight>innerWidth; if(PV.on || tl!==lastTall){ lastTall=tl; paintKit(); } }, 150); });
+  let rt=0, lastTall=null, ori=innerWidth>innerHeight;
+  window.addEventListener("resize",()=>{ clearTimeout(rt); rt=setTimeout(()=>{
+    const land=innerWidth>innerHeight;
+    if(land!==ori){ ori=land; PV.closed=false; pvSync(); return; }   /* sideways, including an iPad: the same whole-screen kit as the phone */
+    const tl=innerWidth<700 && innerHeight>innerWidth; if(PV.on || tl!==lastTall){ lastTall=tl; paintKit(); }
+  }, 150); });
+  window.addEventListener("orientationchange",()=>{ PV.closed=false; setTimeout(()=>{ ori=innerWidth>innerHeight; pvSync(); }, 80); setTimeout(()=>{ ori=innerWidth>innerHeight; pvSync(); }, 350); });
   /* wake Safari's audio on the first touch, every time it sleeps */
   ["touchstart","touchend","pointerdown","click","keydown"].forEach(ev=>document.addEventListener(ev,()=>{ try{ if(ac && ac.state!=="running") ac.resume(); }catch(e){} },{capture:true,passive:true}));
   document.addEventListener("visibilitychange",()=>{ if(document.hidden){ if(BT.on) beatStop(); if(ac) OPEN.splice(0); } });
